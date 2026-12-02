@@ -1,0 +1,2105 @@
+{
+  "domain": 1,
+  "domain_name": "Design Secure Architectures",
+  "questions": [
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "An IAM role attached to the EC2 instances with a policy scoped to s3:GetObject on that single bucket gives exactly the access needed and nothing more.",
+      "id": "D1-001",
+      "options": [
+        "Store an IAM user's access key in the application code",
+        "Make the S3 bucket public and read it without credentials",
+        "Attach a policy to the EC2 instance role allowing s3:GetObject on that bucket only",
+        "Give the instances the AmazonS3FullAccess managed policy"
+      ],
+      "question": "A company runs an application on EC2 instances that need to read objects from one S3 bucket only. Which approach follows least privilege?",
+      "topic": "IAM least privilege",
+      "why_wrong": {
+        "3": "AmazonS3FullAccess allows access to every bucket, which violates least privilege.",
+        "0": "Hardcoded long-term credentials are a security risk and are not needed when a role is available.",
+        "1": "A public bucket exposes the data to everyone on the internet."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "SSE-KMS with a customer managed key lets the company control the key, its permissions, rotation, and disabling it, which instantly blocks access to data encrypted with it.",
+      "id": "D1-002",
+      "options": [
+        "Store the objects unencrypted and rely on bucket policies",
+        "SSE-S3 with Amazon S3 managed keys",
+        "SSE-KMS with a customer managed KMS key",
+        "Encrypt objects with a password stored in the object metadata"
+      ],
+      "question": "A company stores sensitive customer records in Amazon S3 and must encrypt them with keys the company fully controls, including the ability to disable a key immediately to block access. Which encryption option meets this requirement?",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "1": "SSE-S3 keys are managed entirely by AWS and cannot be disabled or audited per key by the customer.",
+        "0": "Unencrypted objects offer no protection if data is accessed or exfiltrated.",
+        "3": "Storing a password in object metadata exposes the key alongside the data it protects."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "Security groups are stateful, so return traffic for an allowed inbound connection is automatically permitted, and they attach directly to the instance.",
+      "id": "D1-003",
+      "options": [
+        "A network ACL on the subnet",
+        "A security group attached to the instance",
+        "An IAM policy on the instance role",
+        "A route table entry for the subnet"
+      ],
+      "question": "A web server in a public subnet must accept HTTPS traffic from the internet and return responses, but block all other inbound traffic. Which control is stateful and best suited for this rule?",
+      "topic": "Security groups vs network ACLs",
+      "why_wrong": {
+        "0": "Network ACLs are stateless, so explicit outbound rules would also be needed for return traffic.",
+        "2": "IAM policies control API access to AWS services, not network traffic to an instance.",
+        "3": "Route tables direct traffic between networks; they cannot filter traffic by port or protocol."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "CloudTrail records API calls across the account, including the caller identity, time, and source, and its logs can be delivered to an immutable S3 bucket for audit purposes.",
+      "id": "D1-004",
+      "options": [
+        "Amazon CloudWatch Logs",
+        "AWS Config",
+        "AWS CloudTrail",
+        "Amazon GuardDuty"
+      ],
+      "question": "A company must keep a record of every API call made in its AWS account for auditing, including who made the call and when, even if someone changes the account settings. Which service provides this audit trail?",
+      "topic": "CloudTrail",
+      "why_wrong": {
+        "0": "CloudWatch Logs stores log data but does not natively record AWS API call history.",
+        "1": "AWS Config tracks resource configuration changes, not the full history of API calls.",
+        "3": "GuardDuty detects threats and malicious activity; it is not an API audit trail."
+      },
+      "service": "CloudTrail"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "MFA on the root user adds a second factor so a stolen password alone is not enough to sign in, which is the single most important root-user protection.",
+      "id": "D1-005",
+      "options": [
+        "Give the root user an access key for daily automation",
+        "Share the root password with the finance team",
+        "Use the root user for all administrator tasks",
+        "Enable multi-factor authentication (MFA) on the root user"
+      ],
+      "question": "A company wants to protect its AWS account root user, which is only used for rare billing tasks, against credential theft. What is the most important first step?",
+      "topic": "MFA and root-user protection",
+      "why_wrong": {
+        "0": "Access keys on the root user are a major risk and should never be created for automation.",
+        "1": "Sharing root credentials violates least privilege and makes the account impossible to audit.",
+        "2": "Daily tasks should use IAM users or roles, not the root user."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "Account-level S3 Block Public Access overrides any bucket policy or ACL that would grant public access, stopping accidental exposure across the account.",
+      "id": "D1-006",
+      "options": [
+        "S3 Transfer Acceleration",
+        "S3 versioning",
+        "S3 Block Public Access at the account level",
+        "An S3 lifecycle policy"
+      ],
+      "question": "A company discovers that several S3 buckets containing internal documents are accidentally public. Which feature can block all public access to buckets across the entire account with one setting?",
+      "topic": "S3 Block Public Access",
+      "why_wrong": {
+        "3": "Lifecycle policies manage object storage transitions and expiry, not access.",
+        "1": "Versioning keeps old versions of objects; it does not control who can read them.",
+        "0": "Transfer Acceleration speeds up uploads and downloads; it does not change permissions."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Secrets Manager supports built-in automatic rotation, and Parameter Store SecureString with a Lambda rotation function also keeps credentials encrypted and rotatable without hardcoding them.",
+      "id": "D1-007",
+      "options": [
+        "Store the credentials in AWS Secrets Manager with automatic rotation enabled",
+        "Hardcode the credentials in the container image",
+        "Store the credentials in a public S3 bucket and read them at startup",
+        "Store the credentials as a SecureString parameter in AWS Systems Manager Parameter Store and rotate them with a Lambda function",
+        "Store the credentials in a plaintext file on the ECS host"
+      ],
+      "question": "An application running on Amazon ECS needs database credentials that must be rotated automatically every 30 days, and the credentials must never appear in code or environment variables in plain text. Which TWO approaches meet these requirements? (Select TWO)",
+      "topic": "Secrets Manager vs Parameter Store",
+      "why_wrong": {
+        "2": "A public S3 bucket exposes the credentials to anyone on the internet.",
+        "1": "Hardcoded credentials in an image are visible to anyone with the image and cannot rotate.",
+        "4": "A plaintext file on the host exposes the credentials to anyone with host access."
+      },
+      "service": "Secrets Manager"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A gateway VPC endpoint for S3 routes traffic to S3 over the AWS private network, so instances in private subnets can reach S3 without any internet connectivity.",
+      "id": "D1-008",
+      "options": [
+        "A VPN connection to the corporate network",
+        "A NAT gateway in a public subnet",
+        "An interface VPC endpoint for Amazon EC2",
+        "A gateway VPC endpoint for Amazon S3"
+      ],
+      "question": "An application in a private subnet must read objects from Amazon S3, but the company forbids any traffic from the VPC to the public internet. Which solution allows S3 access without an internet gateway or NAT gateway?",
+      "topic": "VPC endpoints",
+      "why_wrong": {
+        "2": "An interface endpoint for EC2 does not provide access to S3.",
+        "1": "A NAT gateway requires internet-bound traffic and an internet gateway, which the company forbids.",
+        "0": "A VPN connects the VPC to a corporate network, not to the S3 service."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "AWS WAF inspects HTTP requests at the load balancer and can block SQL injection patterns and specific IP addresses with managed or custom rules.",
+      "id": "D1-009",
+      "options": [
+        "AWS WAF attached to the Application Load Balancer",
+        "AWS Shield Standard",
+        "Amazon Inspector",
+        "Amazon GuardDuty"
+      ],
+      "question": "A public web application behind an Application Load Balancer is receiving SQL injection attempts and requests from known malicious IP addresses. Which service can block these requests before they reach the application?",
+      "topic": "AWS WAF",
+      "why_wrong": {
+        "3": "GuardDuty detects threats and raises findings; it does not block web requests inline.",
+        "1": "Shield Standard protects against DDoS attacks at the network layer, not application-layer SQL injection.",
+        "2": "Inspector scans for software vulnerabilities; it does not filter live web traffic."
+      },
+      "service": "WAF"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "An SCP applied at the organization root sets a permission boundary that applies to every account, and even administrators cannot exceed it.",
+      "id": "D1-010",
+      "options": [
+        "A service control policy (SCP) denying the Region at the organization root",
+        "A security group rule in each VPC",
+        "An IAM policy attached to each admin user",
+        "Enabling AWS CloudTrail in each account"
+      ],
+      "question": "A company uses AWS Organizations with multiple accounts. It wants to guarantee that no account in the organization can ever create resources in a specific AWS Region, even for administrators. Which control enforces this?",
+      "topic": "AWS Organizations and SCPs",
+      "why_wrong": {
+        "2": "IAM policies can be changed by administrators, so they cannot guarantee the restriction.",
+        "1": "Security groups filter network traffic; they cannot restrict which Region resources are created in.",
+        "3": "CloudTrail only records activity; it does not prevent actions."
+      },
+      "service": "Organizations"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Cross-account access uses an IAM role in the target account whose trust policy names the trusted account, letting engineers assume the role with temporary credentials.",
+      "id": "D1-011",
+      "options": [
+        "Create IAM users in the production account for each engineer",
+        "Copy the production account root credentials to the security team",
+        "Make the production resources public and restrict by IP address",
+        "Create an IAM role in the production account with a trust policy allowing the security account to assume it"
+      ],
+      "question": "A company has a production account and a separate security account. Security engineers in the security account need read-only access to production resources, but the company must not create IAM users in the production account. How should this be set up?",
+      "topic": "Cross-account access with roles",
+      "why_wrong": {
+        "1": "Sharing root credentials is never acceptable and cannot be scoped or audited per person.",
+        "0": "Creating IAM users in the production account is exactly what the company wants to avoid.",
+        "2": "Making resources public exposes them to everyone, not just the security team."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "GuardDuty continuously analyzes CloudTrail, VPC Flow Logs, and DNS logs with threat intelligence to detect compromised instances and stolen credentials.",
+      "id": "D1-012",
+      "options": [
+        "AWS Config",
+        "AWS WAF",
+        "Amazon GuardDuty",
+        "AWS Certificate Manager"
+      ],
+      "question": "A company wants to be alerted if an EC2 instance starts communicating with a known malicious IP address or if an IAM user's credentials are used from an unusual location. Which service detects these threats automatically?",
+      "topic": "GuardDuty",
+      "why_wrong": {
+        "1": "WAF filters HTTP requests to web applications; it does not monitor EC2 network behavior or credential use.",
+        "0": "Config evaluates resource compliance; it does not detect active threats.",
+        "3": "Certificate Manager issues and manages TLS certificates; it does not monitor for threats."
+      },
+      "service": "GuardDuty"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "A TLS certificate from ACM enables HTTPS on the API endpoint, encrypting all traffic between clients and the API in transit.",
+      "id": "D1-013",
+      "options": [
+        "Use an HTTP (not HTTPS) endpoint with an API key",
+        "Require HTTPS by using a TLS certificate from AWS Certificate Manager",
+        "Encrypt the API response payload with a KMS key only",
+        "Enable S3 versioning on the API's storage bucket"
+      ],
+      "question": "A company exposes a REST API through Amazon API Gateway and must ensure all client traffic is encrypted in transit. Which approach achieves this?",
+      "topic": "Encryption in transit",
+      "why_wrong": {
+        "3": "S3 versioning protects stored objects; it does not encrypt network traffic.",
+        "0": "An HTTP endpoint with an API key sends data in plaintext, which anyone on the path can read.",
+        "2": "Encrypting only the payload with KMS does not protect the rest of the request and is not a substitute for TLS."
+      },
+      "service": "ACM"
+    },
+    {
+      "correct": [
+        0,
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "Network ACLs are stateless subnet-level controls that support explicit deny rules, and security groups provide stateful instance-level filtering, giving defense in depth.",
+      "id": "D1-014",
+      "options": [
+        "A security group attached to each instance",
+        "A network ACL with an explicit deny rule for the malicious IP range",
+        "An IAM policy denying the IP range",
+        "An S3 bucket policy",
+        "A route table that blackholes the malicious IP range"
+      ],
+      "question": "A company runs a multi-tier application in a VPC. The security team wants a stateless, subnet-level control that can explicitly deny traffic from a specific malicious IP address range, in addition to instance-level security groups. Which TWO controls together provide this layered defense? (Select TWO)",
+      "topic": "Security groups vs network ACLs",
+      "why_wrong": {
+        "2": "IAM policies control AWS API access, not network traffic to a VPC.",
+        "3": "An S3 bucket policy controls access to S3 objects, not traffic into a subnet.",
+        "4": "Route tables direct traffic to destinations; they cannot filter or deny traffic by source IP."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "AWS Config records resource configurations and evaluates them against managed rules such as encrypted S3 buckets and restricted SSH, flagging noncompliant resources.",
+      "id": "D1-015",
+      "options": [
+        "AWS Config with managed rules",
+        "AWS CloudTrail",
+        "AWS Trusted Advisor",
+        "Amazon CloudWatch Logs"
+      ],
+      "question": "A company must prove that all S3 buckets are encrypted and that no security group allows unrestricted SSH access, and it needs an alert whenever a resource drifts out of compliance. Which service continuously evaluates resource configurations against these rules?",
+      "topic": "AWS Config",
+      "why_wrong": {
+        "1": "CloudTrail records API calls but does not evaluate whether configurations comply with rules.",
+        "3": "CloudWatch Logs stores logs; it does not evaluate resource configuration compliance.",
+        "2": "Trusted Advisor gives best-practice recommendations but does not continuously evaluate custom compliance rules."
+      },
+      "service": "Config"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "SSM Session Manager gives browser-based shell access through the SSM agent using IAM credentials, so no inbound port 22 and no bastion host are needed.",
+      "id": "D1-016",
+      "options": [
+        "Use AWS Systems Manager Session Manager to connect through the SSM agent",
+        "Open port 22 in the security group to the administrator's IP address",
+        "Place a bastion host in a public subnet and allow SSH from anywhere",
+        "Use a NAT gateway to allow inbound SSH"
+      ],
+      "question": "A company runs EC2 instances in private subnets with no public IP addresses. Administrators need occasional shell access, but the security team forbids opening inbound SSH ports and does not want to manage a bastion host. Which solution provides access?",
+      "topic": "Bastion hosts vs SSM Session Manager",
+      "why_wrong": {
+        "1": "Opening port 22 creates an inbound attack surface and requires managing source IP allowlists.",
+        "2": "A bastion host is exactly what the company wants to avoid managing, and it still needs an open SSH port.",
+        "3": "A NAT gateway allows outbound traffic only; it cannot provide inbound SSH access."
+      },
+      "service": "Systems Manager"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Envelope encryption encrypts data with a data key and encrypts that data key with a KMS master key, combining fast symmetric encryption with centralized key management.",
+      "id": "D1-017",
+      "options": [
+        "Encrypt every object with the same KMS key directly",
+        "Store the encryption key in the same S3 bucket as the data",
+        "Encrypt the data with an RSA public key stored in the application",
+        "Envelope encryption: encrypt the data with a data key, then encrypt the data key with a KMS key"
+      ],
+      "question": "An application must encrypt large files with unique keys per file, but the keys must be protected by a centrally managed KMS key. Which encryption pattern achieves this?",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "0": "Using one KMS key directly for all data does not give each file its own data key.",
+        "2": "An RSA public key stored in the application is not centrally managed and cannot be rotated or audited like a KMS key.",
+        "1": "Storing the encryption key next to the data defeats the purpose of encryption."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "ACM can provision a public TLS certificate for the domain and attach it to the Application Load Balancer, enabling HTTPS termination at the load balancer.",
+      "id": "D1-018",
+      "options": [
+        "Enable AWS Shield Advanced on the load balancer",
+        "Use an S3 bucket policy to require HTTPS",
+        "Generate a self-signed certificate on each EC2 instance",
+        "Request a public certificate from AWS Certificate Manager and attach it to the Application Load Balancer"
+      ],
+      "question": "A company runs a website behind an Application Load Balancer and needs HTTPS for its custom domain, with automatic certificate renewal and no manual key management. Which approach meets this requirement?",
+      "topic": "ACM and TLS",
+      "why_wrong": {
+        "2": "Self-signed certificates trigger browser warnings and must be renewed and distributed manually.",
+        "0": "Shield Advanced protects against DDoS attacks; it does not issue TLS certificates.",
+        "1": "An S3 bucket policy controls S3 access only and cannot provide a TLS certificate for a load balancer."
+      },
+      "service": "ACM"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "AWS IAM Identity Center provides centralized SSO so employees sign in once and get access to the accounts and applications they are assigned, with permissions managed in one place.",
+      "id": "D1-019",
+      "options": [
+        "AWS Secrets Manager",
+        "AWS Organizations alone",
+        "AWS CloudTrail",
+        "AWS IAM Identity Center"
+      ],
+      "question": "A company has 15 AWS accounts and wants employees to sign in once with their corporate credentials and get access to only the accounts they are assigned to, without creating IAM users in each account. Which service provides this centralized access?",
+      "topic": "IAM Identity Center",
+      "why_wrong": {
+        "1": "Organizations groups accounts but does not provide single sign-on for users.",
+        "0": "Secrets Manager stores secrets; it does not provide SSO or user access management.",
+        "2": "CloudTrail audits API calls; it does not authenticate users."
+      },
+      "service": "IAM Identity Center"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "A bucket policy is a resource-based JSON policy that grants or denies access to the bucket and its objects, and it can include conditions such as source IP.",
+      "id": "D1-020",
+      "options": [
+        "An S3 bucket ACL granting access to a canonical user ID",
+        "An S3 bucket policy with an aws:SourceIp condition",
+        "An S3 lifecycle rule",
+        "S3 Transfer Acceleration"
+      ],
+      "question": "A company wants to allow a partner's IP addresses to download files from a specific S3 bucket while denying everyone else, without creating any IAM users. Which mechanism can enforce this IP restriction?",
+      "topic": "S3 bucket policies vs ACLs",
+      "why_wrong": {
+        "0": "ACLs grant access to specific AWS accounts or predefined groups; they cannot restrict by source IP.",
+        "3": "Transfer Acceleration speeds up transfers; it does not control access.",
+        "2": "Lifecycle rules manage object transitions and expiry; they cannot restrict access by IP."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "A VPC interface endpoint for KMS lets the function reach KMS privately, and PrivateLink keeps traffic off the public internet.",
+      "id": "D1-021",
+      "options": [
+        "A VPC interface endpoint for AWS KMS",
+        "A NAT gateway for internet access",
+        "AWS PrivateLink via an interface endpoint to reach the service privately",
+        "An internet gateway attached to the VPC",
+        "A VPC gateway endpoint for Amazon DynamoDB"
+      ],
+      "question": "A Lambda function runs inside a private VPC with no internet access. It must call AWS KMS to decrypt data keys, and all traffic must stay on the AWS private network. Which TWO options enable this? (Select TWO)",
+      "topic": "VPC endpoints",
+      "why_wrong": {
+        "4": "A gateway endpoint for DynamoDB provides access to DynamoDB, not KMS.",
+        "1": "A NAT gateway routes traffic to the public internet, violating the no-internet requirement.",
+        "3": "An internet gateway provides internet connectivity, which the function must not use."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "An SCP denies use of the root user in member accounts while the management account retains it, enforcing the rule centrally.",
+      "id": "D1-022",
+      "options": [
+        "A security group blocking root logins",
+        "A service control policy (SCP) that denies all actions when the principal is the root user",
+        "Enabling MFA on each account's root user",
+        "An IAM policy attached to the root user in each account"
+      ],
+      "question": "A company wants to ensure that no one can use the root user in any member account of its organization, to prevent accidental or malicious destructive actions. Which control enforces this across all accounts?",
+      "topic": "AWS Organizations and SCPs",
+      "why_wrong": {
+        "3": "You cannot attach an IAM policy to the root user, and SCPs are the correct organization-wide control.",
+        "0": "Security groups control network traffic, not AWS API authentication.",
+        "2": "MFA protects the root user but still allows root sign-in; it does not block root use entirely."
+      },
+      "service": "Organizations"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "S3 Object Lock in compliance mode prevents any user, including the root user, from deleting or overwriting objects until the retention period expires, and versioning keeps object history.",
+      "id": "D1-023",
+      "options": [
+        "Enable S3 versioning only",
+        "Enable S3 Object Lock in compliance mode with a retention period, and enable versioning",
+        "Use an S3 lifecycle policy to delete old objects",
+        "Enable S3 Block Public Access"
+      ],
+      "question": "A financial company must retain transaction records in S3 for 7 years and prove that no one, including administrators, can delete or modify them before the retention period ends. Which combination enforces this immutability?",
+      "topic": "S3 Object Lock and versioning",
+      "why_wrong": {
+        "0": "Versioning alone keeps old versions but does not prevent deletion of objects.",
+        "3": "Block Public Access controls public access; it does not prevent deletion by authorized users.",
+        "2": "A lifecycle policy deletes objects on a schedule; it does not make them immutable."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Macie uses machine learning to discover sensitive data such as personally identifiable information in S3 buckets and reports where it is exposed.",
+      "id": "D1-024",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Macie",
+        "AWS Config",
+        "Amazon GuardDuty"
+      ],
+      "question": "A company stores large amounts of unstructured data in Amazon S3 and needs to automatically discover where personally identifiable information (PII) is stored and flag buckets that expose it. Which service is designed for this?",
+      "topic": "Amazon Macie",
+      "why_wrong": {
+        "2": "Config evaluates resource configuration compliance; it does not scan object contents for PII.",
+        "3": "GuardDuty detects threats and malicious activity; it does not classify sensitive data in S3.",
+        "0": "CloudTrail records API calls; it does not inspect S3 object contents."
+      },
+      "service": "Macie"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Security Hub collects findings from GuardDuty, Inspector, and other services into one dashboard with standardized severity, reducing the need to check each service separately.",
+      "id": "D1-025",
+      "options": [
+        "AWS Systems Manager",
+        "Amazon CloudWatch Alarms",
+        "AWS Security Hub",
+        "AWS CloudTrail"
+      ],
+      "question": "A security team receives findings from GuardDuty, Amazon Inspector, and AWS Config, but they are scattered across services. Which service centralizes these security findings into a single view with severity scores?",
+      "topic": "Security Hub",
+      "why_wrong": {
+        "3": "CloudTrail records API activity; it does not aggregate security findings from multiple services.",
+        "1": "CloudWatch Alarms notify on metric thresholds; they do not centralize security findings.",
+        "0": "Systems Manager manages operational tasks; it does not aggregate security findings."
+      },
+      "service": "Security Hub"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "STS returns short-lived credentials that expire automatically, so a stolen token is only useful for a brief window and no long-term key exists to rotate.",
+      "id": "D1-026",
+      "options": [
+        "Use AWS STS to issue temporary credentials that expire after the session",
+        "Create a permanent IAM user access key for the job",
+        "Store a long-term access key in an S3 bucket the job reads",
+        "Embed the account root credentials in the job configuration"
+      ],
+      "question": "A nightly batch job running outside AWS needs to upload files to an S3 bucket for 15 minutes. The company wants the job's credentials to stop working automatically after the job finishes, with no manual cleanup. Which approach achieves this?",
+      "topic": "STS temporary credentials",
+      "why_wrong": {
+        "1": "A permanent access key stays valid until someone manually deletes it, creating a long-lived risk.",
+        "3": "Root credentials must never be embedded in job configuration.",
+        "2": "A long-term key stored in S3 remains valid indefinitely and can be stolen from the bucket."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "VPC Flow Logs capture information about IP traffic going to and from network interfaces in a VPC, which helps diagnose rejected connections and audit traffic.",
+      "id": "D1-027",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Inspector",
+        "AWS Config",
+        "VPC Flow Logs"
+      ],
+      "question": "A company's application in a VPC intermittently fails to connect to a database, and the team suspects a security group or network ACL is blocking the traffic. Which service records the actual network traffic to help diagnose the blocked connections?",
+      "topic": "VPC Flow Logs",
+      "why_wrong": {
+        "0": "CloudTrail records API calls, not network packet flows.",
+        "2": "Config tracks resource configuration, not live network traffic.",
+        "1": "Inspector scans for vulnerabilities; it does not record network flows."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0,
+        4
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "Automatic key rotation generates new key material yearly while keeping old material available to decrypt older data, and envelope encryption keeps data keys protected by the master key.",
+      "id": "D1-028",
+      "options": [
+        "Enable automatic key rotation on the customer managed KMS key",
+        "Disable the KMS key every month and create a new one",
+        "Use a new customer managed key for each object",
+        "Rotate the KMS key manually by deleting it",
+        "Use envelope encryption so data keys are protected by the KMS key"
+      ],
+      "question": "A company encrypts data with a customer managed KMS key and must meet a compliance requirement to rotate key material annually without making previously encrypted data unreadable. Which TWO practices satisfy this requirement? (Select TWO)",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "1": "Disabling a key blocks decryption of all data encrypted with it, causing an outage.",
+        "3": "Deleting a KMS key permanently destroys access to all data encrypted with it.",
+        "2": "A separate key per object is unmanageable and does not implement annual rotation."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Shield Advanced provides always-on DDoS detection, mitigation, and access to the AWS DDoS Response Team, plus cost protection for scaling during an attack.",
+      "id": "D1-029",
+      "options": [
+        "AWS Shield Advanced",
+        "AWS Firewall Manager",
+        "AWS Shield Standard",
+        "AWS WAF"
+      ],
+      "question": "A company runs a high-profile public service and expects large Layer 3 and Layer 4 DDoS attacks. It needs 24/7 access to the AWS DDoS Response Team and protection against the cost of scaling during an attack. Which service provides this?",
+      "topic": "AWS Shield",
+      "why_wrong": {
+        "2": "Shield Standard provides basic DDoS protection but no DRT access or cost protection.",
+        "3": "WAF filters application-layer HTTP requests; it does not provide DRT support or cost protection.",
+        "1": "Firewall Manager centrally manages WAF rules; it does not provide DDoS response team access."
+      },
+      "service": "Shield"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "SSM Session Manager tunnels access through the SSM service using IAM authentication, so no public IP, no bastion, and no open inbound ports are needed.",
+      "id": "D1-030",
+      "options": [
+        "Connect with AWS Systems Manager Session Manager using IAM authentication",
+        "Assign a public IP to each instance and open SSH to the world",
+        "Create an IAM user for each administrator with a permanent access key",
+        "Use an Application Load Balancer to forward SSH traffic"
+      ],
+      "question": "A company must give administrators shell access to EC2 instances in private subnets. The solution must not expose any instance to the internet and must log every session for auditing. Which approach meets both requirements?",
+      "topic": "Bastion hosts vs SSM Session Manager",
+      "why_wrong": {
+        "1": "A public IP with SSH open to the world exposes the instance to internet attacks.",
+        "3": "An Application Load Balancer is designed for HTTP traffic, not SSH shell access.",
+        "2": "Permanent access keys do not provide shell access or session logging."
+      },
+      "service": "Systems Manager"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "S3 Block Public Access can be enabled at the bucket level to block public ACLs and policies, preventing that specific bucket from becoming public.",
+      "id": "D1-031",
+      "options": [
+        "Enable S3 versioning",
+        "Use an IAM role for the bucket",
+        "Enable S3 Block Public Access on that bucket",
+        "Enable AWS CloudTrail data events"
+      ],
+      "question": "A company has one S3 bucket that must never be public, even if a developer accidentally attaches a policy allowing public read access. Which setting guarantees the bucket stays private?",
+      "topic": "S3 Block Public Access",
+      "why_wrong": {
+        "0": "Versioning preserves object history; it does not block public access.",
+        "1": "IAM roles are for granting permissions to AWS principals, not for blocking public bucket access.",
+        "3": "CloudTrail data events only record access; they do not prevent it."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A permissions boundary caps the maximum permissions a role can have, so even a broad policy attached to the role cannot exceed that boundary.",
+      "id": "D1-032",
+      "options": [
+        "An SCP on the organization",
+        "A security group on the instances",
+        "A resource-based policy on the S3 bucket",
+        "A permissions boundary policy on the role"
+      ],
+      "question": "A company lets application teams create their own IAM roles, but it wants to guarantee that no team role can ever get administrative permissions, regardless of what policies the team attaches. Which mechanism sets this maximum permissions ceiling?",
+      "topic": "IAM least privilege",
+      "why_wrong": {
+        "0": "An SCP applies at the organization level and is a separate control; it does not set a per-role ceiling managed by the team.",
+        "1": "Security groups control network traffic, not IAM permissions.",
+        "2": "A bucket policy controls access to one bucket, not the maximum permissions of a role."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A gateway endpoint for S3 is free and routes S3 traffic over the AWS private network, while an interface endpoint would be used for services that only support PrivateLink.",
+      "id": "D1-033",
+      "options": [
+        "Use an interface VPC endpoint for Amazon S3",
+        "Use a Direct Connect connection to S3",
+        "Use a gateway VPC endpoint for Amazon S3",
+        "Use a NAT gateway to reach S3 over the internet"
+      ],
+      "question": "A company wants its private-subnet instances to access Amazon S3 without any internet traffic and without paying hourly endpoint charges. Which endpoint type is designed for S3 and has no hourly cost?",
+      "topic": "VPC endpoints",
+      "why_wrong": {
+        "0": "S3 supports a gateway endpoint; an interface endpoint for S3 costs hourly and is not the standard choice.",
+        "3": "A NAT gateway sends traffic to the internet and incurs data processing charges.",
+        "1": "Direct Connect is a dedicated private network link to AWS, far more expensive than a gateway endpoint."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "AWS WAF managed rules for SQL injection and cross-site scripting inspect request bodies and block matching attacks before they reach the application.",
+      "id": "D1-034",
+      "options": [
+        "AWS Shield Standard",
+        "AWS WAF with managed rules for SQL injection and cross-site scripting",
+        "Amazon GuardDuty",
+        "AWS Config"
+      ],
+      "question": "A web application must block common web exploits such as SQL injection and cross-site scripting (XSS) at the edge, before requests reach the application servers. Which service provides managed rules for these attacks?",
+      "topic": "AWS WAF",
+      "why_wrong": {
+        "2": "GuardDuty detects threats from logs; it does not block web exploits inline.",
+        "0": "Shield Standard protects against network-layer DDoS, not application-layer exploits.",
+        "3": "Config evaluates resource compliance; it does not inspect HTTP requests."
+      },
+      "service": "WAF"
+    },
+    {
+      "correct": [
+        2,
+        4
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Log file validation makes any tampering detectable, Object Lock makes the logs immutable during retention, and storing them in a separate account keeps them out of reach of the administrators being audited.",
+      "id": "D1-035",
+      "options": [
+        "Enable CloudTrail only in one Region",
+        "Disable CloudTrail during maintenance windows",
+        "Deliver the logs to an S3 bucket in a separate, dedicated log archive account with access limited to auditors",
+        "Store CloudTrail logs in a bucket with public read access",
+        "Enable CloudTrail log file validation and deliver logs to an S3 bucket with Object Lock"
+      ],
+      "question": "A regulated company must ensure its CloudTrail audit logs cannot be altered or deleted by anyone, including administrators, and that any tampering would be detectable. Which configuration achieves this? (Select TWO)",
+      "topic": "CloudTrail",
+      "why_wrong": {
+        "0": "Enabling CloudTrail in only one Region misses API activity in other Regions.",
+        "3": "Public read access on the log bucket exposes audit data to the internet.",
+        "1": "Disabling CloudTrail creates gaps in the audit trail."
+      },
+      "service": "CloudTrail"
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A resource-based policy on the KMS key can grant the second account access, and the second account's IAM policy must also allow use of the key.",
+      "id": "D1-036",
+      "options": [
+        "Disable the KMS key and re-enable it in the second account",
+        "Add an IAM policy in the second account allowing use of the key",
+        "Share the first account's root credentials with the second account",
+        "Add the second account to the KMS key policy in the first account",
+        "Make the KMS key public"
+      ],
+      "question": "A company has an encrypted S3 bucket in Account A using a customer managed KMS key. An application in Account B needs to decrypt objects from that bucket. Which TWO steps are required for cross-account access to work? (Select TWO)",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "4": "KMS keys cannot be made public; sharing a key this way is not possible.",
+        "2": "Sharing root credentials is never acceptable and does not grant KMS access properly.",
+        "0": "A KMS key belongs to one account and cannot be moved to another account."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "An SCP denies the action at the organization level, so even if an account's IAM policies allow it, the action is blocked.",
+      "id": "D1-037",
+      "options": [
+        "Apply an SCP at the organization root denying s3:PutBucketPublicAccessBlock changes",
+        "Attach an IAM policy to every user denying the action",
+        "Send a CloudWatch alarm when the action occurs",
+        "Enable AWS Config rules in every account"
+      ],
+      "question": "A company wants to prevent any user in any account from disabling S3 Block Public Access on any bucket. The restriction must apply even to account administrators. Which control enforces this?",
+      "topic": "AWS Organizations and SCPs",
+      "why_wrong": {
+        "1": "Administrators can modify their own IAM policies, so an IAM policy cannot guarantee the restriction.",
+        "3": "Config rules detect noncompliance after the fact; they do not prevent the action.",
+        "2": "A CloudWatch alarm only notifies after the change has already happened."
+      },
+      "service": "Organizations"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Secrets Manager is built for secrets with rotation and auditing, while Parameter Store SecureString is better suited to configuration values that rarely change.",
+      "id": "D1-038",
+      "options": [
+        "Store the database password in AWS Secrets Manager and the application settings in Parameter Store",
+        "Store both as plaintext environment variables in the task definition",
+        "Store both in a public S3 bucket",
+        "Store the database password in Parameter Store without encryption"
+      ],
+      "question": "An application needs a database password that rotates monthly and a set of rarely changing application configuration values. Which approach stores each in the most appropriate service?",
+      "topic": "Secrets Manager vs Parameter Store",
+      "why_wrong": {
+        "2": "A public S3 bucket exposes both secrets and configuration to the internet.",
+        "1": "Plaintext environment variables expose the password to anyone who can view the task definition.",
+        "3": "An unencrypted parameter exposes the password in plaintext."
+      },
+      "service": "Secrets Manager"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "An interface VPC endpoint uses AWS PrivateLink to expose the service inside the VPC with a private IP, so traffic never traverses the internet.",
+      "id": "D1-039",
+      "options": [
+        "Open the service to the public internet and whitelist the VPC's public IP",
+        "Create a NAT gateway in a public subnet",
+        "Create a VPC peering connection to the service",
+        "Create an interface VPC endpoint for the service using AWS PrivateLink"
+      ],
+      "question": "A company runs workloads in a private VPC and must call a third-party SaaS application that is available through AWS PrivateLink. Traffic must never leave the AWS network. How should the connection be set up?",
+      "topic": "AWS PrivateLink",
+      "why_wrong": {
+        "1": "A NAT gateway routes traffic through the public internet, violating the requirement.",
+        "0": "Whitelisting a public IP still sends traffic over the internet.",
+        "2": "VPC peering connects two VPCs; it cannot connect to a PrivateLink service."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "Shield Standard is automatically enabled for all AWS customers at no extra cost and protects against common network and transport layer DDoS attacks.",
+      "id": "D1-040",
+      "options": [
+        "AWS Shield Standard, which is automatically enabled at no extra cost",
+        "AWS WAF with a rate-based rule",
+        "AWS Shield Advanced",
+        "Amazon GuardDuty"
+      ],
+      "question": "A small company wants basic protection against common DDoS attacks for its public website without paying for an additional service. Which option is already included with AWS at no extra charge?",
+      "topic": "AWS Shield",
+      "why_wrong": {
+        "2": "Shield Advanced is a paid subscription with additional features.",
+        "1": "A WAF rate-based rule limits request rates but is not DDoS protection and has its own cost.",
+        "3": "GuardDuty detects threats; it does not mitigate DDoS attacks."
+      },
+      "service": "Shield"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A role's trust policy defines exactly which principals may assume it, and the role's permission policy limits what it can do, implementing least privilege for the partner.",
+      "id": "D1-041",
+      "options": [
+        "Create an IAM role with a trust policy for the partner's account and a permission policy scoped to the needed actions",
+        "Share the account's access keys with the partner",
+        "Make the resources public and share the URLs",
+        "Create an IAM user with AdministratorAccess for the partner"
+      ],
+      "question": "A company must give an external partner temporary access to read specific objects in an S3 bucket. The access must be limited to the partner's AWS account and to those objects only. Which approach follows least privilege?",
+      "topic": "Cross-account access with roles",
+      "why_wrong": {
+        "3": "AdministratorAccess gives the partner full control of the account.",
+        "1": "Sharing access keys exposes long-term credentials that cannot be scoped to the partner's account.",
+        "2": "Making resources public exposes them to everyone, not just the partner."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        0,
+        4
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A gateway endpoint covers S3 traffic privately and at no hourly cost, while an interface endpoint with PrivateLink is the correct way to reach DynamoDB privately from the VPC.",
+      "id": "D1-042",
+      "options": [
+        "A gateway VPC endpoint for Amazon S3",
+        "An internet gateway",
+        "A VPC peering connection to a service VPC",
+        "A NAT gateway for internet access to both services",
+        "An interface VPC endpoint for Amazon DynamoDB"
+      ],
+      "question": "An application in a private subnet must reach Amazon S3 and Amazon DynamoDB without any internet access, and the solution must keep traffic on the AWS private network. Which TWO endpoint types enable this? (Select TWO)",
+      "topic": "VPC endpoints",
+      "why_wrong": {
+        "3": "A NAT gateway routes traffic to the internet, which the application must not use.",
+        "1": "An internet gateway provides internet connectivity, which is not allowed.",
+        "2": "VPC peering connects VPCs; it does not provide access to AWS services."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "A resource-based bucket policy can deny all principals except a specific role, and an SCP can add an organization-wide guardrail, but the bucket policy is the direct mechanism that overrides identity-based grants.",
+      "id": "D1-043",
+      "options": [
+        "S3 Block Public Access alone",
+        "An IAM policy attached to the application role",
+        "A bucket policy that denies access to all principals except the application's role",
+        "An S3 ACL granting access to the application role"
+      ],
+      "question": "A company stores highly sensitive data in an S3 bucket. It must ensure that only one specific IAM role can access the bucket, even if some other user in the account has a broad IAM policy allowing S3 access. Which mechanism enforces this restriction?",
+      "topic": "S3 bucket policies vs ACLs",
+      "why_wrong": {
+        "1": "An IAM policy on the application role grants access; it cannot restrict other users' broad policies.",
+        "0": "Block Public Access only blocks public access; it does not restrict access by authenticated users in the account.",
+        "3": "ACLs are a legacy mechanism and cannot express a deny-all-except-one-role rule."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Network ACLs are stateless, so both inbound and outbound rules must explicitly allow the traffic, unlike stateful security groups.",
+      "id": "D1-044",
+      "options": [
+        "Security groups are stateless and need explicit outbound rules",
+        "Network ACLs apply to individual instances",
+        "Network ACLs are stateless, so explicit rules are required for both directions",
+        "Security groups support explicit deny rules"
+      ],
+      "question": "A company adds a network ACL rule allowing inbound HTTPS traffic to a subnet, but the application still cannot respond to requests. What is the most likely cause?",
+      "topic": "Security groups vs network ACLs",
+      "why_wrong": {
+        "0": "Security groups are stateful and automatically allow return traffic.",
+        "1": "Network ACLs apply at the subnet level, not to individual instances.",
+        "3": "Security groups do not support explicit deny rules; they only allow traffic."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "GuardDuty findings include severity and recommended remediation steps, and Security Hub centralizes them for the team to act on.",
+      "id": "D1-045",
+      "options": [
+        "Amazon Macie findings",
+        "Amazon GuardDuty findings reviewed in AWS Security Hub",
+        "AWS CloudTrail logs only",
+        "AWS Config rules only"
+      ],
+      "question": "A security team wants automated detection of compromised EC2 instances, unusual API calls, and malicious DNS lookups, with all findings in one dashboard. Which combination provides this detection and centralization?",
+      "topic": "GuardDuty",
+      "why_wrong": {
+        "2": "CloudTrail records API calls but does not analyze them for threats.",
+        "3": "Config evaluates configuration compliance; it does not detect compromised instances or malicious DNS.",
+        "0": "Macie finds sensitive data in S3; it does not detect compromised instances or malicious DNS."
+      },
+      "service": "GuardDuty"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A KMS key policy is the primary control for a KMS key; it can grant the specific IAM role in the other account permission to use the key for decryption.",
+      "id": "D1-046",
+      "options": [
+        "Create a new KMS key in the other account with the same alias",
+        "Add the application's IAM role from the other account to the KMS key policy",
+        "Disable key rotation on the KMS key",
+        "Attach an S3 bucket policy to the KMS key"
+      ],
+      "question": "An application in Account B must decrypt data encrypted with a customer managed KMS key in Account A. The S3 bucket policy already allows the application role to read the objects, but decryption still fails with AccessDenied. What is missing?",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "3": "S3 bucket policies control S3 access, not KMS key usage.",
+        "0": "A new key in Account B cannot decrypt data encrypted with the key in Account A.",
+        "2": "Key rotation does not affect whether another account can use the key."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "Security groups are stateful, so the response to an allowed inbound request is automatically allowed out, while network ACLs require explicit rules for both directions.",
+      "id": "D1-047",
+      "options": [
+        "Security groups support deny rules and network ACLs do not",
+        "Security groups are stateful and network ACLs are stateless",
+        "Security groups apply to subnets and network ACLs apply to instances",
+        "Security groups are stateless and network ACLs are stateful"
+      ],
+      "question": "A developer is confused about why a security group allows return traffic automatically, but a network ACL with the same inbound rule blocks the response. What is the fundamental difference?",
+      "topic": "Security groups vs network ACLs",
+      "why_wrong": {
+        "3": "The statement is reversed: security groups are stateful, network ACLs are stateless.",
+        "2": "The scope is reversed: security groups attach to instances, network ACLs attach to subnets.",
+        "0": "The opposite is true: network ACLs support explicit deny rules, security groups do not."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "AWS WAF rate-based rules track requests per IP and block an IP automatically when it exceeds the threshold, stopping floods at the application layer.",
+      "id": "D1-048",
+      "options": [
+        "AWS WAF with a rate-based rule on the Application Load Balancer",
+        "Amazon GuardDuty",
+        "AWS Shield Standard alone",
+        "A security group rate limit"
+      ],
+      "question": "A public API behind an Application Load Balancer is being flooded with thousands of requests per second from a small set of IP addresses. Which solution automatically blocks those IP addresses once they exceed a request threshold?",
+      "topic": "AWS WAF",
+      "why_wrong": {
+        "2": "Shield Standard protects against network-layer DDoS but does not rate-limit individual IPs at the application layer.",
+        "3": "Security groups filter by port and address but have no rate-limiting capability.",
+        "1": "GuardDuty detects threats but does not block requests inline."
+      },
+      "service": "WAF"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "A permission policy grants access, but an SCP denies it at the organization level, and the SCP wins. The engineer must request an SCP exception or a change to the SCP.",
+      "id": "D1-049",
+      "options": [
+        "The security group is blocking the API call",
+        "The SCP denies the action, and SCPs override IAM policies, so the action is blocked regardless of the IAM policy",
+        "The user's credentials have expired",
+        "The IAM policy is incorrect and must be recreated"
+      ],
+      "question": "An engineer has an IAM policy that allows ec2:RunInstances, but every attempt to launch an instance fails with AccessDenied. An SCP at the organization root denies ec2:RunInstances in that Region. What explains the failure?",
+      "topic": "AWS Organizations and SCPs",
+      "why_wrong": {
+        "3": "The IAM policy correctly allows the action; the SCP is what blocks it.",
+        "0": "Security groups control network traffic, not EC2 API authorization.",
+        "2": "Expired credentials produce a different error about invalid credentials, not AccessDenied from a policy."
+      },
+      "service": "Organizations"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "IAM Identity Center centralizes workforce access across accounts, and SCPs enforce organization-wide guardrails that no account can override.",
+      "id": "D1-050",
+      "options": [
+        "Service control policies (SCPs) to enforce guardrails across accounts",
+        "An IAM policy attached to each user in each account",
+        "AWS Secrets Manager for user passwords",
+        "AWS IAM Identity Center for centralized user access",
+        "A shared root user password across accounts"
+      ],
+      "question": "A company with 20 AWS accounts wants to centralize employee access and enforce organization-wide rules that no individual account can override. Which TWO services or features together achieve this? (Select TWO)",
+      "topic": "IAM Identity Center",
+      "why_wrong": {
+        "2": "Secrets Manager stores secrets; it does not provide centralized user access.",
+        "1": "Per-user IAM policies in each account are decentralized and can be changed by account administrators.",
+        "4": "Sharing a root password across accounts is a severe security violation."
+      },
+      "service": "IAM Identity Center"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "STS AssumeRole returns temporary credentials valid for a limited time, so the application can act in the other account without storing permanent keys.",
+      "id": "D1-051",
+      "options": [
+        "Create a permanent IAM user in the other account and store its keys in the application",
+        "Share an access key between the two accounts",
+        "Use the same IAM role ARN in both accounts",
+        "Assume an IAM role in the other account using AWS STS to get temporary credentials"
+      ],
+      "question": "An application in Account A needs to write objects to an S3 bucket in Account B for one hour each night. The company refuses to store any long-term credentials in the application. How should the application authenticate?",
+      "topic": "STS temporary credentials",
+      "why_wrong": {
+        "0": "A permanent IAM user creates long-term credentials, which the company refuses to store.",
+        "2": "A role ARN is specific to one account; the same ARN does not exist in both accounts.",
+        "1": "Sharing an access key between accounts is insecure and cannot be scoped to a single role."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "S3 Block Public Access at the account level overrides bucket policies and ACLs, so a bucket cannot become public even by mistake.",
+      "id": "D1-052",
+      "options": [
+        "Enable CloudTrail data events for the bucket",
+        "Use an IAM role instead of a bucket policy",
+        "Enable S3 versioning on the bucket",
+        "Enable S3 Block Public Access at the account level"
+      ],
+      "question": "A company wants a safety net so that no S3 bucket in its account can ever be made public, even if a developer misconfigures a bucket policy. Which single setting provides this protection?",
+      "topic": "S3 Block Public Access",
+      "why_wrong": {
+        "2": "Versioning preserves object history; it does not control public access.",
+        "1": "An IAM role grants access to a principal; it cannot block public access to a bucket.",
+        "0": "CloudTrail data events only record access; they do not prevent a bucket from becoming public."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A gateway endpoint is the private, no-hourly-cost route to S3, and an interface endpoint is the PrivateLink route for services like Amazon ECR.",
+      "id": "D1-053",
+      "options": [
+        "A gateway VPC endpoint for S3 and an interface VPC endpoint for ECR",
+        "A VPC peering connection to the AWS service VPC",
+        "A NAT gateway for both services",
+        "An internet gateway for both services"
+      ],
+      "question": "An application in a private subnet must pull container images from Amazon ECR and store artifacts in Amazon S3, with no traffic to the public internet. Which combination of VPC endpoints enables this?",
+      "topic": "VPC endpoints",
+      "why_wrong": {
+        "2": "A NAT gateway sends traffic to the internet, which is not allowed.",
+        "3": "An internet gateway provides internet connectivity, which is not allowed.",
+        "1": "VPC peering connects two VPCs; it does not provide access to AWS services."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "Security Hub aggregates findings from GuardDuty, Inspector, Macie, and Config into a single dashboard with standardized severity, making triage far easier.",
+      "id": "D1-054",
+      "options": [
+        "Enable CloudTrail in each account",
+        "Enable AWS Security Hub to centralize findings from all enabled security services",
+        "Create a CloudWatch dashboard for each service",
+        "Enable VPC Flow Logs in each VPC"
+      ],
+      "question": "A security team uses GuardDuty, Inspector, Macie, and Config, but each service has its own console and its own format. The team wants one place to see all findings with a consistent severity score. Which service provides this?",
+      "topic": "Security Hub",
+      "why_wrong": {
+        "0": "CloudTrail records API calls; it does not aggregate security findings.",
+        "2": "A CloudWatch dashboard shows metrics and logs, not a unified security findings view.",
+        "3": "VPC Flow Logs record network traffic; they do not centralize security findings."
+      },
+      "service": "Security Hub"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "Client-side encryption means the application encrypts data before sending it, so neither S3 nor KMS ever sees plaintext, giving the company full control over the encryption keys.",
+      "id": "D1-055",
+      "options": [
+        "SSE-S3 with AWS managed keys",
+        "SSE-KMS with an AWS managed key",
+        "Client-side encryption with keys managed in the company's own key store",
+        "S3 bucket policies requiring HTTPS"
+      ],
+      "question": "A company has a strict policy that plaintext data must never leave its own network, and it must manage its encryption keys entirely outside AWS. Which encryption approach meets this requirement?",
+      "topic": "KMS encryption",
+      "why_wrong": {
+        "0": "SSE-S3 encrypts data inside AWS after it arrives, so plaintext travels to AWS.",
+        "1": "SSE-KMS also encrypts data inside AWS, and the keys are managed by AWS KMS.",
+        "3": "Requiring HTTPS encrypts data in transit but does not encrypt it at rest or keep keys outside AWS."
+      },
+      "service": "KMS"
+    },
+    {
+      "correct": [
+        1,
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 1,
+      "explanation": "Both a bucket policy with a condition and an SCP denying public access enforce the requirement, and together they provide defense in depth.",
+      "id": "D1-056",
+      "options": [
+        "A lifecycle policy that encrypts objects after 30 days",
+        "An S3 bucket policy that denies s3:PutObject unless the request uses server-side encryption",
+        "An SCP that denies s3:PutObject without server-side encryption",
+        "S3 Block Public Access only",
+        "An IAM policy allowing all S3 actions"
+      ],
+      "question": "A company must ensure that every object written to a sensitive S3 bucket is encrypted with SSE-KMS, and no unencrypted object can ever be stored there. Which TWO controls together enforce this? (Select TWO)",
+      "topic": "S3 bucket policies vs ACLs",
+      "why_wrong": {
+        "3": "Block Public Access controls public access, not encryption of uploaded objects.",
+        "4": "An IAM policy allowing all S3 actions does not require encryption.",
+        "0": "Lifecycle policies cannot encrypt existing unencrypted objects after upload."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "VPC Flow Logs capture source, destination, port, and whether traffic was accepted or rejected, which is exactly what is needed to diagnose blocked connections.",
+      "id": "D1-057",
+      "options": [
+        "Enable VPC Flow Logs on the VPC and inspect rejected traffic",
+        "Enable Amazon Inspector",
+        "Enable AWS Config rules",
+        "Enable CloudTrail data events"
+      ],
+      "question": "A database in a private subnet is unreachable from an application server. The team suspects a network ACL is rejecting the traffic, but they need evidence of which traffic is being rejected and on which port. Which service provides this evidence?",
+      "topic": "VPC Flow Logs",
+      "why_wrong": {
+        "2": "Config evaluates resource compliance; it does not record network traffic.",
+        "3": "CloudTrail records API calls, not network packet flows.",
+        "1": "Inspector scans for vulnerabilities; it does not record rejected network traffic."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 1,
+      "explanation": "MFA on the root user and deleting root access keys are the two core root protections; MFA adds a second factor for sign-in, and removing access keys eliminates a major attack vector.",
+      "id": "D1-058",
+      "options": [
+        "Share the root password with the on-call team",
+        "Create an IAM user with the same permissions as root",
+        "Enable MFA on the root user and delete any root access keys",
+        "Use the root user for daily administration"
+      ],
+      "question": "A company is auditing its AWS account and finds the root user has no MFA enabled and has an active access key. What is the correct remediation?",
+      "topic": "MFA and root-user protection",
+      "why_wrong": {
+        "1": "Creating a user with root-equivalent permissions does not fix the root user's own exposure.",
+        "3": "Daily administration should use IAM roles or users, never the root user.",
+        "0": "Sharing the root password increases the risk rather than reducing it."
+      },
+      "service": "IAM"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A NAT gateway in a public subnet lets private-subnet instances reach the internet for outbound traffic such as patch downloads, while no inbound internet traffic can reach them.",
+      "id": "D1-059",
+      "options": [
+        "Place the instances in a public subnet with public IP addresses",
+        "Use a bastion host as the default route",
+        "Place a NAT gateway in a public subnet and route private-subnet traffic through it",
+        "Open all inbound ports on the instances' security groups"
+      ],
+      "question": "An application runs on EC2 instances in private subnets. The instances need to download software updates from the internet, but they must never accept inbound connections from the internet. Which solution provides this outbound-only access?",
+      "topic": "Bastion hosts vs SSM Session Manager",
+      "why_wrong": {
+        "0": "A public subnet with public IPs exposes the instances to inbound internet traffic.",
+        "3": "Opening all inbound ports exposes the instances to the internet.",
+        "1": "A bastion host provides SSH access, not a default route for outbound internet traffic."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 1,
+      "explanation": "A managed rule checks that S3 buckets have encryption enabled and flags any bucket that does not, giving continuous compliance monitoring.",
+      "id": "D1-060",
+      "options": [
+        "An AWS Config managed rule that checks S3 bucket encryption",
+        "A VPC Flow Log",
+        "A GuardDuty finding",
+        "A CloudTrail trail"
+      ],
+      "question": "A company must continuously verify that every S3 bucket in its account has server-side encryption enabled, and be notified immediately if a new bucket is created without encryption. Which service can evaluate this rule automatically?",
+      "topic": "AWS Config",
+      "why_wrong": {
+        "3": "CloudTrail records API calls but does not evaluate whether buckets are encrypted.",
+        "2": "GuardDuty detects threats; it does not check encryption configuration.",
+        "1": "VPC Flow Logs record network traffic; they do not check S3 encryption."
+      },
+      "service": "Config"
+    },
+    {
+      "id": "D1-061",
+      "domain": 1,
+      "topic": "IAM roles vs users",
+      "difficulty": "easy",
+      "question": "A company runs a fleet of EC2 instances that need to write logs to Amazon CloudWatch. The instances currently use an IAM user's access key stored in a configuration file. What is the most secure replacement for the access key?",
+      "options": [
+        "Give the instances the root user's credentials",
+        "Attach an IAM role to the EC2 instances with permission to write CloudWatch logs",
+        "Store the access key in an S3 bucket the instances can read",
+        "Create a new IAM user for each instance with its own access key"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An IAM role attached to the instances provides temporary credentials automatically, so no long-term access key needs to be stored anywhere.",
+      "why_wrong": {
+        "3": "Creating an IAM user per instance still leaves long-term credentials to manage and rotate.",
+        "2": "Storing an access key in S3 still exposes a long-term credential that can be stolen.",
+        "0": "Root credentials must never be used by applications or instances."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-062",
+      "domain": 1,
+      "topic": "IAM policy conditions",
+      "difficulty": "medium",
+      "question": "A company wants developers to be able to start and stop EC2 instances only when they are connected from the corporate office network. Which IAM policy feature enforces this location restriction?",
+      "options": [
+        "A security group allowing SSH from the office IP range",
+        "A condition element using aws:SourceIp with the office IP range",
+        "A permissions boundary on the developers' roles",
+        "An SCP denying ec2:StartInstances outside business hours"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The aws:SourceIp condition key in an IAM policy restricts the API call to requests coming from the specified IP range, which enforces the location requirement at the authorization layer.",
+      "why_wrong": {
+        "0": "A security group controls network traffic to instances, not who can call the EC2 API.",
+        "2": "A permissions boundary sets a maximum permissions ceiling; it does not check the caller's IP address.",
+        "3": "An SCP could restrict by time, but the requirement is about the source network, not the time of day."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-063",
+      "domain": 1,
+      "topic": "IAM least privilege",
+      "difficulty": "hard",
+      "question": "A data analyst needs to run SELECT queries against an Amazon Athena table that reads data from one S3 bucket, and nothing else. Which TWO policy elements together implement least privilege for this analyst? (Select TWO)",
+      "options": [
+        "Allow s3:GetObject on the specific bucket, plus s3:ListBucket on that bucket",
+        "Allow s3:* on all buckets in the account",
+        "Allow athena:* on all resources",
+        "Allow s3:GetObject only on the specific bucket and prefix used by the table",
+        "Allow athena:StartQueryExecution and athena:GetQueryResults on the workgroup"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "The analyst needs Athena query actions plus S3 read access scoped to exactly the bucket and prefix the table uses, including ListBucket so Athena can list the objects it needs to read.",
+      "why_wrong": {
+        "4": "Athena query actions alone are not enough; the analyst also needs S3 read access to the underlying data.",
+        "1": "Allowing s3:* on all buckets gives far more access than the single table requires.",
+        "2": "Allowing athena:* on all resources grants administrative Athena actions the analyst does not need."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-064",
+      "domain": 1,
+      "topic": "S3 bucket policies vs ACLs",
+      "difficulty": "easy",
+      "question": "A company receives files from a partner's AWS account into its own S3 bucket. The company wants to own the objects the partner uploads so it can control access to them. Which S3 feature makes the bucket owner the owner of all uploaded objects?",
+      "options": [
+        "S3 Object Ownership set to Bucket owner enforced, which disables ACLs",
+        "S3 versioning on the bucket",
+        "An S3 bucket ACL granting full control to the partner",
+        "An IAM policy on the partner's user"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "With Object Ownership set to Bucket owner enforced, the bucket owner automatically owns every object uploaded to the bucket, regardless of which account uploaded it, and ACLs are disabled.",
+      "why_wrong": {
+        "2": "A bucket ACL does not change who owns objects uploaded by another account.",
+        "1": "Versioning keeps old versions of objects; it does not change object ownership.",
+        "3": "An IAM policy on the partner's user controls what the partner can do, not who owns the uploaded objects."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D1-065",
+      "domain": 1,
+      "topic": "IAM policy evaluation",
+      "difficulty": "medium",
+      "question": "A user has an IAM policy that allows s3:GetObject on all buckets. An SCP on the user's account explicitly denies s3:GetObject on one specific bucket. When the user tries to read an object from that bucket, what happens?",
+      "options": [
+        "Access is allowed, because IAM policies override SCPs",
+        "Access is denied only if the user is not an administrator",
+        "Access is denied, because an explicit deny always overrides an allow",
+        "Access is allowed, because the IAM policy is more specific"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "In AWS policy evaluation, an explicit deny in any applicable policy, including an SCP, always overrides an allow from any other policy.",
+      "why_wrong": {
+        "3": "Specificity does not matter when an explicit deny exists; the deny always wins.",
+        "0": "IAM policies do not override SCPs; SCPs act as a guardrail above identity-based policies.",
+        "1": "An explicit deny applies to all principals, including administrators."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-066",
+      "domain": 1,
+      "topic": "KMS encryption",
+      "difficulty": "hard",
+      "question": "A company uses a customer managed KMS key to encrypt data in multiple AWS services. A partner application in another account needs to decrypt a small set of files, but only for the next 48 hours, and the company must be able to revoke access instantly. Which KMS feature grants this short-lived, revocable access?",
+      "options": [
+        "An IAM policy in the partner account allowing kms:Decrypt",
+        "Disabling key rotation on the KMS key",
+        "A KMS grant to the partner's role with a limited retirement schedule",
+        "A new KMS key shared with the partner account"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A KMS grant gives the partner's role temporary permission to use the key, and the company can retire the grant at any time to revoke access immediately without changing the key policy.",
+      "why_wrong": {
+        "3": "A new KMS key cannot decrypt data encrypted with the original key.",
+        "0": "An IAM policy in the partner account alone is not enough; the key policy in the owning account must also allow the use.",
+        "1": "Disabling key rotation has no effect on who can use the key."
+      },
+      "service": "KMS"
+    },
+    {
+      "id": "D1-067",
+      "domain": 1,
+      "topic": "VPC endpoints",
+      "difficulty": "hard",
+      "question": "A company creates an interface VPC endpoint for Amazon SQS so private-subnet applications can send messages without internet access. The security team wants to ensure the endpoint can only be used to send messages to one specific queue. Which control enforces this restriction at the endpoint?",
+      "options": [
+        "A route table entry pointing SQS traffic to the endpoint",
+        "An IAM policy on the applications allowing sqs:* on all queues",
+        "An endpoint policy on the interface VPC endpoint allowing sqs:SendMessage only on that queue's ARN",
+        "A security group on the endpoint allowing all outbound traffic"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An endpoint policy controls which API actions and resources can be accessed through the VPC endpoint, so it can restrict the endpoint to SendMessage on a single queue ARN.",
+      "why_wrong": {
+        "3": "A security group filters network traffic; it cannot restrict which SQS queue an API call targets.",
+        "0": "A route table directs traffic; it cannot filter API actions or resource ARNs.",
+        "1": "An IAM policy allowing sqs:* on all queues grants more access than the single queue requires."
+      },
+      "service": "VPC"
+    },
+    {
+      "id": "D1-068",
+      "domain": 1,
+      "topic": "Cross-account access with roles",
+      "difficulty": "easy",
+      "question": "A company hires a third-party vendor to manage its AWS backups. The vendor's engineers use their own AWS account and need to assume a role in the company's account. What should the company add to the role's trust policy to prevent a confused deputy attack, where another customer of the vendor could assume the role?",
+      "options": [
+        "The vendor's root user credentials",
+        "An external ID condition that only the vendor knows",
+        "A public S3 bucket with the role's ARN",
+        "MFA on the company's root user"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An external ID is a secret value the vendor includes when assuming the role, so only the intended vendor can assume it, preventing a confused deputy attack.",
+      "why_wrong": {
+        "0": "Sharing root credentials is never acceptable and does not prevent a confused deputy attack.",
+        "2": "A public bucket exposes the role ARN to everyone and provides no authentication.",
+        "3": "MFA on the root user protects the root user; it does not secure cross-account role assumption."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-069",
+      "domain": 1,
+      "topic": "GuardDuty",
+      "difficulty": "medium",
+      "question": "A company enables Amazon GuardDuty and wants a Lambda function to automatically isolate any EC2 instance that GuardDuty flags as compromised. Which service can route GuardDuty findings to the Lambda function in near real time?",
+      "options": [
+        "Amazon EventBridge, using a rule that matches GuardDuty findings",
+        "Amazon CloudWatch Logs, using a metric filter",
+        "AWS CloudTrail, using a trail for GuardDuty events",
+        "AWS Config, using a managed rule for GuardDuty"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GuardDuty findings are delivered as events to EventBridge, where a rule can match them and trigger a Lambda function for automated remediation.",
+      "why_wrong": {
+        "2": "CloudTrail records API calls; it does not deliver GuardDuty findings as events for automation.",
+        "1": "A CloudWatch Logs metric filter can count log patterns but does not route GuardDuty findings to Lambda.",
+        "3": "Config evaluates resource compliance; it does not trigger actions from GuardDuty findings."
+      },
+      "service": "GuardDuty"
+    },
+    {
+      "id": "D1-070",
+      "domain": 1,
+      "topic": "MFA and root-user protection",
+      "difficulty": "medium",
+      "question": "A company is hardening IAM security after a phishing incident. Which TWO actions best reduce the risk of stolen credentials being used to access the account? (Select TWO)",
+      "options": [
+        "Give all users the AdministratorAccess managed policy",
+        "Require MFA for all IAM users with console access",
+        "Rotate access keys regularly and remove unused keys",
+        "Create access keys for every IAM user",
+        "Share a single IAM user among the whole team"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "MFA means a stolen password alone is not enough to sign in, and rotating and removing unused access keys shrinks the window in which a stolen key is useful.",
+      "why_wrong": {
+        "3": "Creating access keys for every user increases the number of long-term credentials that can be stolen.",
+        "0": "AdministratorAccess for all users violates least privilege and magnifies the damage of any stolen credential.",
+        "4": "Sharing one IAM user makes it impossible to attribute actions to a person and spreads one credential to the whole team."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-071",
+      "domain": 1,
+      "topic": "AWS WAF",
+      "difficulty": "easy",
+      "question": "A company serves a web application through Amazon CloudFront and wants to block all requests from two specific countries at the edge, before they reach the origin. Which AWS WAF feature enforces this geographic restriction?",
+      "options": [
+        "A rate-based rule limiting requests per IP",
+        "An AWS Shield Advanced subscription",
+        "A security group on the origin servers",
+        "A geo-match rule that blocks requests from those countries"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A WAF geo-match rule inspects the country of the request's source IP and can block requests from the listed countries at the CloudFront edge.",
+      "why_wrong": {
+        "0": "A rate-based rule limits request volume per IP; it does not filter by country.",
+        "1": "Shield Advanced protects against DDoS attacks; it does not provide geographic blocking.",
+        "2": "A security group filters by IP and port, not by country, and it protects the origin, not the edge."
+      },
+      "service": "WAF"
+    },
+    {
+      "id": "D1-072",
+      "domain": 1,
+      "topic": "IAM least privilege",
+      "difficulty": "hard",
+      "question": "A company has an SCP that allows all actions in its accounts, and a developer's role has a permissions boundary that allows only S3 read actions. The developer attaches an IAM policy to the role allowing EC2 full access. Can the developer launch EC2 instances?",
+      "options": [
+        "Yes, because the SCP allows all actions",
+        "No, because the permissions boundary caps the role's effective permissions to S3 read actions only",
+        "Yes, because the attached IAM policy allows EC2 full access",
+        "No, because SCPs always deny EC2 actions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The effective permissions of a role are the intersection of all applicable policies, so the permissions boundary limits the role to S3 read actions even though the SCP and the attached policy would allow more.",
+      "why_wrong": {
+        "0": "An SCP allowing all actions does not override a permissions boundary; both must allow the action.",
+        "2": "The attached policy allows EC2 access, but the permissions boundary still caps the role's permissions.",
+        "3": "This SCP allows all actions; the block comes from the permissions boundary, not the SCP."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-073",
+      "domain": 1,
+      "topic": "Secrets Manager vs Parameter Store",
+      "difficulty": "medium",
+      "question": "A company stores a database password in AWS Secrets Manager and wants the password to rotate every 30 days without any manual steps. The database is Amazon RDS for PostgreSQL. What is the simplest way to set up automatic rotation?",
+      "options": [
+        "Store the password in Parameter Store instead",
+        "Rotate the password manually every month and update the secret",
+        "Create a new secret every 30 days and update the application",
+        "Enable automatic rotation in Secrets Manager using the built-in RDS rotation Lambda function"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Secrets Manager provides a built-in rotation Lambda function for RDS databases that rotates the password on a schedule with no manual intervention.",
+      "why_wrong": {
+        "0": "Parameter Store does not offer built-in automatic rotation for RDS credentials.",
+        "1": "Manual rotation every month is error-prone and violates the no-manual-steps requirement.",
+        "2": "Creating a new secret each month and updating the application is manual work and risks downtime."
+      },
+      "service": "Secrets Manager"
+    },
+    {
+      "id": "D1-074",
+      "domain": 1,
+      "topic": "CloudTrail",
+      "difficulty": "medium",
+      "question": "A company uses AWS Organizations with 12 member accounts and needs a single place to collect all API activity across every account and Region. Which CloudTrail configuration provides this centralized audit trail?",
+      "options": [
+        "CloudTrail Insights enabled in one account",
+        "A trail that logs only data events",
+        "A separate trail in each account that logs only its own Region",
+        "An organization trail created in the management account that applies to all member accounts and all Regions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An organization trail created in the management account automatically applies to all member accounts and can cover all Regions, delivering all logs to one central S3 bucket.",
+      "why_wrong": {
+        "2": "Separate per-account, per-Region trails scatter the logs and miss activity in other Regions.",
+        "0": "CloudTrail Insights detects unusual API activity; it does not centralize logs across accounts.",
+        "1": "Data events alone miss management events, which are the core of the audit trail."
+      },
+      "service": "CloudTrail"
+    },
+    {
+      "id": "D1-075",
+      "domain": 1,
+      "topic": "IAM least privilege",
+      "difficulty": "easy",
+      "question": "A developer leaves the company, and the security team discovers the developer's IAM access key is still active. The developer's IAM user has already been deleted. What should the team conclude about the access key?",
+      "options": [
+        "The access key is disabled but can be reactivated by anyone",
+        "The access key is automatically deleted with the user, so it no longer works",
+        "The access key remains active and must be deleted separately",
+        "The access key is transferred to the developer's manager"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Deleting an IAM user also deletes its access keys, so the key stops working as soon as the user is deleted.",
+      "why_wrong": {
+        "2": "Access keys belong to the user and are removed when the user is deleted; there is nothing left to delete separately.",
+        "0": "A deleted key cannot be reactivated by anyone.",
+        "3": "Access keys are not transferred to another user when a user is deleted."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-076",
+      "domain": 1,
+      "topic": "S3 Object Lock and versioning",
+      "difficulty": "hard",
+      "question": "A company must retain legal documents in S3 for 5 years. During that period, an authorized records manager should be able to shorten the retention period if a court orders it, but no one should be able to delete the documents. Which S3 Object Lock mode allows retention to be shortened by authorized users while still blocking deletion?",
+      "options": [
+        "Governance mode, which allows users with special permission to alter retention settings",
+        "Versioning without Object Lock",
+        "Compliance mode, which blocks all changes until retention expires",
+        "Legal hold, which has no retention period"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Governance mode prevents deletion but allows users with the s3:BypassGovernanceRetention permission to change retention settings, which fits the court-order scenario.",
+      "why_wrong": {
+        "2": "Compliance mode blocks everyone, including the root user, from changing retention or deleting objects until the period expires.",
+        "3": "A legal hold blocks deletion indefinitely but has no retention period and cannot be shortened on a schedule.",
+        "1": "Versioning alone does not prevent deletion of objects or their versions."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D1-077",
+      "domain": 1,
+      "topic": "MFA and root-user protection",
+      "difficulty": "hard",
+      "question": "A company wants to make it effectively impossible for anyone to use the root user in any member account of its organization, while still keeping the root user available in the management account for rare emergencies. Which TWO controls together achieve this? (Select TWO)",
+      "options": [
+        "Delete the root user from every member account",
+        "Enable MFA on the root user in every member account",
+        "Create an IAM user named root in every member account",
+        "Apply an SCP that denies all actions when the principal is the root user in member accounts",
+        "Store the root password in Secrets Manager"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "MFA adds a second factor to any root sign-in attempt, and the SCP denies root actions organization-wide, so even a valid root sign-in cannot perform actions in member accounts.",
+      "why_wrong": {
+        "0": "The root user cannot be deleted from an AWS account.",
+        "4": "Storing the root password in Secrets Manager does not prevent anyone who retrieves it from using it.",
+        "2": "An IAM user named root is not the root user and does not restrict the real root user."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-078",
+      "domain": 1,
+      "topic": "IAM least privilege",
+      "difficulty": "medium",
+      "question": "A company has hundreds of IAM roles with broad permissions that were created over several years. The security team wants to identify which permissions each role actually uses so they can trim unused permissions. Which IAM feature provides this usage analysis?",
+      "options": [
+        "AWS Config managed rules",
+        "AWS CloudTrail Insights",
+        "IAM Access Analyzer with unused access findings",
+        "Amazon GuardDuty"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "IAM Access Analyzer analyzes access activity and reports unused access, such as roles with permissions that have not been used, so teams can safely remove them.",
+      "why_wrong": {
+        "1": "CloudTrail Insights detects unusual API activity; it does not summarize unused permissions per role.",
+        "3": "GuardDuty detects threats; it does not analyze which IAM permissions are unused.",
+        "0": "Config evaluates resource compliance; it does not report unused IAM permissions."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-079",
+      "domain": 1,
+      "topic": "AWS Shield",
+      "difficulty": "easy",
+      "question": "A gaming company runs a popular multiplayer game behind an Application Load Balancer and a CloudFront distribution. It has suffered repeated large DDoS attacks that take the game offline, and it needs guaranteed support from AWS during attacks. Which service should it subscribe to?",
+      "options": [
+        "AWS WAF with a rate-based rule",
+        "Amazon GuardDuty",
+        "AWS Shield Advanced",
+        "AWS Shield Standard"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Shield Advanced provides always-on DDoS detection and mitigation plus 24/7 access to the AWS DDoS Response Team, which is what the gaming company needs during attacks.",
+      "why_wrong": {
+        "3": "Shield Standard provides basic protection but no access to the DDoS Response Team.",
+        "0": "A WAF rate-based rule limits request rates but does not provide DDoS response team support.",
+        "1": "GuardDuty detects threats; it does not mitigate DDoS attacks or provide DRT support."
+      },
+      "service": "Shield"
+    },
+    {
+      "id": "D1-080",
+      "domain": 1,
+      "topic": "AWS Config",
+      "difficulty": "medium",
+      "question": "A company must apply the same set of 25 compliance rules, such as encrypted EBS volumes and restricted SSH, to every account in its organization. It wants to deploy and update these rules as a single package. Which AWS Config feature supports this?",
+      "options": [
+        "Security Hub custom insights",
+        "A single Config managed rule applied manually in each account",
+        "CloudTrail organization trails",
+        "Conformance packs, which bundle multiple Config rules and remediation actions into one package"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Conformance packs bundle a collection of Config rules and remediation actions into one deployable package that can be applied across an organization.",
+      "why_wrong": {
+        "1": "Applying a single rule manually in each account is slow and does not bundle 25 rules into one package.",
+        "2": "CloudTrail organization trails collect audit logs; they do not evaluate compliance rules.",
+        "0": "Security Hub insights group findings; they do not deploy Config rules."
+      },
+      "service": "Config"
+    },
+    {
+      "id": "D1-081",
+      "domain": 1,
+      "topic": "Cross-account access with roles",
+      "difficulty": "hard",
+      "question": "An application in Account A needs to read objects from an S3 bucket in Account B. The bucket policy in Account B already allows the application's IAM role in Account A to read the objects, but access is still denied. What else is required?",
+      "options": [
+        "An IAM policy in Account A allowing the role to perform s3:GetObject on the bucket in Account B",
+        "Making the bucket in Account B public",
+        "A second bucket policy in Account A",
+        "An SCP in Account B allowing cross-account access"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-account S3 access requires permission on both sides: the resource-based bucket policy in Account B and an identity-based IAM policy in Account A allowing the role to call S3 on that bucket.",
+      "why_wrong": {
+        "2": "A bucket policy in Account A cannot grant access to a bucket owned by Account B.",
+        "3": "An SCP restricts permissions; it does not grant cross-account access.",
+        "1": "Making the bucket public exposes it to everyone and is not required for cross-account access."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-082",
+      "domain": 1,
+      "topic": "VPC endpoints",
+      "difficulty": "medium",
+      "question": "A company uses a gateway VPC endpoint so instances in a private subnet can reach Amazon S3. The security team wants to ensure that traffic through this endpoint can only access the company's own S3 buckets, not any other bucket. Which control enforces this?",
+      "options": [
+        "An endpoint policy on the gateway VPC endpoint that allows access only to the company's bucket ARNs",
+        "A security group on the instances allowing S3 traffic",
+        "A NAT gateway with a whitelist of bucket names",
+        "An IAM policy on the instances allowing s3:* on all buckets"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An endpoint policy on the gateway endpoint controls which S3 buckets and actions are reachable through the endpoint, so it can restrict access to the company's own bucket ARNs.",
+      "why_wrong": {
+        "1": "A security group filters network traffic; it cannot restrict which S3 buckets an API call targets.",
+        "2": "A NAT gateway routes traffic to the internet and cannot filter by S3 bucket name.",
+        "3": "An IAM policy allowing s3:* on all buckets grants access to every bucket, the opposite of the requirement."
+      },
+      "service": "VPC"
+    },
+    {
+      "id": "D1-083",
+      "domain": 1,
+      "topic": "Amazon Macie",
+      "difficulty": "hard",
+      "question": "A company uses Amazon Macie to scan S3 buckets for sensitive data. Macie keeps flagging a bucket that contains test data with realistic-looking fake credit card numbers, creating noise for the security team. How can the team stop Macie from flagging this known test data while still scanning the bucket for real sensitive data?",
+      "options": [
+        "Delete the test data from the bucket",
+        "Disable Macie for the entire account",
+        "Create a Macie allow list with the test data patterns so Macie ignores those specific matches",
+        "Enable S3 Block Public Access on the bucket"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A Macie allow list defines specific values or patterns, such as the test card numbers, that Macie should ignore, so real sensitive data is still detected without the noise.",
+      "why_wrong": {
+        "1": "Disabling Macie stops all sensitive data discovery, not just the test data findings.",
+        "3": "Block Public Access controls who can access the bucket; it does not change what Macie flags.",
+        "0": "Deleting test data may break the team's tests; the requirement is to stop the false findings, not remove the data."
+      },
+      "service": "Macie"
+    },
+    {
+      "id": "D1-084",
+      "domain": 1,
+      "topic": "STS temporary credentials",
+      "difficulty": "hard",
+      "question": "A company needs to give two different workloads short-lived AWS credentials: a mobile application whose users sign in with a corporate identity provider, and an EC2-based batch job. Which TWO mechanisms provide temporary credentials for these workloads without storing long-term access keys? (Select TWO)",
+      "options": [
+        "A hardcoded access key in the mobile application",
+        "AWS STS AssumeRoleWithWebIdentity for the mobile application users",
+        "An IAM role attached to the EC2 instances for the batch job",
+        "A permanent IAM user access key shared by both workloads",
+        "The account root user's access key"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "AssumeRoleWithWebIdentity exchanges an identity provider token for temporary credentials for mobile users, and an IAM role attached to EC2 provides temporary credentials to the batch job through instance metadata.",
+      "why_wrong": {
+        "3": "A permanent access key is a long-term credential, which the company wants to avoid.",
+        "4": "Root access keys must never be used by applications or shared with workloads.",
+        "0": "A hardcoded key in a mobile app can be extracted by anyone who downloads the app."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-085",
+      "domain": 1,
+      "topic": "Encryption in transit",
+      "difficulty": "easy",
+      "question": "A company stores sensitive files in Amazon S3 and wants to guarantee that clients can only download them over an encrypted HTTPS connection, never over plain HTTP. Which policy condition enforces this?",
+      "options": [
+        "An S3 lifecycle policy that deletes objects after 30 days",
+        "An IAM policy that allows s3:GetObject on all buckets",
+        "A bucket policy that denies s3:GetObject when the aws:SecureTransport condition is false",
+        "A security group that allows only port 443"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The aws:SecureTransport condition key is true only for HTTPS requests, so a bucket policy denying access when it is false forces all downloads to use encryption in transit.",
+      "why_wrong": {
+        "0": "A lifecycle policy manages object expiry; it cannot require HTTPS.",
+        "3": "A security group controls network traffic to instances, not S3 API requests.",
+        "1": "An IAM policy allowing s3:GetObject does not restrict the transport protocol."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-086",
+      "domain": 1,
+      "topic": "KMS encryption",
+      "difficulty": "medium",
+      "question": "An application encrypts large video files before uploading them to S3. It generates a unique data key for each file, encrypts the file with that data key, and then encrypts the data key with a KMS key. What is this pattern called, and why is it used?",
+      "options": [
+        "Client-side encryption with a single shared key, because it is the simplest option",
+        "Asymmetric encryption, because the public key can be shared freely",
+        "SSE-S3, because S3 manages the keys automatically",
+        "Envelope encryption, because it combines fast symmetric encryption of large data with centralized protection of the data keys"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Envelope encryption uses a unique data key per file for fast symmetric encryption, while the KMS key protects the data keys, giving both performance and centralized key management.",
+      "why_wrong": {
+        "0": "A single shared client-side key does not give each file its own data key or centralized key protection.",
+        "2": "SSE-S3 encrypts data inside S3 after upload; it does not use per-file client-side data keys.",
+        "1": "Asymmetric encryption is slow for large files and is not the pattern described here."
+      },
+      "service": "KMS"
+    },
+    {
+      "id": "D1-087",
+      "domain": 1,
+      "topic": "Security Hub",
+      "difficulty": "hard",
+      "question": "A company has AWS Security Hub enabled and wants any high-severity finding for a publicly accessible S3 bucket to automatically trigger a Lambda function that removes the public access. Which integration makes this automated response possible?",
+      "options": [
+        "Security Hub findings delivered to Amazon EventBridge, with a rule that triggers the Lambda function",
+        "CloudTrail data events delivered directly to Lambda",
+        "GuardDuty findings sent to Amazon SNS only",
+        "A Config rule that sends an email to the security team"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Security Hub sends findings to EventBridge as events, where a rule can match high-severity S3 findings and invoke a Lambda function to remediate automatically.",
+      "why_wrong": {
+        "1": "CloudTrail data events record S3 API calls; they do not carry Security Hub findings.",
+        "2": "GuardDuty findings sent to SNS only notify; they do not trigger the Lambda remediation for Security Hub findings.",
+        "3": "A Config rule sending an email only notifies a person; it does not automatically remediate."
+      },
+      "service": "Security Hub"
+    },
+    {
+      "id": "D1-088",
+      "domain": 1,
+      "topic": "IAM least privilege",
+      "difficulty": "hard",
+      "question": "A developer writes an IAM policy for a Lambda function that needs to read items from one DynamoDB table and write logs to CloudWatch. Which TWO practices keep this policy aligned with least privilege? (Select TWO)",
+      "options": [
+        "Grant logs:CreateLogGroup, logs:CreateLogStream, and logs:PutLogEvents only",
+        "Attach the AdministratorAccess managed policy to the Lambda execution role",
+        "Scope the DynamoDB permissions to the specific table ARN instead of using a wildcard",
+        "Use an aws:SourceIp condition to restrict the policy to the corporate office",
+        "Grant dynamodb:* on all tables in the account"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Scoping DynamoDB access to the single table ARN and granting only the three CloudWatch Logs actions the function needs gives the function exactly the permissions it requires and nothing more.",
+      "why_wrong": {
+        "4": "Granting dynamodb:* on all tables gives the function access to every table in the account.",
+        "3": "A source IP condition is not appropriate for a Lambda function, whose requests do not come from the office network.",
+        "1": "AdministratorAccess gives the function full control of the account, violating least privilege."
+      },
+      "service": "IAM"
+    },
+    {
+      "id": "D1-089",
+      "domain": 1,
+      "topic": "ACM and TLS",
+      "difficulty": "easy",
+      "question": "A company runs internal microservices that communicate over TLS, but the services are not exposed to the internet and do not need publicly trusted certificates. Which ACM feature issues private certificates for these internal services?",
+      "options": [
+        "A self-signed certificate on each microservice",
+        "AWS Shield Advanced",
+        "AWS Private Certificate Authority, which issues private certificates for internal use",
+        "A public ACM certificate for the internal domain"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "AWS Private CA issues private TLS certificates that internal services can use to encrypt traffic between each other, without needing public trust.",
+      "why_wrong": {
+        "3": "A public ACM certificate requires a publicly resolvable domain and public trust, which internal services do not need.",
+        "0": "Self-signed certificates must be distributed and renewed manually on every service.",
+        "1": "Shield Advanced protects against DDoS attacks; it does not issue certificates."
+      },
+      "service": "ACM"
+    },
+    {
+      "id": "D1-090",
+      "domain": 1,
+      "topic": "AWS PrivateLink",
+      "difficulty": "hard",
+      "question": "A company runs an internal payment service in a VPC and wants to expose it to a partner's VPC so the partner can call it over private IP addresses, without any traffic crossing the public internet and without VPC peering. Which AWS PrivateLink setup achieves this?",
+      "options": [
+        "Create a VPC endpoint service backed by a Network Load Balancer in front of the payment service, and let the partner create an interface VPC endpoint to it",
+        "Create an internet gateway in both VPCs",
+        "Create a NAT gateway in the partner's VPC",
+        "Make the payment service public and whitelist the partner's IP addresses"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A VPC endpoint service backed by a Network Load Balancer exposes the payment service through PrivateLink, and the partner's interface endpoint connects to it privately with no internet traffic and no VPC peering.",
+      "why_wrong": {
+        "2": "A NAT gateway routes traffic to the internet, which is not allowed.",
+        "3": "Making the service public exposes it to the internet, violating the requirement.",
+        "1": "Internet gateways provide internet connectivity, which the solution must avoid."
+      },
+      "service": "VPC"
+    }
+  ],
+  "weight": 30
+}

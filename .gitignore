@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Streamlit
+.streamlit/
+
+# Your local attempt history stays on your own computer
+attempts.db

@@ -1,0 +1,1825 @@
+{
+  "domain": 2,
+  "domain_name": "Design Resilient Architectures",
+  "weight": 26,
+  "questions": [
+    {
+      "id": "D2-001",
+      "domain": 2,
+      "topic": "Multi-AZ design",
+      "difficulty": "easy",
+      "question": "A web application runs on EC2 instances in a single Availability Zone. The company needs the application to stay available if an entire Availability Zone fails. What should the architect do?",
+      "options": [
+        "Take an EBS snapshot of the instances once a week",
+        "Increase the instance size to the largest available type",
+        "Deploy the instances across at least two Availability Zones behind a load balancer",
+        "Move the instances to a single larger Availability Zone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Spreading instances across two or more Availability Zones behind a load balancer keeps the application running when one zone fails.",
+      "why_wrong": {
+        "0": "Snapshots help with recovery but do not keep the application running during a zone failure.",
+        "1": "A larger instance in the same zone still fails with the zone.",
+        "3": "One zone, however large, is still a single point of failure."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-002",
+      "domain": 2,
+      "topic": "Multi-AZ design",
+      "difficulty": "medium",
+      "question": "A company runs a three-tier application in one Availability Zone. During a zone outage, the web tier stays up in another zone but the database is unreachable because it also lived in the failed zone. Which design change most directly fixes this weakness?",
+      "options": [
+        "Add more EC2 instances to the web tier in the surviving zone",
+        "Enable detailed CloudWatch monitoring on the database",
+        "Deploy the database in Multi-AZ configuration and place application servers in multiple Availability Zones",
+        "Create a larger EBS volume for the database"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Every tier must span Availability Zones; a Multi-AZ database with a standby in another zone and application servers in multiple zones removes the single-zone dependency.",
+      "why_wrong": {
+        "0": "More web servers do not help when the database itself is in the failed zone.",
+        "1": "Monitoring alerts you to the outage but does not keep the database available.",
+        "3": "A larger volume in the same failed zone is still unavailable."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-003",
+      "domain": 2,
+      "topic": "Multi-AZ design",
+      "difficulty": "medium",
+      "question": "An architect is designing a VPC for a highly available application. Which subnet layout best supports availability across Availability Zones?",
+      "options": [
+        "One public subnet in one Availability Zone for all resources",
+        "Two public subnets and two private subnets spread across two Availability Zones",
+        "A single private subnet with a NAT gateway in the same Availability Zone",
+        "All subnets in one Availability Zone to reduce latency"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Subnets in at least two Availability Zones let load balancers, Auto Scaling groups and databases place resources in more than one zone.",
+      "why_wrong": {
+        "0": "A single subnet in one zone fails with that zone.",
+        "2": "A single private subnet and NAT gateway in one zone are both single points of failure.",
+        "3": "Putting everything in one zone trades availability for a small latency gain."
+      },
+      "service": "VPC"
+    },
+    {
+      "id": "D2-004",
+      "domain": 2,
+      "topic": "Multi-AZ design",
+      "difficulty": "hard",
+      "question": "Select TWO. A financial application must survive the loss of an entire Availability Zone with no data loss and minimal downtime. Which TWO design choices together meet this requirement?",
+      "options": [
+        "Deploy the database with synchronous replication to a standby in a second Availability Zone",
+        "Store application state only on instance-store volumes attached to EC2 instances in one Availability Zone",
+        "Use an Application Load Balancer spanning at least two Availability Zones",
+        "Run the application on a single EC2 instance with an Elastic IP address",
+        "Keep all application data in a file on one EC2 instance's root volume"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Synchronous Multi-AZ replication protects data with no loss on failover, and a load balancer across zones keeps traffic flowing to healthy instances.",
+      "why_wrong": {
+        "1": "Instance-store data is lost with the instance and the zone.",
+        "3": "A single instance is a single point of failure regardless of its Elastic IP.",
+        "4": "A file on one instance's root volume is lost if that zone fails."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-005",
+      "domain": 2,
+      "topic": "Multi-Region design",
+      "difficulty": "easy",
+      "question": "A global company needs its website to remain available even if an entire AWS Region becomes unavailable. What is the most appropriate architecture?",
+      "options": [
+        "Deploy the application in a single Region with a larger load balancer",
+        "Deploy the application in two Regions and use Route 53 to route traffic to the healthy Region",
+        "Take daily snapshots in the primary Region",
+        "Use a single Availability Zone in the primary Region"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A second Region with DNS-based failover lets traffic move away from a failed Region, which a single Region cannot survive.",
+      "why_wrong": {
+        "0": "A larger load balancer in one Region still fails with that Region.",
+        "2": "Snapshots in the same Region do not provide a running application elsewhere.",
+        "3": "One Availability Zone is even less resilient than one Region."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-006",
+      "domain": 2,
+      "topic": "Multi-Region design",
+      "difficulty": "medium",
+      "question": "A company serves users in North America and Europe. Users in Europe experience high latency because all resources are in us-east-1. The application must also survive a Regional outage. What should the architect recommend?",
+      "options": [
+        "Add more instances in us-east-1",
+        "Deploy the application in eu-west-1 as well as us-east-1 and route users to the nearest healthy Region",
+        "Enable S3 Transfer Acceleration only",
+        "Increase the bandwidth of the internet gateway in us-east-1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Deploying in a second Region close to European users reduces latency and provides a failover target if one Region fails.",
+      "why_wrong": {
+        "0": "More instances in the same Region do not reduce the distance to European users.",
+        "2": "Transfer Acceleration helps S3 uploads, not application latency or Regional resilience.",
+        "3": "More internet bandwidth does not shorten the physical distance to users."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-007",
+      "domain": 2,
+      "topic": "Multi-Region design",
+      "difficulty": "medium",
+      "question": "An application uses a relational database that must be readable in a second Region during a disaster, with minimal data loss. Which approach best meets this need?",
+      "options": [
+        "Copy database snapshots manually once a month to the second Region",
+        "Use cross-Region read replicas or Aurora Global Database so data is continuously replicated to the second Region",
+        "Store database backups only on an EC2 instance in the primary Region",
+        "Run the database on a single EC2 instance and copy its data directory weekly"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Continuous cross-Region replication keeps the second Region nearly up to date, so it can serve reads and be promoted with minimal data loss.",
+      "why_wrong": {
+        "0": "Monthly snapshot copies leave up to a month of data unprotected.",
+        "2": "Backups on one instance in the primary Region are unavailable if that Region fails.",
+        "3": "Weekly file copies are slow, error-prone and leave large data gaps."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-008",
+      "domain": 2,
+      "topic": "Multi-Region design",
+      "difficulty": "hard",
+      "question": "Select TWO. A company is building an active-active application across two AWS Regions. Which TWO capabilities are required for this design to work correctly?",
+      "options": [
+        "Data replication that keeps both Regions' data stores synchronised",
+        "A single database in one Region that both Regions write to over the public internet",
+        "A single Availability Zone deployment in each Region",
+        "A global routing mechanism such as Route 53 that can direct users to either Region",
+        "Manual DNS changes made only after an engineer notices an outage"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Active-active needs synchronised data in both Regions and global routing that can send users to either healthy Region.",
+      "why_wrong": {
+        "1": "A single database in one Region is a single point of failure and adds cross-Region latency to every write.",
+        "2": "One Availability Zone per Region leaves each Region vulnerable to a zone failure.",
+        "4": "Manual DNS changes are too slow and error-prone for active-active failover."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-009",
+      "domain": 2,
+      "topic": "Application Load Balancer vs Network Load Balancer",
+      "difficulty": "easy",
+      "question": "A company runs a web application that needs routing based on URL paths, such as /images to one target group and /api to another. Which load balancer should the architect choose?",
+      "options": [
+        "Network Load Balancer",
+        "Classic Load Balancer",
+        "Application Load Balancer",
+        "Gateway Load Balancer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An Application Load Balancer operates at Layer 7 and supports path-based and host-based routing to different target groups.",
+      "why_wrong": {
+        "0": "A Network Load Balancer works at Layer 4 and does not inspect URL paths.",
+        "1": "A Classic Load Balancer does not offer the flexible path-based routing of an ALB.",
+        "3": "A Gateway Load Balancer is for routing traffic through third-party virtual appliances, not path-based web routing."
+      },
+      "service": "Elastic Load Balancing"
+    },
+    {
+      "id": "D2-010",
+      "domain": 2,
+      "topic": "Application Load Balancer vs Network Load Balancer",
+      "difficulty": "medium",
+      "question": "A gaming company needs a load balancer for millions of TCP connections with extremely low latency and a static IP address per Availability Zone. Which load balancer is the best fit?",
+      "options": [
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "Classic Load Balancer",
+        "Application Load Balancer with AWS WAF"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A Network Load Balancer handles millions of TCP/UDP connections at Layer 4 with ultra-low latency and provides a static IP per Availability Zone.",
+      "why_wrong": {
+        "0": "An Application Load Balancer adds Layer 7 processing and does not provide static IPs per zone.",
+        "2": "A Classic Load Balancer is a legacy option and cannot match NLB performance or static IPs.",
+        "3": "Adding WAF to an ALB does not give it NLB-level latency or static IPs."
+      },
+      "service": "Elastic Load Balancing"
+    },
+    {
+      "id": "D2-011",
+      "domain": 2,
+      "topic": "Application Load Balancer vs Network Load Balancer",
+      "difficulty": "medium",
+      "question": "An application terminates TLS and needs to inspect HTTP headers to route requests. It also needs to support WebSocket connections. Which load balancer should be used?",
+      "options": [
+        "Network Load Balancer with TLS termination only",
+        "Application Load Balancer",
+        "Gateway Load Balancer",
+        "Classic Load Balancer without listeners"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An Application Load Balancer terminates TLS, inspects HTTP headers and natively supports WebSockets.",
+      "why_wrong": {
+        "0": "An NLB does not inspect HTTP headers or route on them.",
+        "2": "A Gateway Load Balancer forwards traffic to virtual appliances and is not a web load balancer.",
+        "3": "A Classic Load Balancer without listeners cannot route any traffic."
+      },
+      "service": "Elastic Load Balancing"
+    },
+    {
+      "id": "D2-012",
+      "domain": 2,
+      "topic": "Application Load Balancer vs Network Load Balancer",
+      "difficulty": "hard",
+      "question": "Select TWO. A company runs a latency-sensitive TCP service that must preserve the client's source IP address and handle sudden traffic spikes without added Layer 7 processing. Which TWO features point to a Network Load Balancer?",
+      "options": [
+        "It operates at Layer 4 and preserves source IP addresses",
+        "It routes based on HTTP URL paths",
+        "It requires an HTTP listener on every target",
+        "It integrates with AWS WAF for Layer 7 inspection",
+        "It supports millions of requests per second with very low latency"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "NLB's Layer 4 operation preserves source IP and delivers very high throughput at very low latency, which fits this TCP workload.",
+      "why_wrong": {
+        "1": "Path-based routing is an Application Load Balancer feature, not an NLB feature.",
+        "3": "AWS WAF integration is an ALB feature for Layer 7 inspection.",
+        "2": "NLB targets use TCP/UDP listeners, not HTTP listeners."
+      },
+      "service": "Elastic Load Balancing"
+    },
+    {
+      "id": "D2-013",
+      "domain": 2,
+      "topic": "Route 53 routing policies",
+      "difficulty": "easy",
+      "question": "A company wants all users to reach the nearest of its three Regional application deployments to reduce latency. Which Route 53 routing policy should it use?",
+      "options": [
+        "Failover routing",
+        "Weighted routing",
+        "Geolocation routing",
+        "Latency-based routing"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Latency-based routing sends each user to the Region with the lowest measured latency from their location.",
+      "why_wrong": {
+        "0": "Failover routing sends traffic to a standby only when the primary fails.",
+        "1": "Weighted routing splits traffic by assigned percentages, not by latency.",
+        "2": "Geolocation routing sends traffic based on the user's geographic location, not measured latency."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-014",
+      "domain": 2,
+      "topic": "Route 53 routing policies",
+      "difficulty": "medium",
+      "question": "A company wants to send 90% of traffic to its current production environment and 10% to a new version for testing. Which Route 53 routing policy meets this need?",
+      "options": [
+        "Geoproximity routing",
+        "Latency-based routing",
+        "Weighted routing with weights 90 and 10",
+        "Failover routing"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Weighted routing distributes traffic in proportion to the weights assigned to each record, so 90 and 10 gives the required split.",
+      "why_wrong": {
+        "1": "Latency-based routing chooses by lowest latency, not by a fixed percentage.",
+        "0": "Geoproximity routing biases traffic by geographic distance, not by percentage.",
+        "3": "Failover routing sends all traffic to the primary until it fails."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-015",
+      "domain": 2,
+      "topic": "Route 53 routing policies",
+      "difficulty": "medium",
+      "question": "A website is hosted in us-east-1 with a standby in eu-west-1. Traffic should go to us-east-1 normally and switch to eu-west-1 automatically only if us-east-1 becomes unhealthy. Which Route 53 configuration should the architect use?",
+      "options": [
+        "Simple routing to both Regions",
+        "Multivalue answer routing",
+        "Weighted routing with equal weights",
+        "Failover routing with a health check on the primary record"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Failover routing with a health check monitors the primary and automatically routes traffic to the secondary when the primary is unhealthy.",
+      "why_wrong": {
+        "0": "Simple routing returns records in random order and does not fail over on health.",
+        "2": "Equal weighted routing would send half the traffic to the standby at all times.",
+        "1": "Multivalue answer routing returns multiple healthy records but does not designate a primary and standby."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-016",
+      "domain": 2,
+      "topic": "Route 53 health checks",
+      "difficulty": "medium",
+      "question": "A Route 53 health check is configured to monitor an application endpoint, but the endpoint is behind a firewall that blocks the health checker IP addresses. What is the most likely result?",
+      "options": [
+        "Route 53 will always report the endpoint as healthy",
+        "Route 53 will automatically open the firewall",
+        "Route 53 will report the endpoint as unhealthy and may fail over unnecessarily",
+        "Route 53 will switch to latency-based routing"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "If health checkers cannot reach the endpoint, they treat it as unhealthy, which can trigger an unwanted failover even though the application is fine.",
+      "why_wrong": {
+        "0": "A blocked health check cannot confirm health, so it does not report healthy.",
+        "1": "Route 53 does not change firewall rules.",
+        "3": "A failed health check does not change the routing policy type."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-017",
+      "domain": 2,
+      "topic": "Route 53 routing policies",
+      "difficulty": "hard",
+      "question": "Select TWO. A global application must direct users in Europe to the European deployment, users in Asia to the Asian deployment, and send traffic elsewhere only if the local deployment is unhealthy. Which TWO Route 53 features together support this design?",
+      "options": [
+        "Simple routing with a single record",
+        "Health checks on each Regional endpoint",
+        "Geolocation routing to direct users by their location",
+        "Weighted routing with equal weights for all Regions",
+        "A single A record pointing to one Region"
+      ],
+      "correct": [
+        2,
+        1
+      ],
+      "explanation": "Geolocation routing directs users by location, and health checks let Route 53 avoid sending users to an unhealthy Regional deployment.",
+      "why_wrong": {
+        "0": "Simple routing cannot direct users by location or react to health.",
+        "3": "Equal weights would split traffic regardless of user location.",
+        "4": "A single record cannot direct users to different Regions."
+      },
+      "service": "Route 53"
+    },
+    {
+      "id": "D2-018",
+      "domain": 2,
+      "topic": "EC2 Auto Scaling",
+      "difficulty": "easy",
+      "question": "A web application's traffic rises every weekday morning and falls at night. The company wants the number of EC2 instances to grow and shrink automatically with demand. Which service should it use?",
+      "options": [
+        "Amazon S3",
+        "EC2 Auto Scaling",
+        "AWS Lambda with a fixed concurrency of 1",
+        "Amazon EBS"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EC2 Auto Scaling adjusts the number of instances in an Auto Scaling group based on demand or schedules.",
+      "why_wrong": {
+        "0": "Amazon S3 is object storage and does not run application instances.",
+        "2": "A fixed-concurrency Lambda function does not scale EC2 instances.",
+        "3": "Amazon EBS provides block storage, not instance scaling."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "id": "D2-019",
+      "domain": 2,
+      "topic": "EC2 Auto Scaling",
+      "difficulty": "medium",
+      "question": "An Auto Scaling group uses a target tracking policy to keep average CPU utilisation at 50%. Traffic suddenly doubles. What will the Auto Scaling group do?",
+      "options": [
+        "Terminate all instances immediately",
+        "Add instances until average CPU returns to around 50%",
+        "Send an email and wait for manual approval",
+        "Increase the size of each instance's EBS volume"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Target tracking scaling adds capacity when the metric exceeds the target and removes it when utilisation falls, keeping CPU near 50%.",
+      "why_wrong": {
+        "0": "Scaling in or out is gradual and based on the metric, not an immediate termination of all instances.",
+        "2": "Target tracking acts automatically without waiting for manual approval.",
+        "3": "Scaling changes instance count, not EBS volume size."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-020",
+      "domain": 2,
+      "topic": "EC2 Auto Scaling and health checks",
+      "difficulty": "medium",
+      "question": "An EC2 instance in an Auto Scaling group stops responding to application requests, but the instance itself is still running. Which health check configuration will cause the Auto Scaling group to replace the instance?",
+      "options": [
+        "EC2 status checks only",
+        "Elastic Load Balancing health checks, which test the application endpoint",
+        "Disabling all health checks",
+        "A CloudWatch alarm on EBS volume size"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ELB health checks test the application itself, so an instance that is running but not serving requests is marked unhealthy and replaced.",
+      "why_wrong": {
+        "0": "EC2 status checks only detect hardware or system problems, not an unresponsive application.",
+        "2": "Disabling health checks means the bad instance is never replaced.",
+        "3": "An alarm on EBS volume size does not detect an unresponsive application."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-021",
+      "domain": 2,
+      "topic": "EC2 Auto Scaling",
+      "difficulty": "hard",
+      "question": "Select TWO. An Auto Scaling group must keep an application available during an Availability Zone failure and during a traffic surge. Which TWO settings help meet both requirements?",
+      "options": [
+        "Set the maximum capacity equal to the minimum capacity",
+        "Set the minimum, desired and maximum capacity so the group can scale out",
+        "Place all instances in a single Availability Zone",
+        "Distribute instances across multiple Availability Zones",
+        "Use a single instance with no Auto Scaling group"
+      ],
+      "correct": [
+        3,
+        1
+      ],
+      "explanation": "Spreading instances across zones survives a zone failure, and a maximum above the minimum lets the group add instances during a surge.",
+      "why_wrong": {
+        "2": "A single zone fails with that zone.",
+        "0": "Equal minimum and maximum capacity prevents any scaling out.",
+        "4": "A single instance has no redundancy or scaling."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "id": "D2-022",
+      "domain": 2,
+      "topic": "SQS and SNS decoupling",
+      "difficulty": "easy",
+      "question": "A web application receives orders and sends each order to a processing service. If the processing service is briefly down, orders must not be lost. What should the architect place between the web application and the processing service?",
+      "options": [
+        "An Amazon EBS volume shared by both services",
+        "A direct synchronous call with no queue",
+        "An Amazon SQS queue to buffer orders until the processor can handle them",
+        "A single EC2 instance running both parts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An SQS queue buffers messages durably, so orders wait safely when the processor is down and are processed when it returns.",
+      "why_wrong": {
+        "1": "A direct synchronous call fails when the processor is down and the order is lost.",
+        "0": "An EBS volume cannot act as a message buffer between independent services.",
+        "3": "Running both parts on one instance removes decoupling and creates a single point of failure."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-023",
+      "domain": 2,
+      "topic": "SQS and SNS decoupling",
+      "difficulty": "medium",
+      "question": "A company publishes a price-change event that must reach three independent services: inventory, billing and notifications. Each service should receive every event. Which design is best?",
+      "options": [
+        "Send the event to a single SQS queue read by only one service",
+        "Publish the event to an Amazon SNS topic with an SQS queue subscribed for each service",
+        "Write the event to a file on one EC2 instance",
+        "Email the event to each service manually"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An SNS topic fans out one published message to every subscribed SQS queue, so each service receives every event independently.",
+      "why_wrong": {
+        "0": "One queue read by one service means the other services never see the event.",
+        "2": "A file on one instance is not a reliable fan-out mechanism.",
+        "3": "Manual email is not a scalable or reliable event distribution method."
+      },
+      "service": "SNS"
+    },
+    {
+      "id": "D2-024",
+      "domain": 2,
+      "topic": "SQS and SNS decoupling",
+      "difficulty": "medium",
+      "question": "An image-processing service sometimes takes much longer than usual, and the web tier times out waiting for a reply. How should the architect decouple the web tier from the processing service?",
+      "options": [
+        "Have the web tier wait longer for a synchronous reply",
+        "Place an SQS queue between them so the web tier returns immediately and processing happens asynchronously",
+        "Run the processing on the web server itself",
+        "Store images in an EBS volume and poll it every second"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A queue lets the web tier accept the request, return immediately, and let the worker process the image asynchronously without timing out.",
+      "why_wrong": {
+        "0": "Waiting longer still couples the tiers and risks timeouts on slow jobs.",
+        "2": "Running processing on the web server makes the web tier slow and unscalable.",
+        "3": "Polling an EBS volume is inefficient and does not decouple the services reliably."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-025",
+      "domain": 2,
+      "topic": "SQS and SNS decoupling",
+      "difficulty": "hard",
+      "question": "Select TWO. A company wants to decouple its order service from its fulfilment service so that a surge in orders does not overwhelm fulfilment and no order is lost if fulfilment is down. Which TWO benefits does placing an SQS queue between them provide?",
+      "options": [
+        "The queue guarantees that fulfilment processes orders in exactly the order they were placed in a standard queue",
+        "Fulfilment can scale its workers independently of the order service",
+        "The order service must wait for fulfilment to finish before responding",
+        "Messages are deleted automatically as soon as they are sent",
+        "Messages are buffered durably until fulfilment can process them"
+      ],
+      "correct": [
+        4,
+        1
+      ],
+      "explanation": "A queue buffers messages durably during outages or surges, and the consumer can scale independently of the producer.",
+      "why_wrong": {
+        "2": "Decoupling means the order service does not wait for fulfilment to finish.",
+        "3": "Messages are deleted only after successful processing, not on sending.",
+        "0": "A standard SQS queue offers at-least-once delivery and best-effort ordering, not strict FIFO ordering."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-026",
+      "domain": 2,
+      "topic": "SQS dead-letter queues",
+      "difficulty": "easy",
+      "question": "Some messages in an SQS queue repeatedly fail processing because of a bug in the data. They keep being retried and block newer messages. What should the architect configure?",
+      "options": [
+        "A dead-letter queue to receive messages after a configured number of failed receives",
+        "A larger EC2 instance for the consumer",
+        "A shorter visibility timeout",
+        "An SNS topic with no subscriptions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A dead-letter queue isolates repeatedly failing messages after maxReceiveCount is reached, so they stop blocking healthy messages.",
+      "why_wrong": {
+        "1": "A larger instance does not fix bad message data.",
+        "2": "A shorter visibility timeout makes messages visible again sooner, worsening the retry loop.",
+        "3": "An SNS topic with no subscriptions does not handle failing queue messages."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-027",
+      "domain": 2,
+      "topic": "SQS visibility timeout",
+      "difficulty": "medium",
+      "question": "A consumer takes up to 90 seconds to process a message, but the SQS visibility timeout is set to 30 seconds. Another consumer picks up the same message while the first is still working on it. What should the architect do?",
+      "options": [
+        "Decrease the visibility timeout to 10 seconds",
+        "Set the retention period to 30 seconds",
+        "Delete the queue and recreate it every day",
+        "Increase the visibility timeout to longer than the maximum processing time"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The visibility timeout must exceed the longest processing time, otherwise the message becomes visible again and is processed twice.",
+      "why_wrong": {
+        "0": "Decreasing the timeout makes duplicate processing more likely.",
+        "2": "Recreating the queue daily does not fix the timeout mismatch.",
+        "1": "The retention period controls how long messages stay in the queue, not duplicate delivery."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-028",
+      "domain": 2,
+      "topic": "SQS dead-letter queues",
+      "difficulty": "medium",
+      "question": "A team wants to investigate messages that failed processing without losing them. Which approach preserves the failed messages for later analysis?",
+      "options": [
+        "Disable the queue's redrive policy",
+        "Delete failed messages immediately after the first failure",
+        "Set the queue retention period to zero",
+        "Configure a dead-letter queue and set an alarm on its ApproximateNumberOfMessagesVisible metric"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A dead-letter queue stores failed messages, and an alarm on its depth alerts the team so they can inspect the messages.",
+      "why_wrong": {
+        "1": "Deleting failed messages destroys the evidence needed for investigation.",
+        "2": "A zero retention period would delete messages instead of preserving them.",
+        "0": "Disabling the redrive policy prevents failed messages from reaching a dead-letter queue at all."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-029",
+      "domain": 2,
+      "topic": "SQS visibility timeout and DLQ",
+      "difficulty": "hard",
+      "question": "Select TWO. A worker processes SQS messages that each take about 2 minutes. Messages are sometimes processed twice, and some poison messages loop forever. Which TWO settings together fix both problems?",
+      "options": [
+        "Set the visibility timeout to 5 seconds",
+        "Set maxReceiveCount to a very high number so messages are never moved to a dead-letter queue",
+        "Set the visibility timeout to at least 2 minutes, longer than the processing time",
+        "Configure a dead-letter queue with a maxReceiveCount so poison messages are isolated after several failures",
+        "Delete the queue after every failure"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "A visibility timeout longer than processing prevents duplicate delivery, and a dead-letter queue with a sensible maxReceiveCount isolates poison messages.",
+      "why_wrong": {
+        "0": "A 5-second timeout is far shorter than the 2-minute processing time and causes duplicates.",
+        "1": "A very high maxReceiveCount lets poison messages loop almost forever.",
+        "4": "Deleting the queue loses all messages."
+      },
+      "service": "SQS"
+    },
+    {
+      "id": "D2-030",
+      "domain": 2,
+      "topic": "RDS Multi-AZ and read replicas",
+      "difficulty": "easy",
+      "question": "A company runs a production RDS database in a single Availability Zone. It needs automatic failover to a standby database if the primary Availability Zone fails. Which feature should it enable?",
+      "options": [
+        "Manual snapshots once a week",
+        "A read replica in the same Availability Zone",
+        "RDS Multi-AZ",
+        "RDS Proxy only"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RDS Multi-AZ maintains a synchronous standby in another Availability Zone and fails over automatically.",
+      "why_wrong": {
+        "1": "A read replica is for scaling reads and does not provide automatic failover like Multi-AZ.",
+        "0": "Weekly manual snapshots do not provide automatic failover.",
+        "3": "RDS Proxy manages connections but does not itself provide Multi-AZ failover."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-031",
+      "domain": 2,
+      "topic": "RDS Multi-AZ and read replicas",
+      "difficulty": "medium",
+      "question": "An RDS database is under heavy read load from reporting queries, which slows down the main application. Which solution offloads the reporting reads without affecting the primary database?",
+      "options": [
+        "Enable Multi-AZ for the primary database",
+        "Create RDS read replicas and direct reporting queries to them",
+        "Increase the primary database instance size only",
+        "Disable automated backups"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Read replicas serve read traffic, so reporting queries no longer compete with the primary database for resources.",
+      "why_wrong": {
+        "0": "Multi-AZ provides a standby for failover, not additional read capacity.",
+        "2": "A larger primary still mixes reporting and application reads on one instance.",
+        "3": "Disabling backups does not reduce read load."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-032",
+      "domain": 2,
+      "topic": "RDS Multi-AZ and read replicas",
+      "difficulty": "medium",
+      "question": "A company needs a copy of its RDS database in another Region for disaster recovery, and the copy should be promotable to a standalone database if the primary Region fails. Which option meets this need?",
+      "options": [
+        "A Multi-AZ standby in the same Region",
+        "An EBS snapshot stored in the primary Region",
+        "A cross-Region read replica that can be promoted",
+        "A read replica in the same Availability Zone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A cross-Region read replica continuously replicates data and can be promoted to a standalone database during a Regional disaster.",
+      "why_wrong": {
+        "0": "A Multi-AZ standby is in the same Region and does not survive a Regional failure.",
+        "1": "A snapshot in the primary Region is unavailable if that Region fails.",
+        "3": "A replica in the same zone does not help with a Regional disaster."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-033",
+      "domain": 2,
+      "topic": "RDS Multi-AZ and read replicas",
+      "difficulty": "medium",
+      "question": "During a failover, an application using RDS Multi-AZ connects to the new primary using the same endpoint it used before. Why does this work without changing the application configuration?",
+      "options": [
+        "The application must be restarted with a new endpoint, but the restart is automatic",
+        "The application automatically discovers the new IP address by scanning the VPC",
+        "The standby shares the same IP address as the primary",
+        "RDS updates the DNS record for the database endpoint to point to the standby, now the primary"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "RDS Multi-AZ uses a single DNS endpoint; on failover RDS updates that endpoint to the new primary, so the application needs no change.",
+      "why_wrong": {
+        "1": "The application does not scan the VPC for a new database.",
+        "2": "The standby has its own IP address; the endpoint is a DNS name, not a shared IP.",
+        "0": "No manual endpoint change or special restart is required for the standard failover."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-034",
+      "domain": 2,
+      "topic": "RDS Multi-AZ and read replicas",
+      "difficulty": "hard",
+      "question": "Select TWO. A read-heavy application needs both high availability for writes and the ability to scale reads. Which TWO RDS features together meet these requirements?",
+      "options": [
+        "A single-AZ database with no replicas",
+        "Storing data only in application memory",
+        "Multi-AZ deployment for automatic failover of the primary database",
+        "Disabling automated backups to save storage",
+        "Read replicas to offload read traffic"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Multi-AZ protects writes with automatic failover, while read replicas add read capacity without loading the primary.",
+      "why_wrong": {
+        "0": "A single-AZ database with no replicas offers neither failover nor read scaling.",
+        "3": "Disabling backups harms recoverability and does not add read capacity.",
+        "1": "Application memory is not durable database storage."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-035",
+      "domain": 2,
+      "topic": "RDS Proxy",
+      "difficulty": "easy",
+      "question": "An application runs many short-lived Lambda functions that each open a new database connection. The RDS database is running out of connections. Which service should the architect use to pool connections?",
+      "options": [
+        "Amazon RDS Proxy",
+        "Amazon S3",
+        "Amazon ElastiCache for Redis only",
+        "AWS Step Functions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RDS Proxy pools and shares database connections, so many Lambda functions can share a small number of connections to the database.",
+      "why_wrong": {
+        "1": "Amazon S3 is object storage and does not pool database connections.",
+        "2": "ElastiCache caches data but does not pool RDS connections.",
+        "3": "Step Functions orchestrates workflows and does not pool database connections."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-036",
+      "domain": 2,
+      "topic": "RDS Proxy",
+      "difficulty": "medium",
+      "question": "A company wants to reduce failover time for its RDS database and keep application connections working during a failover. How does RDS Proxy help?",
+      "options": [
+        "It caches database queries so failover is unnecessary",
+        "It keeps a pool of connections and can route them to the new primary more quickly than applications reconnecting directly",
+        "It stores a copy of the database in memory",
+        "It replaces the database with a serverless cache"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RDS Proxy maintains the connection pool and can redirect pooled connections to the new primary after failover, reducing downtime for applications.",
+      "why_wrong": {
+        "0": "RDS Proxy does not cache queries to avoid failover.",
+        "2": "RDS Proxy does not store a copy of the database in memory.",
+        "3": "RDS Proxy does not replace the database."
+      },
+      "service": "RDS Proxy"
+    },
+    {
+      "id": "D2-037",
+      "domain": 2,
+      "topic": "RDS Proxy",
+      "difficulty": "hard",
+      "question": "An application has thousands of concurrent users, each opening a database connection, and the database is hitting its max_connections limit. The application code cannot be changed quickly. Which approach most directly relieves the pressure on the database?",
+      "options": [
+        "Increase max_connections to an unlimited value on the database",
+        "Add a read replica and send all writes to it",
+        "Place RDS Proxy in front of the database so many application connections share fewer database connections",
+        "Move the database to a single larger EBS volume"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RDS Proxy multiplexes many application connections onto a smaller pool of database connections, relieving the limit without code changes.",
+      "why_wrong": {
+        "0": "Raising max_connections without limit risks exhausting database memory.",
+        "1": "A read replica cannot accept writes, so it does not relieve write-connection pressure.",
+        "3": "A larger EBS volume does not change the connection limit."
+      },
+      "service": "RDS Proxy"
+    },
+    {
+      "id": "D2-038",
+      "domain": 2,
+      "topic": "Aurora Global Database",
+      "difficulty": "easy",
+      "question": "A company uses Amazon Aurora in us-east-1 and needs low-latency reads for users in Europe, plus fast recovery if us-east-1 fails. Which Aurora feature should it use?",
+      "options": [
+        "Aurora Serverless in one Availability Zone",
+        "A single Aurora cluster with no replicas",
+        "Aurora Global Database with a secondary cluster in eu-west-1",
+        "Daily manual snapshots only"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Aurora Global Database replicates data to secondary Regions with low latency, serving local reads and enabling fast promotion on Regional failure.",
+      "why_wrong": {
+        "1": "A single cluster cannot serve low-latency reads in Europe or survive a Regional failure.",
+        "0": "A single-zone Serverless cluster does not provide cross-Region reads or failover.",
+        "3": "Daily snapshots are too slow for low-latency reads or fast recovery."
+      },
+      "service": "Aurora"
+    },
+    {
+      "id": "D2-039",
+      "domain": 2,
+      "topic": "Aurora Global Database",
+      "difficulty": "medium",
+      "question": "An Aurora Global Database primary cluster fails in its Region. What is the fastest way to restore write availability in the secondary Region?",
+      "options": [
+        "Restore from the most recent snapshot in the primary Region",
+        "Promote the secondary cluster to be the new primary cluster",
+        "Create a brand-new cluster and reload data from S3",
+        "Wait for the primary Region to recover"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Promoting the secondary cluster makes it writable quickly, typically in under a minute, with minimal data loss.",
+      "why_wrong": {
+        "0": "Restoring a snapshot in the failed Region does not help and is much slower.",
+        "2": "Creating a new cluster and reloading data takes far longer than promotion.",
+        "3": "Waiting for the primary Region gives no timeline for restoring writes."
+      },
+      "service": "Aurora"
+    },
+    {
+      "id": "D2-040",
+      "domain": 2,
+      "topic": "Aurora Global Database",
+      "difficulty": "medium",
+      "question": "A company wants its Aurora database to survive an Availability Zone failure with minimal downtime and no data loss. Which Aurora design provides this within a single Region?",
+      "options": [
+        "A standalone MySQL database on one EC2 instance",
+        "A single Aurora instance in one Availability Zone",
+        "An Aurora cluster with all instances in the same Availability Zone",
+        "An Aurora cluster with a primary instance and replicas in multiple Availability Zones using shared storage"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Aurora replicates data six ways across three Availability Zones on shared storage, so a replica can be promoted quickly with no data loss.",
+      "why_wrong": {
+        "1": "A single instance in one zone fails with that zone.",
+        "2": "All instances in one zone still fail together.",
+        "0": "A standalone database on one EC2 instance has no built-in Multi-AZ protection."
+      },
+      "service": "Aurora"
+    },
+    {
+      "id": "D2-041",
+      "domain": 2,
+      "topic": "Aurora Global Database",
+      "difficulty": "hard",
+      "question": "Select TWO. Which TWO statements are true about Aurora Global Database?",
+      "options": [
+        "Aurora Global Database replicates data only once a day",
+        "Global Database works only within a single Availability Zone",
+        "Secondary clusters accept writes in the same way as the primary cluster",
+        "Secondary Regions provide low-latency local reads",
+        "A secondary cluster can be promoted to primary if the primary Region fails"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "Secondary clusters serve local reads with low latency and can be promoted to become writable when the primary fails.",
+      "why_wrong": {
+        "2": "Secondary clusters are read-only until promoted.",
+        "0": "Replication is continuous with typical lag under a second, not daily.",
+        "1": "Global Database spans Regions, not a single Availability Zone."
+      },
+      "service": "Aurora"
+    },
+    {
+      "id": "D2-042",
+      "domain": 2,
+      "topic": "DynamoDB global tables",
+      "difficulty": "easy",
+      "question": "A company uses DynamoDB and needs users in the US and Europe to read and write data with low latency in their own Region. Which DynamoDB feature should it use?",
+      "options": [
+        "DynamoDB global tables with replicas in both Regions",
+        "A single DynamoDB table in us-east-1 only",
+        "DynamoDB on-demand backup in one Region",
+        "A DynamoDB table with no replicas"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Global tables replicate data across Regions and allow local reads and writes in each Region with low latency.",
+      "why_wrong": {
+        "1": "A single table in one Region forces European users to cross the Atlantic for every request.",
+        "2": "On-demand backup is a recovery feature, not multi-Region access.",
+        "3": "A table with no replicas has no presence in the second Region."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "id": "D2-043",
+      "domain": 2,
+      "topic": "DynamoDB global tables",
+      "difficulty": "medium",
+      "question": "A DynamoDB global table is replicated across two Regions. The same item is updated in both Regions at nearly the same time. How does DynamoDB resolve this conflict?",
+      "options": [
+        "It rejects both writes",
+        "It keeps both values forever with no resolution",
+        "It uses last-writer-wins based on timestamps to converge on one value",
+        "It requires manual intervention for every conflict"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Global tables use last-writer-wins reconciliation, so concurrent updates converge to the most recent write.",
+      "why_wrong": {
+        "0": "DynamoDB does not reject both writes in this case.",
+        "1": "The table converges to one value rather than keeping both forever.",
+        "3": "No manual intervention is needed for this automatic reconciliation."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "id": "D2-044",
+      "domain": 2,
+      "topic": "DynamoDB global tables",
+      "difficulty": "medium",
+      "question": "An application must keep working and accept writes in a second Region even if the primary Region is completely unavailable. Which DynamoDB design supports this?",
+      "options": [
+        "A global table, because each replica can accept reads and writes independently",
+        "A single-Region table with point-in-time recovery",
+        "A table with DynamoDB Streams enabled but no replicas",
+        "A table backed up to S3 once a day"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Each global table replica is a full table that accepts reads and writes, so a surviving Region keeps working during a Regional outage.",
+      "why_wrong": {
+        "1": "Point-in-time recovery restores a table but does not keep it writable in another Region.",
+        "2": "Streams alone do not create a writable replica in another Region.",
+        "3": "A daily S3 backup is too slow and not a live writable table."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "id": "D2-045",
+      "domain": 2,
+      "topic": "DynamoDB global tables",
+      "difficulty": "hard",
+      "question": "Select TWO. A company is designing a multi-Region DynamoDB application with global tables. Which TWO design considerations are important?",
+      "options": [
+        "Choose a partition key that distributes traffic evenly to avoid hot partitions in each Region",
+        "Understand that concurrent writes to the same item use last-writer-wins reconciliation",
+        "Assume that global tables provide strong consistency across Regions for every read",
+        "Use a single Region table and copy items manually once a week",
+        "Expect zero replication lag in all cases"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Even key distribution avoids hot partitions, and last-writer-wins is how global tables reconcile concurrent writes to the same item.",
+      "why_wrong": {
+        "2": "Global tables provide eventual consistency across Regions, not strong consistency for every cross-Region read.",
+        "3": "Manual weekly copies are not a global table and leave large gaps.",
+        "4": "Replication lag is typically under a second but is not guaranteed to be zero."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "id": "D2-046",
+      "domain": 2,
+      "topic": "S3 Cross-Region Replication",
+      "difficulty": "easy",
+      "question": "A company stores critical files in an S3 bucket in us-east-1 and needs a copy in eu-west-1 in case us-east-1 becomes unavailable. Which S3 feature should it enable?",
+      "options": [
+        "S3 Cross-Region Replication to a bucket in eu-west-1",
+        "S3 Glacier Deep Archive in the same Region",
+        "S3 versioning only, with no second bucket",
+        "S3 Transfer Acceleration only"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cross-Region Replication automatically copies new objects to a bucket in another Region, providing a ready copy if the primary Region fails.",
+      "why_wrong": {
+        "1": "Glacier Deep Archive in the same Region does not create a copy in another Region.",
+        "2": "Versioning alone keeps old versions in the same bucket, not in another Region.",
+        "3": "Transfer Acceleration speeds up uploads but does not replicate objects."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-047",
+      "domain": 2,
+      "topic": "S3 Cross-Region Replication",
+      "difficulty": "medium",
+      "question": "A company enables S3 Cross-Region Replication, but objects uploaded before replication was enabled are not in the destination bucket. What should the architect do to copy those existing objects?",
+      "options": [
+        "Wait, because replication will eventually copy old objects on its own",
+        "Use S3 Batch Replication or S3 Batch Operations to replicate the existing objects",
+        "Delete the source bucket and recreate it",
+        "Enable versioning again on the destination bucket"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cross-Region Replication applies only to new objects by default, so existing objects need S3 Batch Replication to be copied.",
+      "why_wrong": {
+        "0": "Replication does not retroactively copy objects uploaded before it was enabled.",
+        "2": "Deleting the source bucket would destroy the data.",
+        "3": "Enabling versioning on the destination does not copy existing source objects."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-048",
+      "domain": 2,
+      "topic": "S3 Cross-Region Replication",
+      "difficulty": "medium",
+      "question": "A company uses S3 Cross-Region Replication for disaster recovery. The destination bucket must also be protected against accidental deletion of objects. Which additional feature should be enabled on the destination bucket?",
+      "options": [
+        "S3 Versioning, so deleted or overwritten objects can be recovered",
+        "S3 Transfer Acceleration",
+        "S3 Intelligent-Tiering only",
+        "Public read access on the destination bucket"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versioning keeps prior versions of objects, so an accidental delete or overwrite in the destination can be undone.",
+      "why_wrong": {
+        "1": "Transfer Acceleration affects upload speed, not deletion protection.",
+        "2": "Intelligent-Tiering manages storage cost, not deletion protection.",
+        "3": "Public read access increases risk and does not protect against deletion."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-049",
+      "domain": 2,
+      "topic": "S3 Cross-Region Replication",
+      "difficulty": "hard",
+      "question": "Select TWO. A company needs S3 objects replicated to a second Region for compliance and disaster recovery. Which TWO prerequisites must be met for Cross-Region Replication to work?",
+      "options": [
+        "The source and destination buckets must be in the same Region",
+        "An IAM role must grant S3 permission to replicate objects on behalf of the account",
+        "Versioning must be enabled on both the source and destination buckets",
+        "Replication must be configured with a public bucket policy",
+        "The buckets must have the same name in both Regions"
+      ],
+      "correct": [
+        2,
+        1
+      ],
+      "explanation": "Replication requires versioning on both buckets, and an IAM role that allows S3 to read from the source and write to the destination.",
+      "why_wrong": {
+        "0": "Cross-Region Replication by definition uses buckets in different Regions.",
+        "3": "Replication uses an IAM role, not a public bucket policy.",
+        "4": "Bucket names are globally unique, so the two buckets cannot have the same name."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-050",
+      "domain": 2,
+      "topic": "EBS snapshots and AMIs",
+      "difficulty": "easy",
+      "question": "A company wants to back up an EBS volume so it can restore the data if the volume is corrupted. What should it create?",
+      "options": [
+        "An SQS queue",
+        "An EC2 instance in another Region",
+        "A larger EBS volume",
+        "An EBS snapshot, which is stored durably in S3"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An EBS snapshot captures a point-in-time copy of the volume and is stored durably, so a new volume can be created from it.",
+      "why_wrong": {
+        "1": "Another EC2 instance does not back up the volume's data.",
+        "2": "A larger volume is still a single copy that can be corrupted.",
+        "0": "An SQS queue is for messages, not volume backups."
+      },
+      "service": "EBS"
+    },
+    {
+      "id": "D2-051",
+      "domain": 2,
+      "topic": "EBS snapshots and AMIs",
+      "difficulty": "medium",
+      "question": "A company needs to launch many identical EC2 instances quickly, each with the same operating system, software and configuration. What should it use?",
+      "options": [
+        "A Route 53 hosted zone",
+        "An EBS snapshot of a data volume only",
+        "A CloudWatch alarm",
+        "An Amazon Machine Image (AMI) created from a configured instance"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An AMI captures the OS, software and configuration, so new instances launched from it are identical and ready quickly.",
+      "why_wrong": {
+        "1": "A data-volume snapshot does not include the operating system or installed software.",
+        "2": "A CloudWatch alarm monitors metrics but does not launch configured instances.",
+        "0": "A Route 53 hosted zone manages DNS, not instance configuration."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-052",
+      "domain": 2,
+      "topic": "EBS snapshots and AMIs",
+      "difficulty": "hard",
+      "question": "A company stores EBS snapshots in us-east-1 and needs to restore a volume in eu-west-1 after a Regional outage. What must be true for the restore to work?",
+      "options": [
+        "An AMI in us-east-1 can launch an instance in eu-west-1 directly",
+        "The snapshot can be used directly in any Region without copying",
+        "The snapshot must be copied to eu-west-1 before a volume can be created from it there",
+        "Snapshots are automatically available in every Region"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "EBS snapshots are Regional resources, so a snapshot must be copied to the target Region before creating a volume from it there.",
+      "why_wrong": {
+        "1": "A snapshot cannot be used directly in a different Region without copying.",
+        "0": "An AMI is also Regional and must be copied before launching in another Region.",
+        "3": "Snapshots are not automatically available in every Region."
+      },
+      "service": "EBS"
+    },
+    {
+      "id": "D2-053",
+      "domain": 2,
+      "topic": "EBS snapshots and AMIs",
+      "difficulty": "easy",
+      "question": "A team wants automated, regular backups of its EBS volumes without writing custom scripts. Which service can schedule snapshot creation and retention?",
+      "options": [
+        "Amazon Data Lifecycle Manager (DLM)",
+        "Amazon Route 53",
+        "Amazon SNS alone",
+        "AWS CloudTrail"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Data Lifecycle Manager automates EBS snapshot creation, retention and deletion on a schedule.",
+      "why_wrong": {
+        "1": "Route 53 manages DNS, not EBS snapshots.",
+        "2": "SNS alone sends notifications and does not create snapshots.",
+        "3": "CloudTrail logs API activity but does not schedule snapshots."
+      },
+      "service": "EBS"
+    },
+    {
+      "id": "D2-054",
+      "domain": 2,
+      "topic": "Disaster recovery strategies",
+      "difficulty": "easy",
+      "question": "A small company has a low budget and can tolerate several hours of downtime after a disaster. Its data is backed up regularly to another Region. Which disaster recovery strategy is the best fit?",
+      "options": [
+        "Backup and restore",
+        "Multi-site active-active",
+        "Warm standby",
+        "Pilot light with a fully running secondary site"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Backup and restore is the lowest-cost strategy: data is backed up and the environment is rebuilt only after a disaster, which suits a long recovery time.",
+      "why_wrong": {
+        "1": "Multi-site active-active is the most expensive strategy and is unnecessary for a long downtime tolerance.",
+        "2": "Warm standby keeps a scaled-down environment running, which costs more than backup and restore.",
+        "3": "A fully running secondary site is the most expensive option, not the low-budget choice."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-055",
+      "domain": 2,
+      "topic": "Disaster recovery strategies",
+      "difficulty": "medium",
+      "question": "A company uses a pilot light disaster recovery strategy. Its primary site fails. What happens next?",
+      "options": [
+        "Traffic immediately serves from a fully running duplicate site",
+        "Nothing can be recovered because no resources exist in the recovery Region",
+        "All data must be restored from tape before anything can start",
+        "The minimal core services already running in the recovery Region are scaled up to full capacity"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "In pilot light, a minimal version of the environment runs in the recovery Region and is scaled up to full production after a disaster.",
+      "why_wrong": {
+        "0": "A fully running duplicate site describes multi-site active-active, not pilot light.",
+        "2": "Pilot light already has core data replicated, so recovery does not start from tape.",
+        "1": "Pilot light keeps core resources running in the recovery Region."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-056",
+      "domain": 2,
+      "topic": "Disaster recovery strategies",
+      "difficulty": "medium",
+      "question": "A company needs to recover within about an hour but does not want to pay for a fully duplicated production environment. Which strategy balances cost and recovery speed?",
+      "options": [
+        "Backup and restore only",
+        "No disaster recovery plan",
+        "Multi-site active-active with full capacity in two Regions",
+        "Warm standby, with a scaled-down but running copy that can be scaled up quickly"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Warm standby keeps a smaller running copy ready, so it can be scaled to full capacity faster than backup and restore but costs less than active-active.",
+      "why_wrong": {
+        "0": "Backup and restore typically takes longer than an hour to rebuild and restore.",
+        "2": "Active-active is the fastest but also the most expensive option.",
+        "1": "Having no plan does not meet a one-hour recovery need."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-057",
+      "domain": 2,
+      "topic": "Disaster recovery strategies",
+      "difficulty": "hard",
+      "question": "A hospital application must have almost no downtime and almost no data loss, even if a whole Region fails. Cost is a secondary concern. Which disaster recovery strategy is most appropriate?",
+      "options": [
+        "Backup and restore",
+        "Pilot light",
+        "Multi-site active-active",
+        "Warm standby with manual failover"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Multi-site active-active runs full capacity in more than one Region, giving the fastest recovery and least data loss.",
+      "why_wrong": {
+        "0": "Backup and restore has the longest recovery time and most data loss.",
+        "1": "Pilot light still needs time to scale up, so it cannot give near-zero downtime.",
+        "3": "Warm standby needs scaling and manual steps, so it is slower than active-active."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-058",
+      "domain": 2,
+      "topic": "Disaster recovery strategies",
+      "difficulty": "hard",
+      "question": "Select TWO. A company is comparing disaster recovery strategies. Which TWO statements correctly describe the trade-offs?",
+      "options": [
+        "Pilot light and warm standby cost the same as backup and restore",
+        "All strategies have identical cost and recovery time",
+        "Backup and restore has the lowest cost but the longest recovery time",
+        "Backup and restore provides faster recovery than active-active",
+        "Multi-site active-active has the highest cost but the shortest recovery time"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Cost and recovery speed trade off: backup and restore is cheapest and slowest, while active-active is most expensive and fastest.",
+      "why_wrong": {
+        "0": "Pilot light and warm standby keep resources running, so they cost more than backup and restore.",
+        "3": "Backup and restore is slower than active-active, not faster.",
+        "1": "Strategies differ greatly in both cost and recovery time."
+      },
+      "service": "EC2"
+    },
+    {
+      "id": "D2-059",
+      "domain": 2,
+      "topic": "RTO and RPO",
+      "difficulty": "easy",
+      "question": "A company's recovery time objective (RTO) is 2 hours. What does this mean?",
+      "options": [
+        "Backups must be taken every 2 hours",
+        "No more than 2 hours of data may be lost",
+        "The application must be restored within 2 hours of a disaster",
+        "The application must run for 2 hours without interruption"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RTO is the maximum acceptable time to restore service after a disaster, so 2 hours means service must be back within 2 hours.",
+      "why_wrong": {
+        "1": "The amount of data that may be lost is the recovery point objective (RPO), not RTO.",
+        "0": "Backup frequency relates to RPO, not directly to RTO.",
+        "3": "RTO is about recovery time after a disaster, not normal uptime."
+      },
+      "service": "AWS Backup"
+    },
+    {
+      "id": "D2-060",
+      "domain": 2,
+      "topic": "RTO and RPO",
+      "difficulty": "easy",
+      "question": "A company's recovery point objective (RPO) is 15 minutes. What does this mean?",
+      "options": [
+        "The application must be restored within 15 minutes",
+        "No more than 15 minutes of data may be lost in a disaster",
+        "The application may be down for 15 minutes each day",
+        "Backups must be stored for 15 minutes only"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RPO is the maximum acceptable amount of data loss measured in time, so 15 minutes means at most the last 15 minutes of data may be lost.",
+      "why_wrong": {
+        "0": "Restoration time is the recovery time objective (RTO), not RPO.",
+        "2": "RPO does not set a daily downtime allowance.",
+        "3": "RPO does not mean backups are kept for only 15 minutes."
+      },
+      "service": "AWS Backup"
+    },
+    {
+      "id": "D2-061",
+      "domain": 2,
+      "topic": "RTO and RPO",
+      "difficulty": "hard",
+      "question": "A financial system requires an RPO of near zero and an RTO of a few minutes. Which design best meets both requirements?",
+      "options": [
+        "Nightly backups to another Region",
+        "Manual restore from tape after a disaster",
+        "Weekly snapshots stored in the same Region",
+        "Continuous synchronous replication to a standby in another Region or Availability Zone with automated failover"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Continuous synchronous replication keeps the standby current with near-zero data loss, and automated failover restores service in minutes.",
+      "why_wrong": {
+        "0": "Nightly backups can lose up to a day of data and take hours to restore.",
+        "2": "Weekly snapshots can lose up to a week of data.",
+        "1": "Manual tape restore is far too slow for a minutes-long RTO."
+      },
+      "service": "RDS"
+    },
+    {
+      "id": "D2-062",
+      "domain": 2,
+      "topic": "AWS Step Functions",
+      "difficulty": "easy",
+      "question": "A company has a multi-step order process: validate the order, charge the card, reserve inventory and send a confirmation. Each step must run in order, and a failure in one step must stop the process. Which service should orchestrate this workflow?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon SQS alone",
+        "Amazon S3",
+        "Amazon CloudWatch"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Step Functions orchestrates multi-step workflows in order, with built-in error handling and retries for each step.",
+      "why_wrong": {
+        "1": "SQS alone queues messages but does not orchestrate ordered steps with failure handling.",
+        "2": "S3 stores objects and does not run workflows.",
+        "3": "CloudWatch monitors metrics and logs but does not orchestrate workflows."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-063",
+      "domain": 2,
+      "topic": "AWS Step Functions",
+      "difficulty": "medium",
+      "question": "A workflow built with Step Functions has a step that calls a Lambda function. The Lambda function occasionally fails because of a temporary throttling error. What is the best way to handle this in Step Functions?",
+      "options": [
+        "Fail the whole workflow immediately on the first error",
+        "Configure a retry with backoff on that step so it is attempted again",
+        "Remove the step from the workflow",
+        "Run the workflow manually every time it fails"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A retry with backoff handles transient errors such as throttling by trying again after a delay, without failing the whole workflow.",
+      "why_wrong": {
+        "0": "Failing immediately wastes work when the error is temporary.",
+        "2": "Removing the step breaks the business process.",
+        "3": "Manual reruns are slow and do not scale."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-064",
+      "domain": 2,
+      "topic": "AWS Step Functions",
+      "difficulty": "medium",
+      "question": "A company needs a long-running workflow that waits for a human approval that may take two days. The workflow must not consume resources while waiting. Which Step Functions feature supports this?",
+      "options": [
+        "An EC2 instance that sleeps for two days",
+        "A Lambda function that loops for two days",
+        "An SQS queue with a 2-day visibility timeout",
+        "A Wait state or a task token that pauses the workflow until approval arrives"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A Wait state or callback with a task token pauses the workflow without running code, resuming only when the approval arrives.",
+      "why_wrong": {
+        "1": "A Lambda function cannot run for two days and would waste resources.",
+        "2": "A 2-day visibility timeout exceeds the SQS maximum and does not orchestrate a workflow.",
+        "0": "An EC2 instance sleeping for two days wastes compute cost."
+      },
+      "service": "Step Functions"
+    },
+    {
+      "id": "D2-065",
+      "domain": 2,
+      "topic": "AWS Step Functions",
+      "difficulty": "hard",
+      "question": "A company is choosing between Step Functions and a simple SQS queue for a complex order workflow. Which capability most favours Step Functions?",
+      "options": [
+        "Visual workflow definition with ordered steps, branching and parallel execution",
+        "Unlimited message retention with no workflow state",
+        "Direct storage of large files inside the workflow state",
+        "Guaranteed exactly-once processing of every message"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Step Functions provides a visual, ordered workflow with branching and parallelism, plus per-step retries, error handling and timeouts.",
+      "why_wrong": {
+        "1": "Step Functions does not provide unlimited message retention; that is a queue feature.",
+        "2": "Large files should be stored in S3 and referenced, not stored in workflow state.",
+        "3": "Step Functions does not guarantee exactly-once processing of every message."
+      },
+      "service": "Step Functions"
+    },
+    {
+      "id": "D2-066",
+      "domain": 2,
+      "topic": "Amazon EventBridge",
+      "difficulty": "easy",
+      "question": "A company wants a Lambda function to run automatically whenever a new file is uploaded to an S3 bucket, and another function to run when an EC2 instance changes state. Which service should route these events to the right targets?",
+      "options": [
+        "AWS IAM",
+        "Amazon EBS",
+        "Amazon EventBridge",
+        "Amazon Route 53"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "EventBridge is an event bus that routes events from AWS services such as S3 and EC2 to targets like Lambda functions.",
+      "why_wrong": {
+        "1": "EBS provides block storage and does not route events.",
+        "0": "IAM manages permissions, not event routing.",
+        "3": "Route 53 manages DNS, not service events."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-067",
+      "domain": 2,
+      "topic": "Amazon EventBridge",
+      "difficulty": "medium",
+      "question": "A company wants to run a cleanup Lambda function every night at 2 AM. Which EventBridge feature should it use?",
+      "options": [
+        "An EventBridge schedule (scheduled rule) with a cron expression",
+        "An SQS dead-letter queue",
+        "An EventBridge event pattern matching S3 uploads",
+        "A Step Functions Wait state of 2 hours"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An EventBridge scheduled rule with a cron expression triggers a target on a recurring schedule, such as daily at 2 AM.",
+      "why_wrong": {
+        "1": "A dead-letter queue stores failed messages and does not run on a schedule.",
+        "2": "An S3 upload pattern triggers on uploads, not on a time schedule.",
+        "3": "A Wait state pauses a workflow but does not create a recurring nightly trigger."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-068",
+      "domain": 2,
+      "topic": "Amazon EventBridge",
+      "difficulty": "hard",
+      "question": "A company receives order events from its own application and from a SaaS partner. It needs to filter events by order type, transform them, and send only high-value orders to a fraud-check Lambda function. Which EventBridge capability best supports this?",
+      "options": [
+        "Event patterns that filter events and input transformation before delivery to the target",
+        "A single SQS queue that delivers every event to every consumer",
+        "An S3 bucket that stores all events with no filtering",
+        "A CloudWatch alarm on the number of orders"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EventBridge event patterns filter by event content, and input transformation can reshape the event before it reaches the fraud-check function.",
+      "why_wrong": {
+        "1": "A single queue delivering everything to everyone does not filter by order type or value.",
+        "2": "An S3 bucket stores events but does not filter or route them to Lambda.",
+        "3": "A CloudWatch alarm alerts on a metric but does not route individual events."
+      },
+      "service": "Lambda"
+    },
+    {
+      "id": "D2-069",
+      "domain": 2,
+      "topic": "Stateless application design",
+      "difficulty": "easy",
+      "question": "A web application stores user session data in memory on each EC2 instance. When an instance is replaced, users lose their sessions. What should the architect do to make the application stateless?",
+      "options": [
+        "Use larger EC2 instances so they are never replaced",
+        "Store more session data in instance memory",
+        "Store session data in a shared store such as ElastiCache or DynamoDB instead of instance memory",
+        "Disable Auto Scaling"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Moving session state to a shared external store lets any instance serve any user, so replacing an instance no longer loses sessions.",
+      "why_wrong": {
+        "1": "More data in instance memory is still lost when the instance is replaced.",
+        "0": "Larger instances can still fail or be replaced.",
+        "3": "Disabling Auto Scaling reduces availability and does not fix session loss."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "id": "D2-070",
+      "domain": 2,
+      "topic": "Stateless application design",
+      "difficulty": "medium",
+      "question": "An application running behind a load balancer needs any instance to handle any user request, even if the user's previous request went to a different instance. Which design makes this possible?",
+      "options": [
+        "Enable sticky sessions so each user always returns to the same instance",
+        "Give each instance its own separate database",
+        "Store user uploads only on the instance that received them",
+        "Store shared state outside the instances, for example in a database or cache, and keep instances stateless"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Stateless instances with shared external state can serve any request, so the load balancer can send traffic to any healthy instance.",
+      "why_wrong": {
+        "0": "Sticky sessions tie a user to one instance and break when that instance fails.",
+        "2": "Uploads stored on one instance are unavailable to other instances.",
+        "1": "A separate database per instance fragments data and prevents sharing."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "id": "D2-071",
+      "domain": 2,
+      "topic": "Stateless application design",
+      "difficulty": "medium",
+      "question": "A company uploads user files to an EC2 instance's local disk. When the Auto Scaling group replaces the instance, the files are lost. What is the most resilient fix?",
+      "options": [
+        "Disable instance replacement",
+        "Store uploads on a larger local disk",
+        "Copy files to the instance's root volume",
+        "Store uploads in Amazon S3 or Amazon EFS so they survive instance replacement"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "S3 or EFS stores files outside any single instance, so files persist when instances are replaced or scaled.",
+      "why_wrong": {
+        "1": "A larger local disk is still lost with the instance.",
+        "2": "The root volume is also tied to the instance and is lost on replacement.",
+        "0": "Disabling replacement prevents scaling and recovery."
+      },
+      "service": "S3"
+    },
+    {
+      "id": "D2-072",
+      "domain": 2,
+      "topic": "Stateless application design",
+      "difficulty": "hard",
+      "question": "An architect is reviewing an application for resilience. The application keeps a local cache on each instance, writes logs only to local disk, and stores session data in memory. Which change most improves its ability to survive instance failure?",
+      "options": [
+        "Run the application on a single very large instance",
+        "Increase the instance memory so the cache and sessions fit more easily",
+        "Enable sticky sessions and keep logs on local disk",
+        "Move session data and shared state to an external store, send logs to CloudWatch Logs, and treat the local cache as rebuildable"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Externalising state and logs and treating the cache as disposable lets a replacement instance take over immediately with no data loss.",
+      "why_wrong": {
+        "1": "More memory does not save data when the instance itself is gone.",
+        "2": "Sticky sessions and local logs still tie users and data to a failing instance.",
+        "0": "A single large instance is a single point of failure."
+      },
+      "service": "CloudWatch"
+    },
+    {
+      "id": "D2-073",
+      "domain": 2,
+      "topic": "Amazon EFS",
+      "difficulty": "easy",
+      "question": "A company runs web servers in multiple Availability Zones that all need to read and write the same shared files at the same time. Which storage service should it use?",
+      "options": [
+        "Amazon EFS, which provides shared file storage accessible from multiple Availability Zones",
+        "Amazon EBS, attached to one instance at a time",
+        "Amazon S3 Glacier Deep Archive",
+        "Instance store volumes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EFS is a shared file system that many instances in multiple Availability Zones can mount and access concurrently.",
+      "why_wrong": {
+        "1": "An EBS volume attaches to a single instance in one Availability Zone.",
+        "2": "Glacier Deep Archive is for long-term archival, not shared live file access.",
+        "3": "Instance store volumes are local to one instance and lost when it stops."
+      },
+      "service": "EFS"
+    },
+    {
+      "id": "D2-074",
+      "domain": 2,
+      "topic": "Amazon EFS",
+      "difficulty": "medium",
+      "question": "An application needs a shared file system that survives the failure of a single Availability Zone. How should EFS be configured?",
+      "options": [
+        "Use EFS Standard, which stores data redundantly across multiple Availability Zones in the Region",
+        "Use an EBS volume in one Availability Zone",
+        "Use EFS One Zone storage for a multi-AZ application",
+        "Store files on a single EC2 instance"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EFS Standard replicates data across multiple Availability Zones, so files remain available if one zone fails.",
+      "why_wrong": {
+        "1": "An EBS volume is confined to one Availability Zone.",
+        "2": "EFS One Zone stores data in a single zone and does not survive a zone failure.",
+        "3": "Files on one instance are lost if that instance or zone fails."
+      },
+      "service": "EFS"
+    },
+    {
+      "id": "D2-075",
+      "domain": 2,
+      "topic": "Amazon EFS",
+      "difficulty": "hard",
+      "question": "A company is migrating a legacy application that expects a POSIX-compliant shared file system with file locking, and many EC2 instances must access the same files concurrently. Which storage choice is correct, and why?",
+      "options": [
+        "Amazon EFS, because it provides a POSIX-compliant NFS file system with concurrent access and file locking",
+        "Amazon S3, because it provides a POSIX file system with locking",
+        "Amazon EBS, because a single volume can be mounted by many instances in different zones",
+        "Amazon DynamoDB, because it stores files as items"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EFS offers a managed NFS file system with POSIX semantics and locking, designed for concurrent access from many instances.",
+      "why_wrong": {
+        "1": "S3 is object storage and does not provide a POSIX file system or file locking.",
+        "2": "An EBS volume can attach to only one instance at a time in most cases and is not a shared file system.",
+        "3": "DynamoDB is a NoSQL database, not a file system."
+      },
+      "service": "EFS"
+    },
+    {
+      "id": "D2-076",
+      "domain": 2,
+      "topic": "Elastic Disaster Recovery basics",
+      "difficulty": "easy",
+      "question": "A company wants to replicate its on-premises servers to AWS so it can recover them quickly in AWS after a disaster at its data centre. Which AWS service is designed for this?",
+      "options": [
+        "AWS Elastic Disaster Recovery (DRS)",
+        "Amazon S3 Glacier",
+        "AWS DataSync alone",
+        "Amazon Route 53"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Elastic Disaster Recovery continuously replicates servers to AWS and can launch them as EC2 instances during recovery.",
+      "why_wrong": {
+        "1": "S3 Glacier is archival storage, not server replication.",
+        "2": "DataSync moves files but does not replicate whole servers for launch in AWS.",
+        "3": "Route 53 manages DNS and does not replicate servers."
+      },
+      "service": "Elastic Disaster Recovery"
+    },
+    {
+      "id": "D2-077",
+      "domain": 2,
+      "topic": "Elastic Disaster Recovery basics",
+      "difficulty": "medium",
+      "question": "A company uses Elastic Disaster Recovery to replicate an on-premises server to AWS. During a disaster, what does the company do to recover the server?",
+      "options": [
+        "Launch a recovery instance in AWS from the replicated data",
+        "Copy the server's files manually to an S3 bucket",
+        "Wait for the on-premises data centre to be rebuilt",
+        "Restore the server from a tape backup stored on-premises"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "DRS keeps a replicated copy in AWS, so recovery launches an EC2 instance from that copy in the recovery Region.",
+      "why_wrong": {
+        "0": "Restoring from on-premises tape defeats the purpose of replicating to AWS.",
+        "2": "Waiting for the data centre to be rebuilt is not a recovery action in AWS.",
+        "1": "Manual file copies are slow and do not recreate a running server."
+      },
+      "service": "Elastic Disaster Recovery"
+    },
+    {
+      "id": "D2-078",
+      "domain": 2,
+      "topic": "Elastic Disaster Recovery basics",
+      "difficulty": "easy",
+      "question": "A company is testing its Elastic Disaster Recovery setup. It wants to verify that recovery instances launch correctly without disrupting the production on-premises servers. What should it do?",
+      "options": [
+        "Run a non-disruptive recovery drill that launches test instances in an isolated network",
+        "Fail over production immediately without testing",
+        "Delete the replication configuration before testing",
+        "Stop replication during the test"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "DRS supports drills that launch recovery instances in an isolated environment, verifying recovery without affecting production.",
+      "why_wrong": {
+        "1": "Failing over without testing risks an unplanned outage.",
+        "2": "Deleting replication removes the protection being tested.",
+        "3": "Stopping replication leaves the AWS copy out of date during the test."
+      },
+      "service": "Elastic Disaster Recovery"
+    }
+  ]
+}

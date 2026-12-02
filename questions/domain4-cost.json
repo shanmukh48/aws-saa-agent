@@ -1,0 +1,1405 @@
+{
+  "domain": 4,
+  "domain_name": "Design Cost-Optimized Architectures",
+  "questions": [
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "S3 Glacier Deep Archive is the lowest-cost S3 storage class and is designed for data retrieved rarely that can wait hours for retrieval, which matches audit logs kept for 7 years.",
+      "id": "D4-001",
+      "options": [
+        "Keep the logs in S3 Standard",
+        "Move the logs to S3 Standard-IA",
+        "Move the logs to S3 Glacier Deep Archive",
+        "Store the logs on EBS gp3 volumes attached to EC2 instances"
+      ],
+      "question": "A company stores 50 TB of compliance logs in Amazon S3. The logs are read only a few times a year for audits, retrieval within 12 hours is acceptable, and they must be kept for 7 years. What is the most cost-effective storage choice?",
+      "topic": "S3 storage classes",
+      "why_wrong": {
+        "0": "S3 Standard is the most expensive S3 class and is meant for data accessed frequently.",
+        "1": "Standard-IA is cheaper than Standard but still costs far more than Deep Archive for data accessed only a few times a year.",
+        "3": "EBS volumes are expensive block storage for EC2 and are the wrong place for 50 TB of archive logs."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "A Lifecycle policy automates transitions based on age, so hot data stays in Standard, cooling data moves to cheaper classes, and old data is deleted on schedule without manual work.",
+      "id": "D4-002",
+      "options": [
+        "Manually move each file to a cheaper class at the end of every month",
+        "Create an S3 Lifecycle policy to transition objects to S3 Standard-IA after 30 days, to S3 Glacier Flexible Retrieval after 90 days, and to expire them after 2 years",
+        "Copy all files to S3 Glacier Deep Archive on the day they are uploaded",
+        "Enable S3 Versioning and keep every version in S3 Standard"
+      ],
+      "question": "A media company uploads video files to S3 Standard. Files are viewed often for the first 30 days, rarely after that, and must be deleted after 2 years. What is the most cost-effective way to manage this data automatically?",
+      "topic": "S3 Lifecycle policies",
+      "why_wrong": {
+        "0": "Manual moves are error-prone, labour-intensive, and do not scale to thousands of files.",
+        "2": "Moving files to Deep Archive on day one would make the frequently viewed first 30 days slow and expensive to retrieve.",
+        "3": "Versioning in S3 Standard keeps every copy at the highest price and never reduces cost."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "A Compute Savings Plan applies to any instance family, size, Region, and even Lambda and Fargate, so it gives a discount on steady usage while still allowing the company to change instance types.",
+      "id": "D4-003",
+      "options": [
+        "On-Demand Instances with no commitment",
+        "Standard Reserved Instances for a specific instance family",
+        "A Compute Savings Plan with a 1-year commitment",
+        "Spot Instances for the whole fleet"
+      ],
+      "question": "A company runs a steady fleet of EC2 instances 24 hours a day, 7 days a week, but expects to change instance families and sizes over the next year as it optimises its application. Which commitment gives the lowest price with the most flexibility to change instance type?",
+      "topic": "Savings Plans vs Reserved Instances",
+      "why_wrong": {
+        "0": "On-Demand has no discount, so steady 24/7 usage would cost far more than a commitment plan.",
+        "1": "Standard Reserved Instances lock the company to one instance family and are hard to change if needs evolve.",
+        "3": "Spot Instances can be interrupted and are unsuitable as the only capacity for a steady 24/7 fleet."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Spot Instances use spare EC2 capacity at a large discount, and they fit fault-tolerant batch work that can be interrupted and restarted without a deadline.",
+      "id": "D4-004",
+      "options": [
+        "Run the jobs on On-Demand Instances",
+        "Run the jobs on Spot Instances",
+        "Run the jobs on Dedicated Hosts",
+        "Buy Standard Reserved Instances for 3 years"
+      ],
+      "question": "A research team runs batch jobs that analyse large datasets. Each job takes 2 hours, can be stopped and restarted safely, and has no strict deadline. How can the team run these jobs at the lowest EC2 cost?",
+      "topic": "Spot Instances and Spot Fleet",
+      "why_wrong": {
+        "0": "On-Demand is the most expensive way to run flexible batch work with no deadline.",
+        "2": "Dedicated Hosts are physical servers billed per host and are far more expensive than Spot for batch jobs.",
+        "3": "A 3-year Reserved Instance commitment is unnecessary and inflexible for intermittent batch work."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Compute Optimizer analyses CloudWatch utilisation history and recommends smaller or different instance types, including whether an instance is over-provisioned or under-provisioned.",
+      "id": "D4-005",
+      "options": [
+        "Amazon CloudWatch Logs Insights",
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Compute Optimizer"
+      ],
+      "question": "A company has 200 EC2 instances and suspects many are over-provisioned, but does not know which ones or what size to use instead. Which AWS service gives right-sizing recommendations based on actual CPU, memory, and network usage?",
+      "topic": "AWS Compute Optimizer",
+      "why_wrong": {
+        "1": "Cost Explorer shows spending by service and time but does not recommend instance sizes.",
+        "2": "AWS Budgets tracks spending against a limit and alerts on overruns but does not analyse utilisation.",
+        "0": "CloudWatch Logs Insights queries log data and does not produce right-sizing recommendations."
+      },
+      "service": "Compute Optimizer"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Cost Explorer visualises historical costs by service, Region, and time, so it quickly shows which service grew and when the increase began.",
+      "id": "D4-006",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Organizations",
+        "AWS Trusted Advisor",
+        "AWS Cost Explorer"
+      ],
+      "question": "A finance manager notices the monthly AWS bill rose sharply last month and wants to see which service caused the increase and when it started. Which tool should she use first?",
+      "topic": "AWS Cost Explorer",
+      "why_wrong": {
+        "0": "The Pricing Calculator estimates future costs for a planned architecture and does not show past spending.",
+        "2": "Trusted Advisor gives best-practice checks, not a detailed breakdown of historical spend by day.",
+        "1": "AWS Organizations manages accounts and consolidated billing but does not chart cost trends."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "AWS Budgets can alert on both actual and forecasted spend at chosen thresholds, so the team is warned before and as it approaches the $1,000 limit.",
+      "id": "D4-007",
+      "options": [
+        "An AWS Budget with a forecasted alert at 100% and an actual alert at 80%, with an SNS or email notification",
+        "A CloudWatch alarm on CPU utilisation",
+        "An S3 Lifecycle policy",
+        "A Savings Plan for $1,000 per month"
+      ],
+      "question": "A startup wants to be warned by email when its monthly AWS spend is forecast to exceed $1,000, and also when actual spend reaches 80% of that amount. What should it set up?",
+      "topic": "AWS Budgets and alerts",
+      "why_wrong": {
+        "1": "A CPU alarm monitors performance, not spending, and cannot forecast a monthly bill.",
+        "2": "An S3 Lifecycle policy moves or deletes objects and has nothing to do with spend alerts.",
+        "3": "A Savings Plan commits to usage and lowers unit price but does not send alerts when spend approaches a limit."
+      },
+      "service": "AWS Budgets"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "The AWS Pricing Calculator lets you model services, quantities, and Regions to produce a monthly cost estimate before anything is deployed.",
+      "id": "D4-008",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Cost Anomaly Detection",
+        "AWS Pricing Calculator",
+        "AWS Compute Optimizer"
+      ],
+      "question": "Before migrating to AWS, a company wants an estimate of what its planned architecture will cost each month, including EC2, S3, and RDS. Which tool is designed for this estimate?",
+      "topic": "AWS Pricing Calculator",
+      "why_wrong": {
+        "0": "Cost Explorer reports on costs already incurred, not on a future planned architecture.",
+        "1": "Cost Anomaly Detection finds unusual spending after it happens and does not estimate new workloads.",
+        "3": "Compute Optimizer recommends instance sizes for existing workloads and does not estimate a new architecture."
+      },
+      "service": "Pricing Calculator"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Sustained utilisation at 5-10% with no spikes shows the instance is over-provisioned, so a smaller instance type delivers the same performance at a lower price.",
+      "id": "D4-009",
+      "options": [
+        "Enable detailed monitoring on the instance",
+        "Add a second identical instance behind a load balancer",
+        "Change the instance to a compute-optimised type of the same size",
+        "Move the application to a smaller instance type"
+      ],
+      "question": "An EC2 instance runs a small internal web application. CloudWatch shows average CPU utilisation of 5% and memory utilisation of 10% over the last 30 days, with no spikes above 20%. What is the most cost-effective action?",
+      "topic": "right-sizing EC2 instances",
+      "why_wrong": {
+        "1": "Adding a second instance doubles the cost for an application that already has spare capacity.",
+        "2": "A compute-optimised type of the same size is usually more expensive and does not fix over-provisioning.",
+        "0": "Detailed monitoring only reports metrics more often and does not reduce the instance cost."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "gp3 costs about 20% less than gp2 and lets you provision IOPS and throughput independently, so 3,000 IOPS and 125 MB/s are included in the gp3 baseline at a lower price.",
+      "id": "D4-010",
+      "options": [
+        "Migrate the volumes to gp3 and set IOPS to 3,000 and throughput to 125 MB/s",
+        "Migrate the volumes to st1 Throughput Optimized HDD",
+        "Migrate the volumes to io2 Block Express",
+        "Keep gp2 and increase the volume size to get more baseline IOPS"
+      ],
+      "question": "A company uses EBS gp2 volumes for its databases and wants lower storage cost without losing performance. The workloads need 3,000 IOPS and 125 MB/s throughput. Which change best meets the goal?",
+      "topic": "EBS gp3 vs gp2",
+      "why_wrong": {
+        "1": "st1 is HDD storage for large sequential workloads and cannot deliver the low latency a database needs.",
+        "2": "io2 Block Express is a premium high-performance volume and costs far more than gp3 for this workload.",
+        "3": "Increasing gp2 size only to gain IOPS wastes money on unused capacity when gp3 provisions IOPS directly."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "VPC endpoints keep traffic to AWS services off the NAT Gateway, and a NAT instance can be cheaper for high-volume traffic, although it needs manual management; together they cut NAT Gateway processing charges while instances stay private.",
+      "id": "D4-011",
+      "options": [
+        "Replace the NAT Gateway with an internet gateway on the private subnets",
+        "Use VPC endpoints for AWS services and place a NAT instance in each Availability Zone",
+        "Move the instances to public subnets with public IP addresses",
+        "Enable S3 Transfer Acceleration for the downloads"
+      ],
+      "question": "A company runs EC2 instances in private subnets that download large software updates from the internet every day. Its bill shows high NAT Gateway data-processing charges. Which change most reduces these charges while keeping the instances private?",
+      "topic": "NAT Gateway data costs and alternatives",
+      "why_wrong": {
+        "0": "An internet gateway on a private subnet would expose the instances directly to the internet.",
+        "2": "Moving instances to public subnets removes their privacy and still leaves them exposed.",
+        "3": "S3 Transfer Acceleration speeds up uploads to S3 and does not reduce NAT Gateway charges for general internet downloads."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "AWS charges for data transfer out to the internet and for data transferred between Regions, while data transfer in to AWS is generally free.",
+      "id": "D4-012",
+      "options": [
+        "Both transfers are free because data leaving AWS is free",
+        "Data transfer out to the internet is charged, and cross-Region transfer is also charged",
+        "Data transfer in to AWS is charged, but data transfer out is free",
+        "All data transfer between AWS services in the same account is free"
+      ],
+      "question": "An application in us-east-1 sends 10 TB per month to users on the internet, and also copies 5 TB per month to another Region for disaster recovery. Which statement about these data transfer costs is correct?",
+      "topic": "data transfer costs",
+      "why_wrong": {
+        "0": "Data leaving AWS to the internet is charged after the free tier, so neither transfer is free.",
+        "2": "The charging direction is the opposite: data in is generally free and data out is charged.",
+        "3": "Cross-Region transfer between AWS services is charged even within the same account."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "CloudFront caches content at edge locations near viewers, which reduces origin data transfer and latency, and data transfer out from CloudFront is cheaper than from S3 to the internet.",
+      "id": "D4-013",
+      "options": [
+        "Serve all content directly from S3 in us-east-1",
+        "Put Amazon CloudFront in front of S3 so edge locations cache content close to viewers",
+        "Copy the S3 bucket to every Region and serve from the nearest bucket",
+        "Enable S3 Versioning on the origin bucket"
+      ],
+      "question": "A website serves 5 TB of images and videos per month to viewers around the world from an S3 origin in us-east-1. The company wants to lower delivery cost and improve speed for viewers in Europe and Asia. What should it do?",
+      "topic": "CloudFront pricing",
+      "why_wrong": {
+        "0": "Serving directly from one Region means every viewer pays cross-continent latency and full S3 data transfer out.",
+        "2": "Copying the bucket to every Region adds storage and replication cost and still needs routing logic.",
+        "3": "S3 Versioning keeps old versions and increases storage cost without improving delivery speed or price."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Aurora Serverless charges for the capacity actually used and can scale to zero when idle, so it fits a workload with long idle periods far better than paying for a provisioned cluster around the clock.",
+      "id": "D4-014",
+      "options": [
+        "Move to Aurora Serverless, which scales capacity with demand and can pause when idle",
+        "Add a second provisioned Aurora reader instance",
+        "Move the database to a larger provisioned instance",
+        "Enable Multi-AZ on the provisioned cluster"
+      ],
+      "question": "A company has a database that is used heavily during business hours but sits idle overnight and on weekends. It currently runs on a provisioned Aurora cluster that is paid for 24 hours a day. Which option best reduces database cost for this pattern?",
+      "topic": "Aurora Serverless costs",
+      "why_wrong": {
+        "1": "Adding a reader adds cost and does not help when the database is idle overnight.",
+        "2": "A larger provisioned instance costs even more while still being paid for idle hours.",
+        "3": "Multi-AZ improves availability but adds a second instance and increases cost."
+      },
+      "service": "Aurora"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Lambda pricing is based on the number of requests and the duration and memory used, so an intermittent workload pays nothing while idle instead of paying for a server running all day.",
+      "id": "D4-015",
+      "options": [
+        "Lambda charges per GB of S3 storage used",
+        "Lambda charges a fixed monthly fee per function regardless of use",
+        "Lambda is free for all workloads under 1 million requests",
+        "Lambda charges only for the requests and the compute time used, with no charge when idle"
+      ],
+      "question": "A company runs a Lambda function that processes images uploaded to S3. It runs about 10,000 times a day, each run takes 2 seconds, and it is idle the rest of the time. Why is Lambda cost-effective for this workload?",
+      "topic": "Lambda cost model",
+      "why_wrong": {
+        "1": "Lambda has no fixed monthly fee per function; pricing is usage-based.",
+        "2": "The free tier covers 1 million requests a month, but usage above that is charged, so Lambda is not free for all workloads.",
+        "0": "S3 storage is billed separately by S3 and is not part of Lambda pricing."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Consolidated billing combines all member accounts into one bill and applies volume discounts and Reserved Instance sharing across the organisation, which lowers the total cost.",
+      "id": "D4-016",
+      "options": [
+        "Each account must be billed separately and cannot share discounts",
+        "Consolidated billing through AWS Organizations combines the accounts into one bill and shares volume discounts across accounts",
+        "Consolidated billing only works for S3 storage",
+        "Consolidated billing requires all accounts to be in the same Region"
+      ],
+      "question": "A company has five AWS accounts for development, testing, and production. Each account is billed separately and none reaches the volume discount tier on its own. How can the company lower its total bill?",
+      "topic": "consolidated billing and AWS Organizations",
+      "why_wrong": {
+        "0": "Separate billing is the current problem, not the solution, because discounts are not shared.",
+        "2": "Consolidated billing covers all AWS services, not only S3 storage.",
+        "3": "Accounts in different Regions can be consolidated under one organisation."
+      },
+      "service": "AWS Organizations"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Cost allocation tags let Cost Explorer group and filter spend by team, project, or environment, so each team can be charged for exactly what it used.",
+      "id": "D4-017",
+      "options": [
+        "Enable AWS CloudTrail for all accounts",
+        "Create a new AWS account for each team",
+        "Activate cost allocation tags such as Team and Project, and use them in Cost Explorer",
+        "Enable S3 Versioning on all buckets"
+      ],
+      "question": "A company has one AWS account shared by three teams, and finance cannot tell how much each team spends. What is the best way to split the bill by team without creating new accounts?",
+      "topic": "cost allocation tags",
+      "why_wrong": {
+        "0": "CloudTrail records API activity for auditing, not cost by team.",
+        "1": "Creating a new account per team is disruptive and unnecessary when tags can split the cost.",
+        "3": "S3 Versioning controls object versions and does not tag or report costs."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Trusted Advisor checks for idle or underutilised resources, such as unattached EBS volumes and idle load balancers, and reports the estimated monthly savings from removing them.",
+      "id": "D4-018",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Trusted Advisor",
+        "AWS Pricing Calculator",
+        "Amazon GuardDuty"
+      ],
+      "question": "A company suspects it is paying for resources it no longer uses, such as unattached EBS volumes and idle load balancers. Which service checks for these idle resources and estimates the savings from removing them?",
+      "topic": "AWS Trusted Advisor cost checks",
+      "why_wrong": {
+        "0": "Cost Explorer shows spending trends but does not flag idle resources with savings estimates.",
+        "2": "The Pricing Calculator estimates future costs and does not scan for unused resources.",
+        "3": "GuardDuty detects security threats and does not check for cost waste."
+      },
+      "service": "Trusted Advisor"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Cost Anomaly Detection uses machine learning on historical spend to spot unusual patterns and alerts the owner, so the spike is caught days sooner than a monthly bill review.",
+      "id": "D4-019",
+      "options": [
+        "AWS Cost Anomaly Detection with an alert subscription",
+        "An S3 Lifecycle policy",
+        "A Savings Plan",
+        "AWS Compute Optimizer"
+      ],
+      "question": "A company was surprised by a $5,000 spike in its bill that it only discovered at month end. It wants to be alerted automatically when spending is unusually high compared with normal patterns. Which service should it use?",
+      "topic": "AWS Cost Anomaly Detection",
+      "why_wrong": {
+        "1": "A Lifecycle policy manages S3 object storage and cannot detect spending spikes.",
+        "2": "A Savings Plan lowers unit prices but does not monitor or alert on unusual spend.",
+        "3": "Compute Optimizer recommends instance sizes and does not detect cost anomalies."
+      },
+      "service": "Cost Anomaly Detection"
+    },
+    {
+      "correct": [
+        2,
+        4
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Standard-IA is for data accessed infrequently but needing millisecond access when it is read, and Glacier Instant Retrieval is for archive data accessed a few times a quarter with millisecond retrieval; both fit rarely accessed data that must be available quickly.",
+      "id": "D4-020",
+      "options": [
+        "S3 Glacier Deep Archive",
+        "S3 Standard",
+        "S3 Standard-IA",
+        "S3 Glacier Flexible Retrieval",
+        "S3 Glacier Instant Retrieval"
+      ],
+      "question": "A company stores medical images that are accessed about once a quarter, but when they are needed they must be available in milliseconds. The images must be kept for 5 years. Select TWO storage classes that are suitable for this data.",
+      "topic": "S3 storage classes",
+      "why_wrong": {
+        "0": "Deep Archive takes hours to retrieve, so it cannot meet the millisecond access requirement.",
+        "1": "S3 Standard is the most expensive class and is meant for frequently accessed data.",
+        "3": "Glacier Flexible Retrieval takes minutes to hours to retrieve and does not offer millisecond access."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Lifecycle policies have minimum storage durations and early deletion fees, so moving data to Glacier too early can cost more than it saves, and a 90-day transition avoids those fees for Standard-IA.",
+      "id": "D4-021",
+      "options": [
+        "Transition objects to Glacier Deep Archive after 7 days to save the most money",
+        "Transition objects to S3 Standard-IA after 90 days and to Glacier Flexible Retrieval after 180 days",
+        "Transition objects to S3 One Zone-IA after 1 day and delete them after 30 days",
+        "Disable Lifecycle policies and use S3 Intelligent-Tiering for every object"
+      ],
+      "question": "A company has 20 TB of data in S3 Standard that is accessed daily for 60 days, then rarely, and must be kept for 1 year. It plans a Lifecycle policy. What should it consider before choosing the transition times?",
+      "topic": "S3 Lifecycle policies",
+      "why_wrong": {
+        "0": "Moving data to Glacier after 7 days triggers early deletion and retrieval costs while the data is still accessed daily.",
+        "2": "Deleting data after 30 days breaks the 1-year retention requirement.",
+        "3": "Intelligent-Tiering alone does not delete data after 1 year, so a Lifecycle policy is still needed for expiry."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "A Convertible Reserved Instance can be exchanged for a different instance family, size, or operating system during its term, which is the flexibility the company needs if its workload changes.",
+      "id": "D4-022",
+      "options": [
+        "Convertible Reserved Instances for 3 years",
+        "Standard Reserved Instances for 3 years",
+        "Spot Instances for the whole workload",
+        "On-Demand Instances with an AWS Budget"
+      ],
+      "question": "A database runs on EC2 instances 24 hours a day and the team is confident it will run for 3 years, but it may need to change to a larger instance family next year. Which purchase gives a large discount and still allows changing instance family?",
+      "topic": "Savings Plans vs Reserved Instances",
+      "why_wrong": {
+        "1": "Standard Reserved Instances offer the biggest discount but lock the instance family and cannot be exchanged.",
+        "2": "Spot Instances can be interrupted at any time and are unsuitable for a 24/7 database.",
+        "3": "On-Demand with a Budget gives no discount for a steady 3-year workload."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "A Spot Fleet requests capacity across multiple instance types, Availability Zones, and purchase options, so it maintains the target capacity even if some Spot capacity is interrupted.",
+      "id": "D4-023",
+      "options": [
+        "An Auto Scaling group with only On-Demand Instances",
+        "A single Spot Instance",
+        "A Spot Fleet with multiple instance types across Availability Zones",
+        "A Dedicated Host"
+      ],
+      "question": "A company runs a stateless video encoding service that can tolerate interruptions. It wants the lowest cost while keeping about 50 instances running even when some capacity is reclaimed. What should it use?",
+      "topic": "Spot Instances and Spot Fleet",
+      "why_wrong": {
+        "0": "An On-Demand-only group is reliable but costs far more than Spot capacity.",
+        "1": "A single Spot Instance provides no scale and no resilience if it is interrupted.",
+        "3": "A Dedicated Host is expensive physical capacity and does not use Spot pricing."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Compute Optimizer recommends smaller instances when utilisation is low, and its enhanced infrastructure metrics and memory recommendations depend on the CloudWatch agent reporting memory data.",
+      "id": "D4-024",
+      "options": [
+        "Compute Optimizer only recommends larger instances",
+        "Compute Optimizer needs the CloudWatch agent installed to give memory-based recommendations, and it can recommend downsizing underused instances",
+        "Compute Optimizer automatically resizes instances without approval",
+        "Compute Optimizer only works for Lambda functions"
+      ],
+      "question": "A company runs EC2 instances with the CloudWatch agent installed. Compute Optimizer reports that several instances are over-provisioned on memory. What does this mean, and what should the company do?",
+      "topic": "AWS Compute Optimizer",
+      "why_wrong": {
+        "0": "Compute Optimizer recommends both downsizing and upsizing depending on actual utilisation.",
+        "2": "Compute Optimizer only recommends changes; it never resizes instances automatically.",
+        "3": "Compute Optimizer covers EC2, Auto Scaling, EBS, and Lambda, not Lambda alone."
+      },
+      "service": "Compute Optimizer"
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Grouping by service in Cost Explorer shows which services drive the bill, and filtering by cost allocation tag shows spend per team or project, so both views are needed to find where the money goes.",
+      "id": "D4-025",
+      "options": [
+        "Exporting CloudTrail logs to S3",
+        "Grouping costs by service in Cost Explorer",
+        "Enabling S3 Versioning",
+        "Filtering costs by cost allocation tag in Cost Explorer",
+        "Creating a VPC endpoint"
+      ],
+      "question": "A finance team wants to understand why its AWS bill rose and which teams are responsible. Select TWO actions in Cost Explorer that will help them find the cause.",
+      "topic": "AWS Cost Explorer",
+      "why_wrong": {
+        "0": "CloudTrail logs record API calls and do not break down spend by service or team.",
+        "2": "S3 Versioning keeps old object versions and does not help analyse costs.",
+        "4": "A VPC endpoint reduces data transfer cost but does not explain past spending."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "A VPC gateway endpoint for S3 and DynamoDB is free and keeps traffic to those services inside AWS, so it removes NAT Gateway processing charges for that traffic entirely.",
+      "id": "D4-026",
+      "options": [
+        "Create a VPC gateway endpoint for S3 so S3 traffic bypasses the NAT Gateway",
+        "Replace the NAT Gateway with a second internet gateway",
+        "Move the EC2 instances to public subnets",
+        "Increase the size of the NAT Gateway"
+      ],
+      "question": "EC2 instances in a private subnet copy large files to S3 every night. The bill shows high NAT Gateway data-processing charges for this S3 traffic. What is the most cost-effective fix?",
+      "topic": "NAT Gateway data costs and alternatives",
+      "why_wrong": {
+        "1": "A second internet gateway does not change how private subnet traffic reaches S3.",
+        "2": "Moving instances to public subnets exposes them to the internet and does not remove the NAT cost for S3 traffic.",
+        "3": "A larger NAT Gateway does not reduce per-GB processing charges."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Data transfer between Availability Zones in the same Region is charged, while data transfer within the same Availability Zone is free, so placing tightly coupled instances in the same AZ avoids the charge but trades off availability.",
+      "id": "D4-027",
+      "options": [
+        "Data transfer between Availability Zones in the same Region is free",
+        "Data transfer within the same Availability Zone is charged at the internet rate",
+        "Data transfer between Availability Zones is charged, while data transfer within the same Availability Zone is free",
+        "Data transfer between Regions is free if it stays in the same account"
+      ],
+      "question": "A company runs two EC2 instances that exchange 2 TB of data per month. It is considering placing them in different Availability Zones for high availability. Which statement about the data transfer cost is correct?",
+      "topic": "data transfer costs",
+      "why_wrong": {
+        "0": "Cross-AZ transfer is charged per GB, so it is not free.",
+        "1": "Data transfer within the same Availability Zone is free, not charged at internet rates.",
+        "3": "Cross-Region transfer is charged even within the same account."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "CloudFront prices vary by edge location and by data transfer volume, with lower prices in North America and Europe and volume discounts, so the largest share of viewers drives the largest share of cost.",
+      "id": "D4-028",
+      "options": [
+        "CloudFront data transfer is cheapest in the Region with the most viewers because of volume discounts by edge location",
+        "CloudFront charges the same price in every edge location",
+        "CloudFront is free for all data transfer out",
+        "CloudFront charges only for requests, not for data transfer"
+      ],
+      "question": "A streaming service delivers most of its video to viewers in the United States and Europe, with a small audience in South America. How does CloudFront pricing affect where most of its delivery cost comes from?",
+      "topic": "CloudFront pricing",
+      "why_wrong": {
+        "1": "CloudFront prices differ by edge location, with higher prices in some Regions such as South America.",
+        "2": "CloudFront has a free tier, but data transfer beyond it is charged.",
+        "3": "CloudFront charges for both requests and data transfer out."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Aurora Serverless v2 can scale capacity in small increments as load changes, so the company pays for the capacity it actually uses instead of a large provisioned instance sized for the peak.",
+      "id": "D4-029",
+      "options": [
+        "Use a large provisioned Aurora instance sized for the peak load",
+        "Use Aurora Serverless v2 so capacity scales up and down in fine increments with demand",
+        "Use Amazon RDS for MySQL with a Multi-AZ provisioned instance",
+        "Use DynamoDB On-Demand for the relational workload"
+      ],
+      "question": "An e-commerce database has traffic that spikes sharply for a few hours on sale days and is quiet the rest of the month. The company wants to pay only for the database capacity it uses during spikes. Which option best fits?",
+      "topic": "Aurora Serverless costs",
+      "why_wrong": {
+        "0": "A large provisioned instance sized for the peak is paid for all month, including quiet periods.",
+        "2": "A Multi-AZ provisioned RDS instance is also paid for continuously and does not scale with demand.",
+        "3": "DynamoDB is a NoSQL database and is not a drop-in replacement for a relational Aurora workload."
+      },
+      "service": "Aurora"
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Lambda cost depends on the number of invocations and on duration multiplied by memory, so reducing memory for a memory-light function and reducing how long it runs both directly lower the bill.",
+      "id": "D4-030",
+      "options": [
+        "Increase the memory to the maximum for every function",
+        "Reduce the memory allocation for functions that use little memory",
+        "Enable Provisioned Concurrency for all functions",
+        "Reduce the function duration by making the code faster",
+        "Move the function to an EC2 instance running 24/7"
+      ],
+      "question": "A company runs Lambda functions that process small files. The functions use very little memory but run for 10 seconds each, and the Lambda bill is higher than expected. Select TWO changes that will reduce the Lambda cost.",
+      "topic": "Lambda cost model",
+      "why_wrong": {
+        "0": "Increasing memory raises the price per millisecond, so it increases cost for a memory-light function.",
+        "2": "Provisioned Concurrency keeps execution environments warm and adds cost, and does not reduce duration or memory charges.",
+        "4": "Moving to a 24/7 EC2 instance adds a fixed server cost for an intermittent workload."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Compute Optimizer shows the instance is underutilised and a smaller type will meet the load, while memory utilisation data from the CloudWatch agent confirms the smaller type has enough memory.",
+      "id": "D4-031",
+      "options": [
+        "Keep the current instance because utilisation will grow on its own",
+        "Double the instance size to handle future growth",
+        "Move the workload to a Dedicated Host",
+        "Downsize to the smaller instance type recommended by Compute Optimizer after checking memory utilisation"
+      ],
+      "question": "An EC2 instance runs at 8% CPU and 20% memory for 90 days, with no spikes above 30%. Compute Optimizer recommends a smaller instance type. The application owner worries the smaller instance will run out of memory. What is the most cost-effective action?",
+      "topic": "right-sizing EC2 instances",
+      "why_wrong": {
+        "0": "Keeping an over-provisioned instance wastes money while waiting for growth that may never come.",
+        "1": "Doubling the size increases cost for a workload that already uses only a fraction of its capacity.",
+        "2": "A Dedicated Host is far more expensive and does not solve over-provisioning."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "gp3 lets you set IOPS and throughput separately from volume size, so a workload needing high IOPS on a small volume can get 16,000 IOPS on gp3 without paying for a huge gp2 volume or a premium io2 volume.",
+      "id": "D4-032",
+      "options": [
+        "Use gp2 and grow the volume to 5,000 GB to reach the IOPS target",
+        "Use io2 with 16,000 provisioned IOPS",
+        "Use gp3 with 16,000 provisioned IOPS and 500 MB/s throughput",
+        "Use st1 with the maximum volume size"
+      ],
+      "question": "A database needs 16,000 IOPS and 500 MB/s throughput on a 200 GB volume. The team wants the lowest cost that meets these performance needs. Which EBS choice is best?",
+      "topic": "EBS gp3 vs gp2",
+      "why_wrong": {
+        "0": "Growing gp2 to 5,000 GB just for IOPS wastes money on 4,800 GB of unused storage.",
+        "1": "io2 can deliver the IOPS but costs much more than gp3 for the same performance.",
+        "3": "st1 is HDD storage and cannot deliver 16,000 IOPS or low latency for a database."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Glacier Instant Retrieval gives millisecond retrieval for archive data accessed a few times a quarter, while Flexible Retrieval takes minutes to hours and is cheaper for data where a short wait is acceptable.",
+      "id": "D4-033",
+      "options": [
+        "Move the data to S3 Standard-IA",
+        "Move the data to S3 Glacier Instant Retrieval",
+        "Move the data to S3 Glacier Deep Archive",
+        "Keep the data in S3 Standard"
+      ],
+      "question": "A hospital stores patient records that are retrieved about four times a year, and each retrieval must complete in milliseconds because a doctor is waiting. The records must be kept for 10 years. Which S3 storage class is the most cost-effective choice?",
+      "topic": "S3 storage classes",
+      "why_wrong": {
+        "0": "Standard-IA is more expensive than Glacier Instant Retrieval for data accessed only a few times a year.",
+        "2": "Deep Archive takes hours to retrieve and cannot meet the millisecond requirement.",
+        "3": "S3 Standard is the most expensive class and is unnecessary for data accessed four times a year."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Savings Plans apply to usage across instance families, sizes, and Regions, while Standard Reserved Instances are tied to a specific instance family and Region.",
+      "id": "D4-034",
+      "options": [
+        "Reserved Instances are more flexible than Savings Plans",
+        "Savings Plans are more flexible than Standard Reserved Instances because they are not tied to a specific instance family",
+        "Savings Plans only apply to S3 storage",
+        "Reserved Instances and Savings Plans are the same product with different names"
+      ],
+      "question": "A company wants a discount on its steady EC2 usage but does not want to be locked to one instance family. What is the main difference between a Savings Plan and a Standard Reserved Instance?",
+      "topic": "Savings Plans vs Reserved Instances",
+      "why_wrong": {
+        "0": "Reserved Instances are less flexible because they lock the instance family and Region.",
+        "2": "Savings Plans apply to EC2, Lambda, and Fargate compute, not to S3 storage.",
+        "3": "They are different products with different flexibility and coverage rules."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Spot Instances give the lowest price for interruptible work, and a Compute Savings Plan discounts the steady On-Demand and Reserved usage that cannot be interrupted, so the two together cover both parts of the workload.",
+      "id": "D4-035",
+      "options": [
+        "Spot Instances for the fault-tolerant batch jobs",
+        "On-Demand Instances for everything with no commitment",
+        "A Dedicated Host for the batch jobs",
+        "A Compute Savings Plan for the steady 24/7 web servers",
+        "A 3-year Standard Reserved Instance for the batch jobs"
+      ],
+      "question": "A company runs steady web servers 24/7 and nightly batch jobs that can be interrupted safely. It wants the lowest total EC2 cost. Select TWO options that together achieve this.",
+      "topic": "Spot Instances and Spot Fleet",
+      "why_wrong": {
+        "1": "Running everything On-Demand with no commitment misses the discounts available on both steady and batch work.",
+        "2": "A Dedicated Host is expensive physical capacity and is the wrong choice for interruptible batch jobs.",
+        "4": "A Standard Reserved Instance locks capacity for 3 years and is unsuitable for batch jobs that can be interrupted."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Cost Anomaly Detection learns the normal spending pattern for each service and alerts when actual spend deviates, so a sudden jump in one service is caught even if the total bill is still below the budget.",
+      "id": "D4-036",
+      "options": [
+        "AWS Budgets with a monthly limit",
+        "AWS Cost Anomaly Detection",
+        "AWS Pricing Calculator",
+        "AWS Compute Optimizer"
+      ],
+      "question": "A company sets a monthly AWS Budget of $10,000, but a misconfigured service spends $8,000 in two days while the total is still under budget. Which service is most likely to catch this unusual spike early?",
+      "topic": "AWS Cost Anomaly Detection",
+      "why_wrong": {
+        "0": "A monthly Budget only alerts when spend approaches $10,000, so it may miss a spike in one service.",
+        "2": "The Pricing Calculator estimates future costs and does not monitor live spending.",
+        "3": "Compute Optimizer recommends instance sizes and does not monitor spending anomalies."
+      },
+      "service": "Cost Anomaly Detection"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Trusted Advisor flags unassociated Elastic IP addresses, idle load balancers, and underutilised instances, and each check includes an estimated monthly saving, so the team can prioritise the biggest savings first.",
+      "id": "D4-037",
+      "options": [
+        "Trusted Advisor only checks security settings",
+        "Trusted Advisor only checks service limits",
+        "Trusted Advisor cost optimisation checks flag idle resources and estimate the savings from fixing them",
+        "Trusted Advisor automatically deletes idle resources"
+      ],
+      "question": "A team opens AWS Trusted Advisor and looks at the cost optimisation checks. What should it expect to find there?",
+      "topic": "AWS Trusted Advisor cost checks",
+      "why_wrong": {
+        "0": "Trusted Advisor has separate pillars for security, and cost checks are a different set of checks.",
+        "1": "Service limits are one pillar, but cost optimisation checks cover idle and underutilised resources.",
+        "3": "Trusted Advisor only recommends actions; it never deletes resources automatically."
+      },
+      "service": "Trusted Advisor"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Cost allocation tags must be activated in Billing preferences before they appear in Cost Explorer, and tags applied after activation do not apply retroactively to past spend, so the team must activate them and wait for new data.",
+      "id": "D4-038",
+      "options": [
+        "Activate the tags in Billing preferences, then use them in Cost Explorer for new spend going forward",
+        "Just add tags to resources and they appear in Cost Explorer immediately for past spend",
+        "Create a new AWS account for each project",
+        "Use AWS Budgets instead of tags to split costs"
+      ],
+      "question": "A company adds a Project tag to all its EC2 instances and S3 buckets, but the tag does not appear in Cost Explorer. What is the missing step?",
+      "topic": "cost allocation tags",
+      "why_wrong": {
+        "1": "Tags must be activated in Billing preferences and do not apply retroactively to past spend.",
+        "2": "Creating new accounts is unnecessary and disruptive when tags can split the cost.",
+        "3": "Budgets track spending against limits and do not break down spend by project."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Consolidated billing pools usage across accounts, so Reserved Instances and Savings Plans purchased in one account can apply to matching usage in another account in the same organisation.",
+      "id": "D4-039",
+      "options": [
+        "Reserved Instances can only be used in the account that bought them",
+        "Consolidated billing prevents sharing of Reserved Instances",
+        "Reserved Instances and Savings Plans can be shared across accounts in the same organisation under consolidated billing",
+        "Each account must buy its own Reserved Instances at full price"
+      ],
+      "question": "A company buys Reserved Instances in its production account, but its development account has matching EC2 usage that is billed On-Demand. Both accounts are in the same AWS Organization with consolidated billing. What happens to the development usage?",
+      "topic": "consolidated billing and AWS Organizations",
+      "why_wrong": {
+        "0": "Under consolidated billing, Reserved Instance discounts can apply to matching usage in other member accounts.",
+        "1": "Consolidated billing enables sharing of discounts, it does not prevent it.",
+        "3": "Member accounts do not each need to buy the same Reserved Instances when sharing is enabled."
+      },
+      "service": "AWS Organizations"
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "A Lifecycle policy can transition objects to cheaper classes as they age and can expire objects after the retention period, so both actions automate cost savings without manual moves.",
+      "id": "D4-040",
+      "options": [
+        "Transition objects to S3 Standard-IA after 30 days",
+        "Keep all objects in S3 Standard forever",
+        "Expire objects after 365 days",
+        "Enable S3 Versioning on the bucket",
+        "Enable S3 Transfer Acceleration on the bucket"
+      ],
+      "question": "A company stores application logs in S3. Logs are read often for 30 days, rarely after that, and must be deleted after 1 year. Select TWO Lifecycle policy actions that reduce cost for these logs.",
+      "topic": "S3 Lifecycle policies",
+      "why_wrong": {
+        "1": "Keeping everything in S3 Standard forever is the most expensive option and never deletes old logs.",
+        "3": "Versioning keeps old versions and increases storage cost instead of reducing it.",
+        "4": "Transfer Acceleration speeds up uploads to S3 and does not move or delete log files to save storage cost."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "The Pricing Calculator lets you compare Regions side by side, so the company can see that a cheaper Region may save money but must be weighed against latency for its users.",
+      "id": "D4-041",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Pricing Calculator",
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor"
+      ],
+      "question": "A company is choosing between us-east-1 and eu-west-1 for a new workload and wants to compare the estimated monthly cost in each Region before deciding. Which tool should it use?",
+      "topic": "AWS Pricing Calculator",
+      "why_wrong": {
+        "0": "Cost Explorer shows past spending, not estimated costs for a workload that does not exist yet.",
+        "2": "Cost Anomaly Detection monitors existing spend and does not estimate new workloads.",
+        "3": "Trusted Advisor checks existing resources and does not compare Regional pricing for a new design."
+      },
+      "service": "Pricing Calculator"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "AWS Budgets can send alerts at both actual and forecasted thresholds, and a forecasted alert at 100% warns the team before the month ends that the budget will be exceeded.",
+      "id": "D4-042",
+      "options": [
+        "A Budget can only alert on actual spend, not forecasted spend",
+        "A Budget can only alert once per month",
+        "A Budget can only track one service at a time",
+        "A Budget can alert on forecasted spend, so the team is warned before the month ends"
+      ],
+      "question": "A team sets a monthly AWS Budget of $5,000. On day 10, usage is on track to reach $6,000 by month end. Which statement about AWS Budgets is correct?",
+      "topic": "AWS Budgets and alerts",
+      "why_wrong": {
+        "0": "Budgets support both actual and forecasted alerts.",
+        "1": "Budgets can alert at multiple thresholds, such as 50%, 80%, and 100%.",
+        "2": "A Budget can track total spend or filtered spend across many services."
+      },
+      "service": "AWS Budgets"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "CloudFront caches content at the edge and serves repeat requests from the cache, so the origin is not charged for data transfer on cached requests and total transfer cost falls.",
+      "id": "D4-043",
+      "options": [
+        "Use CloudFront to cache content and reduce origin data transfer",
+        "Use S3 Transfer Acceleration for all downloads",
+        "Use a NAT Gateway to serve the content",
+        "Use AWS Direct Connect for internet users"
+      ],
+      "question": "A company serves 20 TB per month from S3 to internet users. The same popular files are downloaded many times. Which option most reduces the data transfer cost for these repeated downloads?",
+      "topic": "data transfer costs",
+      "why_wrong": {
+        "1": "Transfer Acceleration speeds up uploads to S3 and does not cache repeated downloads.",
+        "2": "A NAT Gateway is for private subnet internet access and is not a content delivery service.",
+        "3": "Direct Connect is a private connection for a company network, not for serving content to internet users."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "NAT Gateway charges an hourly fee plus a per-GB data-processing fee, so it is expensive for high-volume traffic even though it is fully managed and highly available.",
+      "id": "D4-044",
+      "options": [
+        "NAT Gateway charges a flat monthly fee with unlimited data",
+        "NAT Gateway is free for all traffic",
+        "NAT Gateway charges only for data transfer to the internet, not for data processing",
+        "NAT Gateway charges an hourly fee plus a per-GB data-processing fee"
+      ],
+      "question": "A company uses a NAT Gateway so private EC2 instances can download updates. Which statement about NAT Gateway pricing is correct?",
+      "topic": "NAT Gateway data costs and alternatives",
+      "why_wrong": {
+        "1": "NAT Gateway is a paid service with hourly and per-GB charges.",
+        "2": "NAT Gateway charges for data processing on all traffic through it, not only internet traffic.",
+        "0": "There is no flat unlimited monthly fee for NAT Gateway."
+      },
+      "service": "VPC"
+    },
+    {
+      "correct": [
+        1,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Moving gp2 volumes to gp3 lowers the storage price and allows independent IOPS provisioning, and downsizing over-provisioned EC2 instances removes unused compute capacity, so both actions directly cut the bill.",
+      "id": "D4-045",
+      "options": [
+        "Increase all EC2 instance sizes to handle future growth",
+        "Migrate EBS gp2 volumes to gp3",
+        "Downsize EC2 instances that Compute Optimizer flags as over-provisioned",
+        "Buy Dedicated Hosts for all workloads",
+        "Enable S3 Versioning on all buckets"
+      ],
+      "question": "A company has a high EC2 and EBS bill. Compute Optimizer flags many instances as over-provisioned, and the company uses gp2 volumes. Select TWO actions that will lower the bill without reducing performance for the current workload.",
+      "topic": "EBS gp3 vs gp2",
+      "why_wrong": {
+        "0": "Increasing instance sizes raises cost for a workload that already has spare capacity.",
+        "3": "Dedicated Hosts are expensive physical servers and would raise the bill, not lower it.",
+        "4": "S3 Versioning keeps old object versions and increases storage cost instead of reducing the EC2 and EBS bill."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Aurora Serverless pauses after a period of inactivity and resumes when a connection arrives, so a database used only a few times a day pays almost nothing while idle.",
+      "id": "D4-046",
+      "options": [
+        "Use Aurora Serverless with auto-pause so the database pauses when idle",
+        "Use a large provisioned Aurora cluster with Multi-AZ",
+        "Use a provisioned RDS instance running 24/7",
+        "Use DynamoDB with provisioned capacity set to the peak"
+      ],
+      "question": "A small internal tool uses its database only a few times a day for short queries. The team wants to stop paying for database capacity when nobody is using it. Which option best fits?",
+      "topic": "Aurora Serverless costs",
+      "why_wrong": {
+        "1": "A large Multi-AZ provisioned cluster is paid for continuously and is far too big for this use.",
+        "2": "A provisioned RDS instance running 24/7 charges for idle hours.",
+        "3": "Provisioned DynamoDB capacity set to the peak is paid for whether it is used or not."
+      },
+      "service": "Aurora"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Lambda charges per request and per GB-second, so a function that runs longer or with more memory costs more; the free tier covers the first 1 million requests and 400,000 GB-seconds per month.",
+      "id": "D4-047",
+      "options": [
+        "Lambda charges a fixed price per function per month",
+        "Lambda charges only for the number of requests, not duration",
+        "Lambda charges based on the number of requests and the duration multiplied by the memory allocated",
+        "Lambda charges based on the size of the deployment package"
+      ],
+      "question": "A developer is comparing the cost of two Lambda functions. Function A runs 1 million times for 100 ms with 128 MB, and Function B runs 1 million times for 1 second with 1,024 MB. Which statement about their Lambda cost is correct?",
+      "topic": "Lambda cost model",
+      "why_wrong": {
+        "0": "Lambda has no fixed monthly price per function.",
+        "1": "Lambda charges for both requests and duration, not requests alone.",
+        "3": "The deployment package size does not determine the running cost."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "One Zone-IA stores data in a single Availability Zone at a lower price than Standard-IA, which fits data that can be recreated and does not need multi-AZ durability.",
+      "id": "D4-048",
+      "options": [
+        "Store the thumbnails in S3 Standard",
+        "Store the thumbnails in S3 One Zone-IA",
+        "Store the thumbnails in S3 Glacier Deep Archive",
+        "Store the thumbnails on EBS volumes"
+      ],
+      "question": "A website generates thumbnail images that can be recreated from the original photos at any time. The thumbnails are accessed infrequently. Which S3 storage class is the most cost-effective choice?",
+      "topic": "S3 storage classes",
+      "why_wrong": {
+        "0": "S3 Standard is the most expensive class and is unnecessary for recreatable, infrequently accessed thumbnails.",
+        "2": "Deep Archive takes hours to retrieve, which is too slow for website thumbnails.",
+        "3": "EBS volumes are expensive block storage and are the wrong place for thumbnails."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Compute Optimizer analyses utilisation and recommends the best instance type, including Graviton-based instances that can be cheaper for the same performance.",
+      "id": "D4-049",
+      "options": [
+        "AWS Compute Optimizer can recommend a cheaper instance type, including Graviton-based types, based on utilisation",
+        "AWS Compute Optimizer only recommends larger instances",
+        "AWS Compute Optimizer automatically changes instance types",
+        "AWS Compute Optimizer only works for S3 buckets"
+      ],
+      "question": "A company wants to know whether its EC2 workloads could run on cheaper Graviton-based instances without losing performance. Which service can recommend this based on actual usage?",
+      "topic": "AWS Compute Optimizer",
+      "why_wrong": {
+        "1": "Compute Optimizer recommends downsizing and different families, not only larger instances.",
+        "2": "Compute Optimizer only makes recommendations and never changes instances automatically.",
+        "3": "Compute Optimizer covers EC2, EBS, Auto Scaling, and Lambda, not S3 buckets."
+      },
+      "service": "Compute Optimizer"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Cost Explorer can group spend by service to find the biggest cost drivers, and it can show daily spend to pinpoint exactly when the increase began.",
+      "id": "D4-050",
+      "options": [
+        "Viewing costs grouped by service in Cost Explorer",
+        "Creating an S3 Lifecycle policy",
+        "Enabling CloudTrail for all accounts",
+        "Viewing daily costs in Cost Explorer to find when the increase started",
+        "Buying a Savings Plan immediately"
+      ],
+      "question": "A team notices its bill jumped last week but does not know which service caused it or when it started. Select TWO Cost Explorer views that will help them find the cause.",
+      "topic": "AWS Cost Explorer",
+      "why_wrong": {
+        "1": "A Lifecycle policy manages S3 storage and does not analyse past spending.",
+        "2": "CloudTrail records API activity and does not break down costs by service or day.",
+        "4": "Buying a Savings Plan before knowing the cause may commit money to the wrong service."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Spot Instances are interrupted when EC2 needs the capacity back, so the application must handle interruptions with checkpointing or by using a Spot Fleet across many instance types and zones.",
+      "id": "D4-051",
+      "options": [
+        "Spot Instances are never interrupted once they start",
+        "Spot Instances are the same price as On-Demand Instances",
+        "Spot Instances can be interrupted with a 2-minute warning, so workloads must be designed to handle interruptions",
+        "Spot Instances can only run in one Availability Zone"
+      ],
+      "question": "A team wants to move a long-running batch job to Spot Instances to save money. The job currently runs for 6 hours without saving its progress. What is the main risk it must plan for?",
+      "topic": "Spot Instances and Spot Fleet",
+      "why_wrong": {
+        "0": "Spot Instances can be interrupted when EC2 reclaims the capacity.",
+        "1": "Spot Instances are typically much cheaper than On-Demand because they use spare capacity.",
+        "3": "Spot Instances can run in many Availability Zones, and a Spot Fleet can span them."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "A 1-year No Upfront Savings Plan gives a discount with no upfront payment, which fits a company that wants savings without a large initial outlay.",
+      "id": "D4-052",
+      "options": [
+        "Spot Instances for the steady workload",
+        "A 3-year All Upfront Standard Reserved Instance",
+        "On-Demand Instances with no commitment",
+        "A 1-year No Upfront Compute Savings Plan"
+      ],
+      "question": "A company has steady EC2 usage and wants a discount, but it does not want to pay anything upfront. Which commitment best fits?",
+      "topic": "Savings Plans vs Reserved Instances",
+      "why_wrong": {
+        "1": "A 3-year All Upfront Reserved Instance requires a large payment at the start.",
+        "2": "On-Demand with no commitment gives no discount.",
+        "0": "Spot Instances can be interrupted and are unsuitable for a steady workload that must always run."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Glacier Flexible Retrieval is cheaper than Instant Retrieval for data where a wait of minutes to hours is acceptable, and Deep Archive is cheapest for data retrieved rarely with a wait of up to 12 hours.",
+      "id": "D4-053",
+      "options": [
+        "S3 Standard for all three datasets",
+        "S3 Glacier Deep Archive for all three datasets",
+        "S3 Standard-IA for all three datasets",
+        "S3 Glacier Instant Retrieval for the quarterly data, Glacier Flexible Retrieval for the yearly data, and Glacier Deep Archive for the 7-year data"
+      ],
+      "question": "A company has three archive datasets: one retrieved quarterly with millisecond access needed, one retrieved yearly where a few hours wait is fine, and one kept for 7 years and retrieved almost never. What is the most cost-effective storage plan?",
+      "topic": "S3 storage classes",
+      "why_wrong": {
+        "0": "S3 Standard is the most expensive class and is unnecessary for any of these archive datasets.",
+        "1": "Deep Archive cannot meet the millisecond retrieval need of the quarterly dataset.",
+        "2": "Standard-IA is more expensive than the Glacier classes for data accessed this rarely."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Data transfer from an EC2 instance to the internet is charged after the free tier, while data transfer into EC2 from the internet is generally free.",
+      "id": "D4-054",
+      "options": [
+        "Both directions are free",
+        "Uploading data to EC2 is charged, downloading data from EC2 is free",
+        "Downloading data from EC2 to the internet is charged, uploading data to EC2 is generally free",
+        "Data transfer is charged only between Regions"
+      ],
+      "question": "A company uploads 1 TB of files to EC2 from the internet each month and downloads 1 TB from EC2 to users on the internet each month. Which statement about the data transfer cost is correct?",
+      "topic": "data transfer costs",
+      "why_wrong": {
+        "0": "Data transfer out to the internet is charged, so it is not free in both directions.",
+        "1": "The charging direction is the opposite: data in is generally free and data out is charged.",
+        "3": "Data transfer out to the internet is charged in addition to cross-Region transfer."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Trusted Advisor flags idle load balancers and unassociated Elastic IP addresses as cost waste, so removing them directly lowers the bill.",
+      "id": "D4-055",
+      "options": [
+        "Unused IAM users",
+        "Idle Elastic Load Balancers",
+        "Unassociated Elastic IP addresses",
+        "S3 buckets with versioning enabled",
+        "S3 buckets with public access"
+      ],
+      "question": "A team checks Trusted Advisor cost optimisation checks to find waste. Select TWO resources Trusted Advisor flags as idle or underutilised cost waste.",
+      "topic": "AWS Trusted Advisor cost checks",
+      "why_wrong": {
+        "0": "Unused IAM users are a security finding, not a cost optimisation check for idle resources.",
+        "3": "Versioning increases storage cost, but Trusted Advisor cost checks focus on idle resources such as load balancers and Elastic IPs.",
+        "4": "Public S3 access is a security finding, not a cost optimisation check for idle resources."
+      },
+      "service": "Trusted Advisor"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "AWS Budgets can be set per account and can alert each team when its own spend approaches its limit, so each team is responsible for its own budget.",
+      "id": "D4-056",
+      "options": [
+        "Create one Budget for the whole organisation and alert only finance",
+        "Create a separate AWS Budget for each team account with its own limit and alert",
+        "Use CloudWatch alarms on CPU for each team",
+        "Use the Pricing Calculator once a year"
+      ],
+      "question": "A company has three teams, each with its own AWS account, and wants each team to be alerted when its own spend reaches 80% of its monthly limit. What should it set up?",
+      "topic": "AWS Budgets and alerts",
+      "why_wrong": {
+        "0": "One organisation-wide Budget cannot alert each team about its own spend separately.",
+        "2": "CPU alarms monitor performance, not spending.",
+        "3": "The Pricing Calculator estimates future costs and does not send monthly spend alerts."
+      },
+      "service": "AWS Budgets"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "CloudFront has a free tier for the first 1 TB of data transfer out and 10 million requests per month, and data transfer out from CloudFront is cheaper than from S3 to the internet.",
+      "id": "D4-057",
+      "options": [
+        "CloudFront data transfer out is cheaper than S3 data transfer out to the internet, and CloudFront has a free tier",
+        "CloudFront is always more expensive than serving directly from S3",
+        "CloudFront charges the same as S3 for data transfer out",
+        "CloudFront has no free tier"
+      ],
+      "question": "A small website serves 500 GB per month to users around the world. Why might CloudFront be cheaper than serving the same content directly from S3?",
+      "topic": "CloudFront pricing",
+      "why_wrong": {
+        "1": "CloudFront data transfer out is priced lower than S3 data transfer out, so it can be cheaper.",
+        "2": "CloudFront and S3 have different data transfer prices, with CloudFront generally lower.",
+        "3": "CloudFront does have a free tier for data transfer and requests."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 4,
+      "explanation": "Cost allocation tags let finance filter and group costs by Environment, so production and development spend can be reported separately from the same account.",
+      "id": "D4-058",
+      "options": [
+        "Enable CloudTrail in all Regions",
+        "Use cost allocation tags such as Environment to split costs in Cost Explorer",
+        "Create a Savings Plan for each environment",
+        "Enable S3 Intelligent-Tiering"
+      ],
+      "question": "A company runs production and development workloads in the same AWS account and wants to report how much production costs versus development. What should it do?",
+      "topic": "cost allocation tags",
+      "why_wrong": {
+        "0": "CloudTrail records API calls and does not split costs by environment.",
+        "2": "A Savings Plan lowers unit prices but does not break down spend by environment.",
+        "3": "Intelligent-Tiering optimises S3 storage class and does not report costs by environment."
+      },
+      "service": "Cost Explorer"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 4,
+      "explanation": "Consolidated billing combines volume usage across accounts, so the organisation can reach higher volume discount tiers for services such as S3 and data transfer that it could not reach with separate bills.",
+      "id": "D4-059",
+      "options": [
+        "Consolidated billing increases the total bill because of an organisation fee",
+        "Consolidated billing has no effect on volume discounts",
+        "Consolidated billing only combines the bills into one invoice with no discounts",
+        "Consolidated billing pools usage across accounts, so the organisation reaches volume discount tiers sooner"
+      ],
+      "question": "A company has 10 AWS accounts, each with moderate S3 usage. None reaches the volume discount tier alone. What is the main cost benefit of consolidated billing for these accounts?",
+      "topic": "consolidated billing and AWS Organizations",
+      "why_wrong": {
+        "0": "There is no extra fee for consolidated billing that increases the total bill.",
+        "1": "Pooling usage does affect volume discounts by combining the usage of all accounts.",
+        "2": "Consolidated billing does more than combine invoices: it pools usage for volume discounts and shares Reserved Instance benefits."
+      },
+      "service": "AWS Organizations"
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 4,
+      "explanation": "Intelligent-Tiering automatically moves objects between frequent and infrequent access tiers based on usage, and a Lifecycle policy can then move long-unused objects to Glacier Deep Archive, so both together handle unpredictable and long-term archive data.",
+      "id": "D4-060",
+      "options": [
+        "Use S3 Intelligent-Tiering so objects move automatically between access tiers",
+        "Move all objects to S3 Standard-IA on day one",
+        "Create a Lifecycle policy to transition objects to Glacier Deep Archive after 180 days",
+        "Store all objects in Glacier Deep Archive on day one",
+        "Copy the data to EBS volumes attached to EC2 instances"
+      ],
+      "question": "A company stores research data with unpredictable access patterns. Some files are read often for a while, then not at all for months, and must be kept for 3 years. Select TWO actions that together give the lowest cost without manual moves.",
+      "topic": "S3 Lifecycle policies",
+      "why_wrong": {
+        "1": "Moving everything to Standard-IA on day one costs more for files that are still accessed frequently.",
+        "3": "Moving everything to Deep Archive on day one makes frequently accessed files slow and expensive to retrieve.",
+        "4": "EBS volumes are expensive block storage for EC2 and are the wrong place for research data kept for 3 years."
+      },
+      "service": "S3"
+    }
+  ],
+  "weight": 20
+}

@@ -1,0 +1,1685 @@
+{
+  "domain": 3,
+  "domain_name": "Design High-Performing Architectures",
+  "questions": [
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Memory optimized R instances provide a high ratio of memory to vCPU, which suits in-memory analytics workloads.",
+      "id": "D3-001",
+      "options": [
+        "Compute optimized (C family)",
+        "General purpose (T family)",
+        "Storage optimized (I family)",
+        "Memory optimized (R family)"
+      ],
+      "question": "A company runs a memory-intensive in-memory analytics workload that needs a large amount of RAM per vCPU. Which EC2 instance family should it choose?",
+      "topic": "Choosing EC2 instance types",
+      "why_wrong": {
+        "0": "Compute optimized instances prioritise CPU over memory, so they are not the best fit for a memory-heavy workload.",
+        "1": "General purpose T instances offer a balance of resources and burstable CPU, not the large memory ratio this workload needs.",
+        "2": "Storage optimized instances prioritise fast local disk, not large amounts of RAM."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Compute optimized C instances deliver high CPU performance per vCPU, which is ideal for CPU-bound transcoding.",
+      "id": "D3-002",
+      "options": [
+        "Memory optimized (R family)",
+        "Storage optimized (D family)",
+        "Compute optimized (C family)",
+        "Burstable (T family)"
+      ],
+      "question": "A video transcoding application needs high CPU performance and consistent throughput, with no need for large amounts of memory or local storage. Which EC2 instance family is the best fit?",
+      "topic": "Choosing EC2 instance types",
+      "why_wrong": {
+        "0": "Memory optimized instances are designed for large RAM, not for maximising CPU throughput.",
+        "1": "Storage optimized instances are designed for high local disk throughput, not CPU-bound work.",
+        "3": "Burstable T instances use CPU credits and are best for workloads with occasional spikes, not sustained high CPU use."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Auto Scaling adjusts the number of instances based on demand, so capacity grows during busy periods and shrinks when traffic drops.",
+      "id": "D3-003",
+      "options": [
+        "Use a single large EC2 instance that runs all the time",
+        "Run the application on one instance in each Availability Zone with no scaling",
+        "Store the website in an S3 bucket with versioning enabled",
+        "Use EC2 Auto Scaling to add instances when traffic rises and remove them when it falls"
+      ],
+      "question": "An online store gets much more traffic during the day than at night. How can it keep response times fast during the day without paying for idle servers at night?",
+      "topic": "EC2 Auto Scaling",
+      "why_wrong": {
+        "0": "A single large instance cannot scale out and still costs the same at night when traffic is low.",
+        "1": "Fixed instances in each Availability Zone improve availability but do not adjust capacity with traffic.",
+        "2": "S3 versioning keeps old object versions and does not scale compute capacity."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Target tracking scaling automatically adds or removes instances to keep the chosen metric, here CPU utilisation, close to the target value.",
+      "id": "D3-004",
+      "options": [
+        "A scheduled scaling policy that adds instances at 9 AM every day",
+        "A step scaling policy based only on the time of day",
+        "A target tracking scaling policy with a target CPU utilisation of 50%",
+        "A simple scaling policy that adds one instance whenever an alarm fires, with no cooldown"
+      ],
+      "question": "A web application behind an Application Load Balancer sometimes becomes slow when CPU utilisation rises above 60%. Which Auto Scaling policy should be used to keep CPU near 50% automatically?",
+      "topic": "EC2 Auto Scaling",
+      "why_wrong": {
+        "0": "Scheduled scaling follows a timetable and cannot react to unexpected CPU spikes.",
+        "1": "Step scaling based on time of day does not track actual CPU utilisation.",
+        "3": "A simple scaling policy without proper cooldown can overreact, but it does not continuously track a target value like target tracking does."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Predictive scaling uses machine learning on historical patterns to add capacity before the predictable morning surge, so warm instances are ready at 8 AM.",
+      "id": "D3-005",
+      "options": [
+        "Predictive scaling, which forecasts the daily pattern and provisions capacity ahead of the rise",
+        "A larger single EC2 instance with no Auto Scaling group",
+        "Manual scaling triggered by an engineer each morning",
+        "An SQS queue in front of the application with no change to scaling"
+      ],
+      "question": "A company has a predictable daily traffic pattern: traffic rises sharply every morning at 8 AM and falls at 6 PM. Instances take several minutes to warm up, so reactive scaling is too slow and users see errors at 8 AM. What should the company use?",
+      "topic": "EC2 Auto Scaling",
+      "why_wrong": {
+        "1": "A single larger instance does not scale with the daily pattern and is a single point of failure.",
+        "2": "Manual scaling is slow and error-prone, and it still starts instances after the surge begins.",
+        "3": "An SQS queue buffers requests but does not add compute capacity ahead of the surge."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "gp3 lets you provision IOPS and throughput independently of volume size, making it easy to meet the 10,000 IOPS and 500 MB/s requirement cost-effectively.",
+      "id": "D3-006",
+      "options": [
+        "gp2",
+        "st1",
+        "gp3",
+        "sc1"
+      ],
+      "question": "A database server needs 10,000 IOPS and 500 MB/s throughput from its EBS volume, and the team wants to set IOPS and throughput independently of volume size. Which volume type should it choose?",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "0": "gp2 ties baseline IOPS to volume size, so reaching 10,000 IOPS would require a very large and costly volume.",
+        "1": "st1 is a throughput-optimized HDD for large sequential workloads, not for high random IOPS.",
+        "3": "sc1 is a cold HDD for infrequently accessed data and cannot deliver high IOPS."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "io2 Block Express supports very high IOPS, sub-millisecond latency, and 99.999% durability, which matches the database's demanding requirements.",
+      "id": "D3-007",
+      "options": [
+        "gp3",
+        "io2 Block Express",
+        "st1",
+        "sc1"
+      ],
+      "question": "A mission-critical financial database needs more than 64,000 IOPS, sub-millisecond latency, and durability of 99.999%. Cost is a secondary concern. Which EBS volume type is the best choice?",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "0": "gp3 is cost-effective for general use but cannot reach the very high IOPS and durability this database needs.",
+        "2": "st1 is an HDD volume for throughput workloads and cannot provide sub-millisecond latency or high random IOPS.",
+        "3": "sc1 is a low-cost cold HDD and is unsuitable for a latency-sensitive, high-IOPS database."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "sc1 is a cold HDD volume designed for infrequently accessed data at the lowest cost per gigabyte.",
+      "id": "D3-008",
+      "options": [
+        "io2",
+        "gp3",
+        "sc1",
+        "io1"
+      ],
+      "question": "A company stores large log files that are rarely read, and it wants the lowest-cost EBS storage for this infrequently accessed data. Which volume type should it choose?",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "0": "io2 is a high-performance SSD for IOPS-intensive workloads and is far more expensive than needed for cold logs.",
+        "1": "gp3 is a general-purpose SSD and costs more than sc1 for data that is rarely read.",
+        "3": "io1 is a high-performance SSD for IOPS-intensive workloads, not a low-cost cold storage option."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "st1 is the throughput-optimized HDD for large sequential scans such as data warehouses, and sc1 is the cold HDD for infrequently accessed archive data at the lowest cost.",
+      "id": "D3-009",
+      "options": [
+        "Data warehouse: st1, because it is optimized for large sequential throughput workloads",
+        "Data warehouse: io2, because it is the cheapest option for sequential scans",
+        "Archive: sc1, because it is the lowest-cost HDD for infrequently accessed data",
+        "Archive: gp3, because it is designed for cold archive data",
+        "Data warehouse: sc1, because it delivers the highest IOPS for scanning"
+      ],
+      "question": "A team is choosing EBS volume types for two workloads: a frequently accessed data warehouse that scans large files sequentially, and a rarely accessed archive of old backups. Select TWO correct pairings.",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "1": "io2 is a high-IOPS SSD, not the cheapest choice, and it is not designed for large sequential throughput workloads.",
+        "3": "gp3 is a general-purpose SSD, not a cold archive volume; sc1 is the low-cost archive choice.",
+        "4": "sc1 is a low-cost cold HDD with low IOPS, so it is not suitable for a frequently scanned data warehouse."
+      },
+      "service": "EBS"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "General Purpose mode provides the lowest per-operation latency and is best for workloads with many small files and high operation rates.",
+      "id": "D3-010",
+      "options": [
+        "Max I/O performance mode",
+        "Provisioned throughput mode with a low value",
+        "Bursting throughput mode",
+        "General Purpose performance mode"
+      ],
+      "question": "A content management system on EFS has many small files and thousands of operations per second, but total throughput is low. Which EFS performance mode should it use?",
+      "topic": "EFS performance modes",
+      "why_wrong": {
+        "0": "Max I/O mode supports higher aggregate throughput and more concurrent operations but has higher per-operation latency.",
+        "1": "Provisioned throughput with a low value would limit throughput and does not address the need for low-latency small-file operations.",
+        "2": "Bursting throughput mode controls throughput scaling, not per-operation latency for many small files."
+      },
+      "service": "EFS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Max I/O mode is designed for highly parallel workloads that need very high aggregate throughput and can accept higher per-operation latency.",
+      "id": "D3-011",
+      "options": [
+        "General Purpose performance mode",
+        "Max I/O performance mode",
+        "Infrequent Access storage class",
+        "One Zone storage class"
+      ],
+      "question": "A big data analytics application runs highly parallel jobs on EFS, needs very high aggregate throughput, and can tolerate slightly higher latency per operation. Which EFS performance mode is the best fit?",
+      "topic": "EFS performance modes",
+      "why_wrong": {
+        "0": "General Purpose mode has lower latency but cannot scale to the very high aggregate throughput of highly parallel jobs.",
+        "2": "Infrequent Access is a storage class for cost, not a performance mode for throughput.",
+        "3": "One Zone is a storage class for availability and cost, not a performance mode."
+      },
+      "service": "EFS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Multipart upload splits a large object into parts, uploads them in parallel, and retries only failed parts, which makes large uploads faster and more reliable.",
+      "id": "D3-012",
+      "options": [
+        "Use S3 multipart upload, which splits the file into parts that can be uploaded in parallel and retried individually",
+        "Upload the file as one request with a larger timeout",
+        "Compress the file into a smaller file and upload it with S3 versioning",
+        "Store the file in Amazon EBS instead of S3"
+      ],
+      "question": "A user needs to upload a single 5 GB video file to S3, but the upload keeps failing on an unreliable network connection. What is the best way to make the upload reliable and fast?",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "1": "A single large request is still vulnerable to one network failure forcing the whole upload to restart.",
+        "2": "Compression and versioning do not fix reliability or parallelism for a large upload.",
+        "3": "EBS is block storage attached to an EC2 instance, not a replacement for uploading an object to S3."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "S3 Transfer Acceleration uses CloudFront edge locations to route uploads over AWS's optimized network, speeding up transfers over long distances.",
+      "id": "D3-013",
+      "options": [
+        "Enable S3 Transfer Acceleration",
+        "Enable S3 versioning",
+        "Use an S3 lifecycle policy",
+        "Increase the S3 bucket size"
+      ],
+      "question": "Users in Australia need to upload large files to an S3 bucket in us-east-1, but uploads are slow over the public internet. What should the company enable to speed up the uploads?",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "1": "Versioning keeps previous object versions and does not speed up network transfers.",
+        "2": "Lifecycle policies move objects between storage classes and do not affect upload speed.",
+        "3": "Bucket size has no effect on upload speed."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Random, well-distributed prefixes spread requests evenly across S3 partitions, avoiding hot partitions and maximising throughput.",
+      "id": "D3-014",
+      "options": [
+        "Use sequential prefixes such as 2026-12-01, 2026-12-02, 2026-12-03 for object keys",
+        "Use a random hash as the start of each object key so requests spread across partitions",
+        "Store all objects under a single prefix to keep them together",
+        "Request a higher S3 throughput limit from AWS Support"
+      ],
+      "question": "An application writes thousands of objects per second to S3 using keys that start with a timestamp, and write performance is poor because requests concentrate on one partition. How should the team redesign the keys?",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "0": "Sequential timestamp prefixes concentrate new writes on the same partition, which is the cause of the problem.",
+        "2": "A single prefix concentrates requests and does not spread load across partitions.",
+        "3": "S3 scales automatically with well-distributed keys; there is no throughput limit to raise in this way."
+      },
+      "service": "S3"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "CloudFront caches static content at edge locations close to users, so pages load quickly for a global audience.",
+      "id": "D3-015",
+      "options": [
+        "Move the application servers to every region",
+        "Put CloudFront in front of the website to cache content at edge locations",
+        "Increase the size of the EC2 instances",
+        "Enable DynamoDB Accelerator (DAX)"
+      ],
+      "question": "A company's product images are stored on servers in us-east-1, but customers in Europe and Asia report slow image loading. What is the simplest way to speed up delivery worldwide?",
+      "topic": "CloudFront caching",
+      "why_wrong": {
+        "0": "Running servers in every region is costly and complex compared with caching at edge locations.",
+        "2": "Larger EC2 instances do not reduce the network distance between servers and distant users.",
+        "3": "DAX is a cache for DynamoDB, not a content delivery network for images."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "A CloudFront origin group provides failover: if the primary origin is unavailable, CloudFront automatically serves content from the secondary origin.",
+      "id": "D3-016",
+      "options": [
+        "Use a CloudFront origin group with the primary and secondary origins for automatic failover",
+        "Set the CloudFront TTL to zero for all objects",
+        "Use S3 Transfer Acceleration for the distribution",
+        "Create a second CloudFront distribution in another region"
+      ],
+      "question": "A media company serves videos through CloudFront from a primary origin. If the primary origin fails, it wants CloudFront to automatically serve content from a backup origin without manual action. What should it configure?",
+      "topic": "CloudFront caching",
+      "why_wrong": {
+        "1": "A zero TTL forces CloudFront to fetch from the origin every time and does not provide failover to a backup origin.",
+        "2": "S3 Transfer Acceleration speeds up uploads to S3; it does not provide origin failover for CloudFront.",
+        "3": "A second distribution does not automatically take over if the first distribution's origin fails."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "CloudFront can use multiple origins, such as an S3 bucket for static files and an ALB for dynamic content, and origin access control restricts S3 access so only CloudFront can read the bucket.",
+      "id": "D3-017",
+      "options": [
+        "Use a single origin for all content, because CloudFront supports only one origin per distribution",
+        "Use multiple origins: an S3 bucket for static files and an Application Load Balancer for dynamic content",
+        "Disable caching for all objects to improve performance",
+        "Use origin access control (OAC) so that only CloudFront can access the S3 bucket",
+        "Store the CloudFront distribution in the same Availability Zone as the S3 bucket"
+      ],
+      "question": "A website serves static images from S3 and dynamic pages from an Application Load Balancer, and the team wants CloudFront in front of both while keeping the S3 bucket private. Select TWO correct statements.",
+      "topic": "CloudFront caching",
+      "why_wrong": {
+        "0": "CloudFront supports multiple origins in one distribution, so a single origin is not required.",
+        "2": "Disabling caching forces every request to the origin and makes delivery slower, not faster.",
+        "4": "CloudFront is a global service with edge locations; it is not stored in an Availability Zone."
+      },
+      "service": "CloudFront"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Redis supports data structures such as sorted sets and lists, pub/sub, and persistence, while Memcached is a simpler key-value cache without those features.",
+      "id": "D3-018",
+      "options": [
+        "ElastiCache for Redis, because it supports advanced data structures, pub/sub, and persistence",
+        "ElastiCache for Memcached, because it supports persistence and pub/sub",
+        "Amazon RDS, because it is a managed cache",
+        "DynamoDB, because it supports sorted sets and pub/sub"
+      ],
+      "question": "A gaming company needs a cache that supports leaderboards using sorted sets, real-time messaging with pub/sub, and data persistence. Which service should it choose?",
+      "topic": "ElastiCache for Redis vs Memcached",
+      "why_wrong": {
+        "1": "Memcached is a simple key-value cache and does not support persistence, pub/sub, or sorted sets.",
+        "2": "RDS is a relational database, not an in-memory cache with these data structures.",
+        "3": "DynamoDB is a NoSQL database and does not provide Redis sorted sets or pub/sub."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Redis with a replica in another Availability Zone supports automatic failover and data replication, which protects the cache from a single node failure.",
+      "id": "D3-019",
+      "options": [
+        "Use ElastiCache for Memcached with a single node",
+        "Use ElastiCache for Redis with replication and Multi-AZ automatic failover",
+        "Use DynamoDB on-demand capacity as a cache",
+        "Use Amazon S3 as an in-memory cache"
+      ],
+      "question": "An e-commerce site uses a cache for shopping carts and cannot afford to lose cached data if a cache node fails. Which ElastiCache setup gives high availability for the cache?",
+      "topic": "ElastiCache for Redis vs Memcached",
+      "why_wrong": {
+        "0": "A single Memcached node has no replication or automatic failover, so a failure loses the cached data.",
+        "2": "DynamoDB is a database, not a Redis-compatible cache with Multi-AZ failover for this use case.",
+        "3": "S3 is object storage with higher latency and is not an in-memory cache."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Memcached supports simple sharding across many nodes and is well suited to a large, simple key-value cache where each node holds part of the data.",
+      "id": "D3-020",
+      "options": [
+        "Use ElastiCache for Redis with a single shard",
+        "Use ElastiCache for Memcached with many nodes, sharding data across them for a simple key-value cache",
+        "Use Amazon RDS read replicas for the cache",
+        "Use Amazon EFS as the cache layer"
+      ],
+      "question": "A company needs a very large, simple key-value cache that stores millions of small items, scales out across many nodes, and does not need persistence, replication, or advanced data structures. Which option is the best fit?",
+      "topic": "ElastiCache for Redis vs Memcached",
+      "why_wrong": {
+        "0": "A single Redis shard does not scale out as simply as Memcached for a large, simple key-value workload.",
+        "2": "RDS read replicas are database copies, not an in-memory cache layer.",
+        "3": "EFS is shared file storage, not an in-memory cache."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Aurora is a MySQL- and PostgreSQL-compatible database built for the cloud, with storage that replicates across Availability Zones and can deliver higher performance than standard RDS.",
+      "id": "D3-021",
+      "options": [
+        "Amazon DynamoDB",
+        "Amazon ElastiCache for Redis",
+        "Amazon S3",
+        "Amazon Aurora"
+      ],
+      "question": "A company wants a MySQL-compatible relational database that can scale to many read replicas and deliver higher performance than standard MySQL on RDS. Which service should it choose?",
+      "topic": "Aurora vs RDS",
+      "why_wrong": {
+        "0": "DynamoDB is a NoSQL database and is not MySQL-compatible.",
+        "1": "ElastiCache for Redis is an in-memory cache, not a relational database.",
+        "2": "S3 is object storage, not a relational database."
+      },
+      "service": "Aurora"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Aurora can have up to 15 read replicas, and Aurora Serverless v2 can scale capacity automatically, both of which help a read-heavy workload.",
+      "id": "D3-022",
+      "options": [
+        "Increase the instance size of the primary database only",
+        "Disable all database indexes",
+        "Move the database to Amazon S3",
+        "Add Aurora read replicas and distribute read queries across them"
+      ],
+      "question": "A reporting application runs heavy read queries on an Aurora MySQL database, and the primary instance is overloaded. How can the team scale read performance without changing the application much?",
+      "topic": "Aurora vs RDS",
+      "why_wrong": {
+        "0": "Increasing the primary instance size alone does not scale reads as effectively as adding read replicas.",
+        "1": "Disabling indexes would make queries slower, not faster.",
+        "2": "S3 is object storage and cannot run the reporting queries."
+      },
+      "service": "Aurora"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "RDS read replicas are designed to offload read traffic from the primary, while the primary still handles writes, which improves read performance for reporting.",
+      "id": "D3-023",
+      "options": [
+        "Create a second primary database and write to both at the same time",
+        "Use Multi-AZ for the RDS instance, which automatically scales reads",
+        "Create RDS read replicas and send reporting queries to them",
+        "Move the reporting workload to the same primary instance with a larger EBS volume"
+      ],
+      "question": "A company runs an RDS for PostgreSQL database where nightly reports compete with daytime transactions and slow down the application. How should it separate the reporting reads from the transaction workload?",
+      "topic": "Aurora vs RDS",
+      "why_wrong": {
+        "0": "RDS does not support writing to two primaries at the same time in this way.",
+        "1": "Multi-AZ provides high availability with a standby, not additional read capacity for reporting.",
+        "3": "Running reports on the same primary with a larger volume does not separate the read load."
+      },
+      "service": "RDS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "A partition key that distributes writes evenly across many distinct values avoids hot partitions and lets DynamoDB spread the load.",
+      "id": "D3-024",
+      "options": [
+        "Use a partition key with many distinct values that spreads writes evenly, such as user ID",
+        "Use a single partition key value for all items, such as the company name",
+        "Use a partition key with only two possible values",
+        "Store all items in one partition by using the same sort key"
+      ],
+      "question": "A DynamoDB table stores orders, and the team wants writes to spread evenly across partitions. Which partition key design is best?",
+      "topic": "DynamoDB partition keys",
+      "why_wrong": {
+        "1": "A single partition key value sends all writes to one partition, creating a hot partition.",
+        "2": "Only two possible values limits distribution to two partitions and creates hot partitions.",
+        "3": "Using the same sort key does not spread items across partitions; the partition key controls distribution."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "DAX is an in-memory cache for DynamoDB that delivers microsecond reads for frequently accessed data, which suits a read-heavy, latency-sensitive workload.",
+      "id": "D3-025",
+      "options": [
+        "Use Amazon S3 as a cache for DynamoDB",
+        "Use DynamoDB Accelerator (DAX) as an in-memory cache in front of DynamoDB",
+        "Increase the DynamoDB table size by adding more items",
+        "Use Amazon RDS read replicas in front of DynamoDB"
+      ],
+      "question": "A mobile app reads the same popular product details from DynamoDB millions of times a day and needs microsecond response times. What should the team add to reduce read latency?",
+      "topic": "DynamoDB DAX",
+      "why_wrong": {
+        "0": "S3 is object storage with much higher latency and is not a DynamoDB cache.",
+        "2": "Adding more items to the table does not reduce read latency for popular items.",
+        "3": "RDS read replicas are for relational databases and cannot cache DynamoDB reads."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "On-demand capacity is best for unpredictable, spiky traffic because it scales automatically without capacity planning, while provisioned capacity suits steady, predictable traffic.",
+      "id": "D3-026",
+      "options": [
+        "Provisioned capacity for the spiky workload and on-demand for the steady workload",
+        "On-demand capacity for both, because it is always the cheapest option",
+        "On-demand capacity for the unpredictable spiky workload, and provisioned capacity with auto scaling for the steady predictable workload",
+        "Provisioned capacity without auto scaling for both workloads"
+      ],
+      "question": "A team has two DynamoDB tables: one has unpredictable, spiky traffic, and the other has steady, predictable traffic. How should it choose capacity modes?",
+      "topic": "DynamoDB on-demand vs provisioned",
+      "why_wrong": {
+        "0": "This reverses the best fit: provisioned capacity needs predictable traffic to plan capacity.",
+        "1": "On-demand is not always cheapest; for steady predictable traffic, provisioned capacity can cost less.",
+        "3": "Provisioned capacity without auto scaling cannot handle spikes and wastes capacity when traffic is steady but varies."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "A high-cardinality partition key spreads writes evenly, and DAX caches frequent reads, both of which improve DynamoDB performance.",
+      "id": "D3-027",
+      "options": [
+        "Choose a high-cardinality partition key to spread writes evenly across partitions",
+        "Use a single partition key value for all items to keep them together",
+        "Use provisioned capacity with a very low value to save cost during peak traffic",
+        "Add DynamoDB Accelerator (DAX) to cache frequently read items for microsecond reads",
+        "Store DynamoDB items in S3 to improve read speed"
+      ],
+      "question": "A DynamoDB table has slow reads for popular items and hot partitions on writes. Select TWO actions that will improve performance.",
+      "topic": "DynamoDB partition keys",
+      "why_wrong": {
+        "1": "A single partition key value creates a hot partition and makes write performance worse.",
+        "2": "Very low provisioned capacity throttles requests during peak traffic instead of improving performance.",
+        "4": "S3 is slower than DynamoDB and is not a read cache for DynamoDB."
+      },
+      "service": "DynamoDB"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Global Accelerator uses the AWS global network and static anycast IP addresses to route users to the nearest healthy endpoint, improving performance for a global audience.",
+      "id": "D3-028",
+      "options": [
+        "Amazon S3 Transfer Acceleration",
+        "AWS Global Accelerator",
+        "Amazon CloudFront only, because it provides static IP addresses",
+        "Amazon Route 53 with a simple routing policy"
+      ],
+      "question": "A company runs a real-time multiplayer game on servers in us-east-1, and players in Asia experience high latency. The game uses TCP and UDP, not just HTTP. Which service should it use to improve global performance?",
+      "topic": "AWS Global Accelerator",
+      "why_wrong": {
+        "0": "S3 Transfer Acceleration speeds up uploads to S3, not real-time game traffic to EC2 servers.",
+        "2": "CloudFront is for HTTP caching and does not provide static anycast IPs for TCP and UDP game traffic.",
+        "3": "A simple Route 53 policy returns one answer and does not use the AWS global network to optimise the route."
+      },
+      "service": "Global Accelerator"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Global Accelerator health-checks endpoints and automatically routes traffic to the nearest healthy endpoint, which improves both performance and availability.",
+      "id": "D3-029",
+      "options": [
+        "AWS Global Accelerator with endpoint groups in each region and health checks",
+        "Amazon S3 with cross-region replication only",
+        "An Application Load Balancer in a single region",
+        "Amazon EFS with a mount target in each region"
+      ],
+      "question": "A company runs an API in two regions and wants users to be routed to the nearest healthy region, with automatic failover if one region becomes unhealthy. Which service should it use?",
+      "topic": "AWS Global Accelerator",
+      "why_wrong": {
+        "1": "S3 replication copies objects between regions but does not route live API traffic to the nearest healthy endpoint.",
+        "2": "A single-region load balancer cannot route users to the nearest region or fail over across regions.",
+        "3": "EFS is shared file storage and does not route user traffic between regions."
+      },
+      "service": "Global Accelerator"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Cluster placement groups place instances close together in the same Availability Zone, giving low network latency and high throughput for tightly coupled workloads.",
+      "id": "D3-030",
+      "options": [
+        "A spread placement group",
+        "A partition placement group",
+        "A cluster placement group",
+        "A placement group in two regions"
+      ],
+      "question": "A high-performance computing job runs on many EC2 instances that need very low network latency between them. Which placement group should the team use?",
+      "topic": "Placement groups",
+      "why_wrong": {
+        "0": "A spread placement group separates instances across hardware to reduce correlated failures, which increases latency.",
+        "1": "A partition placement group separates instances into partitions for fault isolation, not for the lowest latency.",
+        "3": "A placement group cannot span two regions; it is confined to one Availability Zone or region as designed."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Spread placement groups place instances on distinct underlying hardware, so the failure of one instance does not affect the others.",
+      "id": "D3-031",
+      "options": [
+        "A spread placement group, which places instances on distinct hardware",
+        "A cluster placement group, which places instances close together",
+        "A partition placement group with a single partition",
+        "A single EC2 instance with no placement group"
+      ],
+      "question": "A company runs seven critical instances that must never share the same underlying hardware, because a single hardware failure should affect at most one instance. Which placement strategy should it use?",
+      "topic": "Placement groups",
+      "why_wrong": {
+        "1": "A cluster placement group places instances close together, which increases the risk that one hardware failure affects several instances.",
+        "2": "A single partition groups instances together for fault isolation between partitions, not across all seven instances.",
+        "3": "A single instance with no placement group gives no guarantee about hardware separation."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        1,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Cluster groups give low latency by placing instances close together, and partition groups isolate failures by spreading instances across partitions.",
+      "id": "D3-032",
+      "options": [
+        "Spread placement groups give the lowest network latency",
+        "Cluster placement groups place instances close together for low latency and high throughput",
+        "Partition placement groups spread instances across partitions so a failure in one partition does not affect others",
+        "Placement groups can span multiple AWS Regions",
+        "Spread placement groups can hold hundreds of instances in one Availability Zone"
+      ],
+      "question": "A team is reviewing placement group types for two workloads: a low-latency computing job and a large distributed database that must tolerate rack failures. Select TWO correct statements about placement groups.",
+      "topic": "Placement groups",
+      "why_wrong": {
+        "0": "Spread placement groups separate instances across hardware, which increases latency; cluster groups give the lowest latency.",
+        "3": "Placement groups do not span multiple Regions.",
+        "4": "Spread placement groups are limited to seven instances per Availability Zone, so they cannot hold hundreds in one Availability Zone."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "ENA is the network adapter for EC2 instances that provides high bandwidth and low latency, and it is required for many modern instance types.",
+      "id": "D3-033",
+      "options": [
+        "Use instances with Enhanced Networking (ENA) for higher bandwidth and lower latency",
+        "Use a larger EBS volume to improve network speed",
+        "Enable S3 Transfer Acceleration on the EC2 instance",
+        "Use an SQS queue to increase network bandwidth"
+      ],
+      "question": "A company runs a network-heavy application on EC2 and wants higher network bandwidth and lower latency between instances. What should it do?",
+      "topic": "ENA and EFA",
+      "why_wrong": {
+        "1": "A larger EBS volume improves storage performance, not network bandwidth between instances.",
+        "2": "S3 Transfer Acceleration speeds up S3 uploads and does not improve EC2-to-EC2 networking.",
+        "3": "An SQS queue is a messaging service and does not increase network bandwidth."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "EFA provides low-latency, high-throughput networking with OS-bypass, which is designed for tightly coupled HPC and machine learning workloads.",
+      "id": "D3-034",
+      "options": [
+        "Use Enhanced Networking (ENA) only, because it supports OS-bypass for HPC",
+        "Use a placement group with no network adapter change",
+        "Use Elastic Fabric Adapter (EFA) for low-latency, high-throughput, OS-bypass networking",
+        "Use Amazon S3 as a network adapter for the instances"
+      ],
+      "question": "A machine learning team trains models on a cluster of EC2 instances that exchange large amounts of data with very low latency requirements and need OS-bypass networking. Which networking option should it choose?",
+      "topic": "ENA and EFA",
+      "why_wrong": {
+        "0": "ENA improves bandwidth and latency but does not provide OS-bypass for HPC workloads; EFA does.",
+        "1": "A placement group alone does not provide OS-bypass networking.",
+        "3": "S3 is object storage and is not a network adapter."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Increasing memory also increases the CPU share allocated to a Lambda function, which often makes CPU-bound code run faster.",
+      "id": "D3-035",
+      "options": [
+        "Decrease the Lambda memory to the minimum to save cost",
+        "Run the Lambda function in a VPC with no internet access",
+        "Increase the Lambda timeout to 15 minutes without changing memory",
+        "Increase the Lambda memory setting, which also increases the CPU allocated to the function"
+      ],
+      "question": "A Lambda function that processes images is slow because it is CPU-bound. The team wants to make it run faster. What is the best first step?",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Decreasing memory reduces the CPU share and would make a CPU-bound function slower.",
+        "1": "Running in a VPC without internet access does not increase CPU performance.",
+        "2": "A longer timeout only lets the function run longer; it does not make it run faster."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Reserved concurrency guarantees that the critical function always has capacity available, even when other functions use up the account's concurrency limit.",
+      "id": "D3-036",
+      "options": [
+        "Increase the account concurrency limit without reserving any capacity",
+        "Use provisioned concurrency for all functions, including the low-traffic ones",
+        "Set reserved concurrency for the critical payment function so it always has capacity available",
+        "Disable all other Lambda functions during peak hours"
+      ],
+      "question": "A payment processing Lambda function sometimes gets throttled when other functions in the same account use all available concurrency. How can the team guarantee capacity for the payment function?",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Raising the account limit helps overall, but it does not guarantee capacity for one specific function.",
+        "1": "Provisioned concurrency keeps functions warm but does not guarantee a share of the account concurrency limit for the critical function.",
+        "3": "Disabling other functions is not a practical or reliable way to protect the payment function."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Provisioned concurrency keeps a set number of execution environments warm and ready, which removes cold starts for a latency-sensitive API.",
+      "id": "D3-037",
+      "options": [
+        "Decrease the Lambda memory to the minimum",
+        "Use reserved concurrency only, with no provisioned concurrency",
+        "Increase the Lambda timeout to the maximum",
+        "Use provisioned concurrency to keep execution environments warm and ready"
+      ],
+      "question": "A Lambda function behind API Gateway has a cold start of several seconds after idle periods, and users complain about slow first requests. What should the team use to remove the cold start delay?",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Lower memory reduces CPU and can make execution slower; it does not keep environments warm.",
+        "1": "Reserved concurrency limits the maximum concurrency for a function but does not keep environments warm.",
+        "2": "A longer timeout does not prevent cold starts after idle periods."
+      },
+      "service": "Lambda"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "API Gateway caching stores responses in a cache, so repeated requests for the same data are served quickly without calling the backend again.",
+      "id": "D3-038",
+      "options": [
+        "Enable API Gateway caching so repeated requests are served from the cache",
+        "Increase the Lambda timeout to 15 minutes",
+        "Use SQS FIFO queues in front of API Gateway",
+        "Enable S3 versioning on the API Gateway stage"
+      ],
+      "question": "An API built with API Gateway and Lambda returns the same product catalogue data for most requests, and the backend is overloaded by repeated identical calls. How can the team reduce backend load and speed up responses?",
+      "topic": "API Gateway caching",
+      "why_wrong": {
+        "1": "A longer Lambda timeout does not reduce the number of backend calls.",
+        "2": "SQS FIFO queues order messages but do not cache API responses.",
+        "3": "S3 versioning is for S3 objects and does not apply to API Gateway stages."
+      },
+      "service": "API Gateway"
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Caching reduces backend load by serving repeated requests from the cache, and a larger cache size with a longer TTL keeps more responses cached for longer.",
+      "id": "D3-039",
+      "options": [
+        "Enable caching on the API Gateway stage to serve repeated requests from the cache",
+        "Disable caching so every request reaches the backend for fresh data",
+        "Increase the cache size and set a suitable TTL so popular responses stay cached longer",
+        "Set the cache TTL to zero so no response is ever cached",
+        "Use a smaller Lambda memory setting to improve API Gateway caching"
+      ],
+      "question": "An API returns data that changes only once a day, but API Gateway currently sends every request to the backend, which is overloaded. Select TWO actions that will improve performance.",
+      "topic": "API Gateway caching",
+      "why_wrong": {
+        "1": "Disabling caching sends every request to the backend, which is the problem to fix.",
+        "3": "A zero TTL means nothing is cached, so the backend still receives every request.",
+        "4": "Lambda memory does not control API Gateway caching."
+      },
+      "service": "API Gateway"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Standard queues offer nearly unlimited throughput and at-least-once delivery, while FIFO queues provide exactly-once processing and ordering but lower throughput.",
+      "id": "D3-040",
+      "options": [
+        "Standard queues guarantee exactly-once delivery and strict ordering",
+        "Standard and FIFO queues are identical in throughput and ordering",
+        "FIFO queues are faster than standard queues for all workloads",
+        "Standard queues offer high throughput with at-least-once delivery, while FIFO queues provide ordering and exactly-once processing"
+      ],
+      "question": "A team is choosing between SQS standard and FIFO queues for an order processing system. Which statement correctly describes the difference?",
+      "topic": "SQS standard vs FIFO",
+      "why_wrong": {
+        "0": "Standard queues provide at-least-once delivery and do not guarantee strict ordering.",
+        "1": "Standard and FIFO queues differ in throughput, ordering, and delivery guarantees.",
+        "2": "FIFO queues have lower throughput than standard queues because they enforce ordering."
+      },
+      "service": "SQS"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "FIFO queues preserve the order of messages within a message group and deduplicate messages, which is essential when payment steps must run in order.",
+      "id": "D3-041",
+      "options": [
+        "Use an SQS standard queue, because it guarantees strict ordering",
+        "Use Amazon SNS with no queue, because it guarantees ordering",
+        "Use an SQS FIFO queue with message group IDs so messages are processed in order",
+        "Use Amazon S3 to store messages in order"
+      ],
+      "question": "A payment system sends messages that must be processed in the exact order they were created, and duplicate messages must not be processed twice. Which queue should it use?",
+      "topic": "SQS standard vs FIFO",
+      "why_wrong": {
+        "0": "Standard queues provide best-effort ordering and at-least-once delivery, not strict ordering.",
+        "1": "SNS is a publish-subscribe service and does not guarantee strict ordering on its own.",
+        "3": "S3 is object storage and is not a message queue."
+      },
+      "service": "SQS"
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Batching up to 10 messages per receive call and using long polling reduces the number of API calls and improves throughput for high-volume queues.",
+      "id": "D3-042",
+      "options": [
+        "Receive one message at a time with short polling",
+        "Increase the visibility timeout to the maximum for all messages",
+        "Disable long polling to get messages faster",
+        "Use batch receives of up to 10 messages and long polling to reduce API calls and improve throughput"
+      ],
+      "question": "A consumer polls an SQS standard queue millions of times a day, but most polls return no messages and costs are high. How can the team make polling more efficient?",
+      "topic": "SQS standard vs FIFO",
+      "why_wrong": {
+        "0": "Receiving one message at a time with short polling increases the number of API calls.",
+        "1": "A very long visibility timeout does not reduce empty polls; it only affects how long a message is hidden after receipt.",
+        "2": "Disabling long polling causes more empty responses, not fewer."
+      },
+      "service": "SQS"
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Cache-aside (lazy loading) means the application checks the cache first, and on a miss it reads from the database and stores the result in the cache for next time.",
+      "id": "D3-043",
+      "options": [
+        "Cache-aside (lazy loading): check the cache first, and on a miss read the database and store the result in the cache",
+        "Write-through caching: write only to the cache and never to the database",
+        "Cache the database password in the application code",
+        "Store all data only in the cache with no database at all"
+      ],
+      "question": "A web application reads user profiles from a database many times a day, but profiles change rarely. Which caching strategy should it use to reduce database load?",
+      "topic": "Database caching strategies",
+      "why_wrong": {
+        "1": "Write-through caching writes to both the cache and the database, not only to the cache.",
+        "2": "Caching a password in code is a security risk and does not reduce database load.",
+        "3": "Storing data only in the cache risks losing data if the cache is cleared or fails."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Write-through caching updates the cache at the same time as the database, so the cache stays consistent and reads are fast.",
+      "id": "D3-044",
+      "options": [
+        "Use cache-aside only and never update the cache on writes",
+        "Use write-through caching so the cache is updated whenever the database is updated",
+        "Disable the cache entirely to keep data consistent",
+        "Use S3 as a write-through cache for the database"
+      ],
+      "question": "A company uses ElastiCache in front of its database, but cached data often becomes stale after updates because the cache is only filled on reads. Which strategy keeps the cache up to date on writes?",
+      "topic": "Database caching strategies",
+      "why_wrong": {
+        "0": "Cache-aside only fills the cache on reads, which is why data becomes stale after writes.",
+        "2": "Disabling the cache removes the performance benefit entirely.",
+        "3": "S3 is object storage, not a write-through cache for a database."
+      },
+      "service": "ElastiCache"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Read replicas let the application send read queries to replicas, which spreads the read load and leaves the primary free for writes.",
+      "id": "D3-045",
+      "options": [
+        "Increase the size of the primary database instance only",
+        "Add more write primaries to the same database",
+        "Create read replicas and send read queries to them",
+        "Disable database indexes to speed up reads"
+      ],
+      "question": "A database is slow because many users run read queries at the same time, while writes are light. How can the team scale read performance?",
+      "topic": "Read replicas for read scaling",
+      "why_wrong": {
+        "0": "A larger primary helps only up to a point and does not distribute read load across multiple instances.",
+        "1": "Most RDS databases have one primary for writes; adding write primaries is not the standard read-scaling approach.",
+        "3": "Disabling indexes would make read queries slower, not faster."
+      },
+      "service": "RDS"
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Read replicas offload read traffic from the primary, and applications should tolerate slight replication lag because replicas can be briefly behind the primary.",
+      "id": "D3-046",
+      "options": [
+        "Send read queries to read replicas to offload the primary instance",
+        "Send all write queries to read replicas to scale writes",
+        "Use Multi-AZ standby as a read replica for reporting queries",
+        "Design the application to tolerate slight replication lag, because replicas may be briefly behind the primary",
+        "Expect read replicas to always return the very latest write with no delay"
+      ],
+      "question": "A team is adding read replicas to scale reads on a database. Select TWO correct statements about read replicas.",
+      "topic": "Read replicas for read scaling",
+      "why_wrong": {
+        "1": "Read replicas are read-only; write queries must go to the primary instance.",
+        "2": "A Multi-AZ standby is for failover, not for serving read queries.",
+        "4": "Read replicas use asynchronous replication, so they can lag slightly behind the primary."
+      },
+      "service": "RDS"
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Burstable T instances earn CPU credits when idle and spend them during bursts, which fits a workload with low average CPU and occasional spikes.",
+      "id": "D3-047",
+      "options": [
+        "Compute optimized (C family) for constant high CPU",
+        "Burstable (T family), which uses CPU credits for occasional spikes",
+        "Memory optimized (R family) for large RAM",
+        "Storage optimized (I family) for fast local disk"
+      ],
+      "question": "A small internal tool uses very little CPU most of the time but needs a short burst of CPU once an hour. The team wants the lowest cost. Which EC2 instance family is the best fit?",
+      "topic": "Choosing EC2 instance types",
+      "why_wrong": {
+        "0": "Compute optimized instances are for sustained high CPU and cost more than needed for a mostly idle tool.",
+        "2": "Memory optimized instances are for large RAM workloads, not for low-CPU bursty work.",
+        "3": "Storage optimized instances are for fast local disk, not for bursty CPU."
+      },
+      "service": "EC2"
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Lifecycle hooks pause an instance in a pending or terminating state so a script can finish setup or drain connections before the instance becomes active or is removed.",
+      "id": "D3-048",
+      "options": [
+        "Use a target tracking scaling policy with no hooks",
+        "Use a scheduled scaling policy only",
+        "Use lifecycle hooks to pause scaling actions while setup or draining completes",
+        "Use a single EC2 instance with no Auto Scaling group"
+      ],
+      "question": "An Auto Scaling group launches new instances, but they receive traffic before their application has finished starting, causing errors. How can the team delay traffic until setup is complete?",
+      "topic": "EC2 Auto Scaling",
+      "why_wrong": {
+        "0": "A target tracking policy alone does not pause an instance while its application starts.",
+        "1": "A scheduled policy follows a timetable and does not wait for application setup.",
+        "3": "A single instance with no Auto Scaling group does not solve the warm-up problem."
+      },
+      "service": "Auto Scaling"
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "gp3 is the cost-effective general-purpose SSD that can be tuned for most workloads, and io2 is the high-IOPS SSD for latency-sensitive databases that need very high IOPS and durability.",
+      "id": "D3-049",
+      "options": [
+        "Use st1 for the database, because HDDs deliver the highest random IOPS",
+        "Use gp3 for the web server, because it is a cost-effective general-purpose SSD with configurable IOPS and throughput",
+        "Use sc1 for the database, because it is the fastest volume type",
+        "Use io2 for the database, because it provides high IOPS, low latency, and high durability",
+        "Use sc1 for the web server, because it is the best general-purpose choice"
+      ],
+      "question": "A team needs EBS volumes for two workloads: a web server with moderate, variable I/O, and a latency-sensitive database that needs very high IOPS and durability. Select TWO correct choices.",
+      "service": "EBS",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "0": "st1 is an HDD for large sequential throughput workloads, not for high random IOPS.",
+        "2": "sc1 is a low-cost cold HDD with low performance, not the fastest volume type.",
+        "4": "sc1 is a cold HDD for infrequently accessed data, not a general-purpose volume for a web server."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Mounting an EFS file system gives Lambda functions shared, persistent storage that multiple functions can access at the same time.",
+      "id": "D3-050",
+      "options": [
+        "Mount an EFS file system to the Lambda function for shared, persistent storage",
+        "Increase the Lambda memory to the maximum to add disk space",
+        "Store the shared files in the Lambda /tmp directory permanently",
+        "Use an SQS FIFO queue as shared file storage for Lambda"
+      ],
+      "question": "Several Lambda functions need to read and write the same shared files, and the files must persist between invocations. What should the team do?",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "1": "Increasing memory increases CPU and /tmp space only for one invocation; it does not provide shared persistent storage.",
+        "2": "The /tmp directory is temporary and is not shared between functions or guaranteed to persist.",
+        "3": "An SQS FIFO queue is a message queue, not shared file storage."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "S3 Transfer Acceleration routes uploads through CloudFront edge locations over the AWS global network, which speeds up uploads from distant locations.",
+      "id": "D3-051",
+      "options": [
+        "Enable S3 versioning on the bucket",
+        "Use S3 Transfer Acceleration so uploads travel over the AWS global network from edge locations",
+        "Store the files in a single Availability Zone",
+        "Increase the number of objects in the bucket"
+      ],
+      "question": "A company in Europe uploads large files to an S3 bucket in us-west-2, and uploads are slow. What should it enable to speed up the uploads?",
+      "service": "S3",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "0": "Versioning keeps old object versions and does not speed up uploads.",
+        "2": "S3 storage is already distributed; an Availability Zone choice does not speed up uploads from Europe.",
+        "3": "The number of objects in a bucket has no effect on upload speed."
+      }
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "CloudFront with an S3 origin caches static files at edge locations, while the S3 origin access control keeps the bucket private so only CloudFront can read it.",
+      "id": "D3-052",
+      "options": [
+        "Make the S3 bucket public and serve files directly from S3",
+        "Move all static files to EC2 instances in each region",
+        "Put a CloudFront distribution in front of the S3 bucket and restrict the bucket so only CloudFront can access it",
+        "Disable CloudFront caching so every request goes to S3"
+      ],
+      "question": "A company stores product images in a private S3 bucket and wants to deliver them quickly to users worldwide without making the bucket public. What should it do?",
+      "service": "S3",
+      "topic": "CloudFront caching",
+      "why_wrong": {
+        "0": "Making the bucket public exposes the files and does not add edge caching.",
+        "1": "Running EC2 instances in each region is costly and complex compared with CloudFront edge caching.",
+        "3": "Disabling caching forces every request to S3 and makes delivery slower."
+      }
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Redis supports data structures, persistence, and replication for failover, while Memcached is a simple multi-node key-value cache that scales by sharding.",
+      "id": "D3-053",
+      "options": [
+        "ElastiCache for Redis supports persistence, replication, and advanced data structures such as sorted sets",
+        "ElastiCache for Memcached supports automatic failover with Multi-AZ replication",
+        "ElastiCache for Redis supports only a single node with no replication",
+        "ElastiCache for Memcached is a simple key-value cache that scales out across many nodes by sharding",
+        "ElastiCache for Redis cannot be used for caching at all"
+      ],
+      "question": "A team is comparing ElastiCache for Redis and ElastiCache for Memcached. Select TWO correct statements.",
+      "service": "ElastiCache",
+      "topic": "ElastiCache for Redis vs Memcached",
+      "why_wrong": {
+        "1": "Memcached does not support replication or automatic failover; Redis provides those features.",
+        "2": "Redis supports replication and clustering, not only a single node.",
+        "4": "Redis is widely used as a cache, including for session and application data."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Aurora Global Database replicates data to secondary regions with low latency, so a secondary region can serve reads and take over quickly if the primary region fails.",
+      "id": "D3-054",
+      "options": [
+        "Use RDS Multi-AZ in a single region only",
+        "Use Aurora Global Database to replicate the database to a secondary region for low-latency reads and fast failover",
+        "Move the database to Amazon S3 in the secondary region",
+        "Use DynamoDB Accelerator (DAX) to replicate Aurora across regions"
+      ],
+      "question": "A company runs Aurora in us-east-1 and wants users in Europe to read data with low latency, with fast failover if us-east-1 fails. What should it use?",
+      "service": "Aurora",
+      "topic": "Aurora vs RDS",
+      "why_wrong": {
+        "0": "Multi-AZ in one region provides availability within that region but does not serve low-latency reads in Europe.",
+        "2": "S3 is object storage and cannot run an Aurora database in another region.",
+        "3": "DAX is a cache for DynamoDB, not a replication service for Aurora."
+      }
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Adaptive capacity automatically redistributes throughput when a partition becomes hot, and a better partition key spreads writes more evenly in the first place.",
+      "id": "D3-055",
+      "options": [
+        "Use a single partition key value for all items",
+        "Decrease provisioned throughput to force DynamoDB to rebalance",
+        "Disable DynamoDB auto scaling",
+        "Use a high-cardinality partition key and rely on DynamoDB adaptive capacity to handle uneven access"
+      ],
+      "question": "A DynamoDB table has one partition that receives far more traffic than the others, causing throttling even though total throughput is below the table limit. How should the team fix the hot partition?",
+      "service": "DynamoDB",
+      "topic": "DynamoDB partition keys",
+      "why_wrong": {
+        "0": "A single partition key value sends all traffic to one partition, which makes the hot partition worse.",
+        "1": "Decreasing throughput would cause more throttling, not less.",
+        "2": "Disabling auto scaling removes the ability to adjust capacity and does not fix uneven partition access."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Global Accelerator is designed for non-HTTP protocols such as UDP and TCP, while CloudFront is mainly for HTTP and HTTPS content delivery.",
+      "id": "D3-056",
+      "options": [
+        "Use AWS Global Accelerator, because it supports UDP and TCP traffic over the AWS global network",
+        "Use CloudFront only, because it is designed for UDP game traffic",
+        "Use S3 Transfer Acceleration for real-time game traffic",
+        "Use an Application Load Balancer in a single region"
+      ],
+      "question": "A company runs a real-time application that uses UDP, and users around the world report high latency. Which service is the best fit for improving performance for UDP traffic?",
+      "service": "Global Accelerator",
+      "topic": "AWS Global Accelerator",
+      "why_wrong": {
+        "1": "CloudFront is designed for HTTP and HTTPS content delivery, not for UDP traffic.",
+        "2": "S3 Transfer Acceleration speeds up S3 uploads and does not carry real-time UDP traffic.",
+        "3": "A single-region load balancer does not use the AWS global network to reduce latency for distant users."
+      }
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Partition placement groups spread instances across logical partitions, so a failure in one partition, such as a rack failure, affects only the instances in that partition.",
+      "id": "D3-057",
+      "options": [
+        "Use a cluster placement group to isolate rack failures",
+        "Use a spread placement group for hundreds of instances in one Availability Zone",
+        "Use a partition placement group so instances are spread across partitions and a rack failure affects only one partition",
+        "Use no placement group and place all instances in one subnet"
+      ],
+      "question": "A large distributed database runs on many EC2 instances and must keep working if a whole rack fails. Which placement group should the team use?",
+      "service": "EC2",
+      "topic": "Placement groups",
+      "why_wrong": {
+        "0": "A cluster placement group places instances close together, so a rack failure could affect many of them.",
+        "1": "A spread placement group is limited to seven instances per Availability Zone and is not for hundreds of instances.",
+        "3": "No placement group gives no guarantee about how instances are spread across racks."
+      }
+    },
+    {
+      "correct": [
+        1,
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Reserved concurrency guarantees a minimum capacity share for a function, and provisioned concurrency keeps environments warm to avoid cold starts.",
+      "id": "D3-058",
+      "options": [
+        "Set reserved concurrency to zero for the critical function to save cost",
+        "Set reserved concurrency for the critical function so it always has capacity available",
+        "Use provisioned concurrency for all functions, including rarely used ones, to save cost",
+        "Use provisioned concurrency for the latency-sensitive function to keep execution environments warm",
+        "Disable concurrency limits for the whole account"
+      ],
+      "question": "A critical Lambda function must never be throttled during peak traffic and must respond quickly with no cold starts. Select TWO settings that help achieve this.",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Reserved concurrency of zero would prevent the function from running at all.",
+        "2": "Provisioned concurrency for rarely used functions wastes money by keeping environments warm that are seldom needed.",
+        "4": "Disabling account concurrency limits is not a supported setting and does not guarantee capacity for one function."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Increasing Lambda memory also increases CPU, and provisioned concurrency keeps environments warm, so both steps together reduce latency for a CPU-bound, latency-sensitive function behind API Gateway.",
+      "id": "D3-059",
+      "options": [
+        "Increase the Lambda memory, which also increases CPU, and use provisioned concurrency to keep environments warm",
+        "Decrease the Lambda memory and set the timeout to 15 minutes",
+        "Move the Lambda function to a VPC with no NAT gateway",
+        "Use an SQS standard queue in front of API Gateway with no change to Lambda"
+      ],
+      "question": "A Lambda function behind API Gateway is CPU-bound and slow to start after idle periods, and users report slow responses. What should the team do to improve its performance?",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "1": "Lower memory reduces CPU and a longer timeout does not make the function faster or remove cold starts.",
+        "2": "A VPC without a NAT gateway can block internet access and does not improve CPU performance.",
+        "3": "An SQS queue in front of API Gateway does not increase Lambda CPU or remove cold starts."
+      }
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "When SQS triggers Lambda, Lambda scales its polling and concurrency with the queue depth, so more messages lead to more concurrent function invocations.",
+      "id": "D3-060",
+      "options": [
+        "Lambda concurrency stays fixed at one no matter how many messages are in the queue",
+        "SQS must be polled manually by an EC2 instance for Lambda to scale",
+        "Lambda cannot be triggered by SQS at all",
+        "Lambda scales concurrency automatically as the SQS queue depth grows, processing more messages in parallel"
+      ],
+      "question": "A company uses an SQS queue to trigger a Lambda function for image processing. When many images arrive at once, how does Lambda handle the sudden increase in messages?",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Lambda concurrency is not fixed at one; it scales with the number of messages.",
+        "1": "SQS can trigger Lambda directly through an event source mapping, with no EC2 polling needed.",
+        "2": "SQS is a supported event source for Lambda."
+      }
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Cache-aside with a short TTL and cache invalidation on writes keeps cached data fresh while still reducing database reads, which balances performance and consistency.",
+      "id": "D3-061",
+      "options": [
+        "Cache data forever with no expiry so the database is never read",
+        "Disable caching entirely to guarantee fresh data",
+        "Use cache-aside with a short TTL and invalidate cached items when the underlying data changes",
+        "Store the cache in Amazon S3 with versioning enabled"
+      ],
+      "question": "An application caches product prices that change several times a day, and users sometimes see old prices after a change. How can the team keep the cache fast while reducing stale data?",
+      "service": "ElastiCache",
+      "topic": "Database caching strategies",
+      "why_wrong": {
+        "0": "Caching forever means price changes never appear until the cache is cleared manually.",
+        "1": "Disabling caching removes the performance benefit and overloads the database.",
+        "3": "S3 is object storage, not a cache with TTL and invalidation for product prices."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "A CloudWatch alarm on the ReplicaLag metric can alert the team when a read replica falls behind, so they can act before users see stale data.",
+      "id": "D3-062",
+      "options": [
+        "Disable all CloudWatch alarms for the database",
+        "Set a CloudWatch alarm on the ReplicaLag metric to alert when a read replica falls too far behind the primary",
+        "Use an SQS queue to monitor replica lag",
+        "Increase the S3 bucket size to reduce replica lag"
+      ],
+      "question": "A reporting application reads from an RDS read replica, but sometimes the replica lags behind the primary and reports show old data. How can the team detect when the lag becomes too large?",
+      "service": "CloudWatch",
+      "topic": "Read replicas for read scaling",
+      "why_wrong": {
+        "0": "Disabling alarms removes the ability to detect lag.",
+        "2": "An SQS queue is a messaging service and does not monitor database replica lag.",
+        "3": "S3 bucket size has no effect on RDS replica lag."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "CloudWatch metrics show CPU, network, and memory use over time, so the team can see whether an instance is CPU-bound or has spare capacity before choosing a new type.",
+      "id": "D3-063",
+      "options": [
+        "Check CloudWatch metrics for CPU, network, and memory use to see how the instance is actually performing",
+        "Guess the instance type based on the application name",
+        "Always choose the largest instance type available",
+        "Disable CloudWatch to save cost before choosing an instance type"
+      ],
+      "question": "A team wants to choose the right EC2 instance type for an application, but it does not know whether the current instance is CPU-bound or underused. What should it check first?",
+      "service": "CloudWatch",
+      "topic": "Choosing EC2 instance types",
+      "why_wrong": {
+        "1": "Guessing from the application name does not show actual resource use.",
+        "2": "The largest instance is often wasteful if the workload needs far less capacity.",
+        "3": "Disabling CloudWatch removes the metrics needed to make an informed choice."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "A CloudWatch alarm on high CPU can trigger an Auto Scaling policy, which adds instances automatically when the metric crosses the threshold.",
+      "id": "D3-064",
+      "options": [
+        "Manually add instances every morning based on a calendar reminder",
+        "Use a CloudWatch alarm on CPU utilisation to trigger an Auto Scaling policy that adds instances",
+        "Disable Auto Scaling and use a single large instance",
+        "Use S3 lifecycle policies to add EC2 instances"
+      ],
+      "question": "A web application becomes slow when CPU utilisation stays above 70% for several minutes. How can the team add capacity automatically when this happens?",
+      "service": "CloudWatch",
+      "topic": "EC2 Auto Scaling",
+      "why_wrong": {
+        "0": "Manual scaling based on a calendar does not react to actual CPU levels.",
+        "2": "A single large instance does not scale automatically with CPU demand.",
+        "3": "S3 lifecycle policies move S3 objects between storage classes and cannot add EC2 instances."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "The BurstBalance CloudWatch metric shows how many I/O credits a gp2 volume has left, so a low value explains throttling and points to gp3 or a larger volume.",
+      "id": "D3-065",
+      "options": [
+        "Check the S3 bucket size in the console",
+        "Check the BurstBalance metric in CloudWatch to see whether the gp2 volume has run out of I/O credits",
+        "Increase the Lambda timeout to 15 minutes",
+        "Enable S3 versioning on the EBS volume"
+      ],
+      "question": "An application on a gp2 EBS volume is sometimes throttled even though the volume is not full. What should the team check to find out why?",
+      "service": "CloudWatch",
+      "topic": "EBS volume types",
+      "why_wrong": {
+        "0": "S3 bucket size is unrelated to EBS volume throttling.",
+        "2": "Lambda timeout has no effect on EBS I/O credits.",
+        "3": "S3 versioning does not apply to EBS volumes."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Byte-range fetches let clients download parts of a large object in parallel, and multipart downloads speed up large file delivery from S3.",
+      "id": "D3-066",
+      "options": [
+        "Store the video as a single object and require clients to download it in one request",
+        "Use S3 byte-range fetches so clients can download parts of the large video file in parallel",
+        "Disable S3 multipart upload for downloads",
+        "Move the video to an EBS volume attached to one instance"
+      ],
+      "question": "Users download a 2 GB video file from S3, and downloads are slow on unreliable connections. How can the team make large downloads faster and resumable?",
+      "service": "S3",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "0": "A single large request is slow and must restart from the beginning if it fails.",
+        "2": "Disabling multipart features removes the ability to download parts in parallel.",
+        "3": "An EBS volume is attached to one instance and is not a scalable way to serve downloads worldwide."
+      }
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "Multipart upload splits large objects into parts for parallel, retryable uploads, and S3 Transfer Acceleration routes uploads over the AWS global network for distant users.",
+      "id": "D3-067",
+      "options": [
+        "Use S3 multipart upload to split large files into parts that upload in parallel and can be retried individually",
+        "Upload every large file as a single request with no retries",
+        "Use S3 Transfer Acceleration to speed up uploads from distant locations over the AWS global network",
+        "Disable multipart upload and Transfer Acceleration to simplify uploads",
+        "Store large files only in DynamoDB to improve upload speed"
+      ],
+      "question": "A company uploads many large files to S3 from offices around the world, and uploads are slow and often fail. Select TWO features that will improve upload performance and reliability.",
+      "service": "S3",
+      "topic": "S3 performance",
+      "why_wrong": {
+        "1": "A single large request is vulnerable to failure and must restart from the beginning.",
+        "3": "Disabling these features removes the parallel and network optimisations that improve uploads.",
+        "4": "DynamoDB is a NoSQL database, not a service for uploading large files."
+      }
+    },
+    {
+      "correct": [
+        3
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "A CloudFront origin group with an S3 primary origin and a second S3 origin in another region provides automatic failover if the primary origin is unavailable.",
+      "id": "D3-068",
+      "options": [
+        "Use a single S3 origin with no failover",
+        "Set the CloudFront TTL to zero for all objects",
+        "Use S3 Transfer Acceleration as a CloudFront origin",
+        "Use a CloudFront origin group with an S3 bucket in one region as the primary origin and another S3 bucket as the secondary origin"
+      ],
+      "question": "A website serves static files from S3 through CloudFront, and it wants CloudFront to automatically switch to a backup S3 bucket if the primary bucket becomes unavailable. What should it configure?",
+      "service": "S3",
+      "topic": "CloudFront caching",
+      "why_wrong": {
+        "0": "A single origin with no failover has no backup to switch to.",
+        "1": "A zero TTL forces CloudFront to fetch from the origin every time and does not provide failover.",
+        "2": "S3 Transfer Acceleration speeds up uploads to S3; it is not a CloudFront failover origin."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "Aurora Serverless v2 scales database capacity up and down automatically based on demand, so it handles variable traffic without manual resizing.",
+      "id": "D3-069",
+      "options": [
+        "Use a fixed-size Aurora instance and resize it manually every day",
+        "Use Aurora Serverless v2 so capacity scales automatically with demand",
+        "Move the database to Amazon S3",
+        "Disable auto scaling on the Aurora cluster"
+      ],
+      "question": "An application has a database workload that varies widely during the day, with quiet nights and busy afternoons. The team does not want to resize the database manually. Which Aurora option should it use?",
+      "service": "Aurora",
+      "topic": "Aurora vs RDS",
+      "why_wrong": {
+        "0": "Manual daily resizing is slow and error-prone for a workload that varies during the day.",
+        "2": "S3 is object storage and cannot run an Aurora database.",
+        "3": "Disabling auto scaling removes the automatic capacity adjustment the team needs."
+      }
+    },
+    {
+      "correct": [
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 3,
+      "explanation": "A global secondary index lets the application query the table by a different key, such as email, without scanning the whole table.",
+      "id": "D3-070",
+      "options": [
+        "Use a scan of the whole table for every query by email",
+        "Use the partition key only, even though queries are by email",
+        "Add a global secondary index (GSI) on the email attribute so queries by email are fast",
+        "Store the email addresses in Amazon S3 and search them there"
+      ],
+      "question": "A DynamoDB table stores users with user ID as the partition key, but the application often needs to find users by email address. How can it query by email efficiently?",
+      "service": "DynamoDB",
+      "topic": "DynamoDB partition keys",
+      "why_wrong": {
+        "0": "Scanning the whole table for every email query is slow and expensive.",
+        "1": "The partition key alone cannot support efficient queries by a different attribute.",
+        "3": "S3 is object storage and is not an index for DynamoDB queries."
+      }
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "hard",
+      "domain": 3,
+      "explanation": "Lambda scales automatically with incoming events, and setting reserved concurrency for the critical function protects it from being throttled by other functions.",
+      "id": "D3-071",
+      "options": [
+        "Lambda scales concurrency automatically in response to incoming events, so it can handle traffic spikes",
+        "Lambda concurrency is fixed at one invocation at all times",
+        "Lambda functions can be protected from throttling by other functions by setting reserved concurrency",
+        "Lambda functions cannot be triggered by SQS or API Gateway",
+        "Lambda always runs on a fixed set of servers that never scale"
+      ],
+      "question": "A team is designing a serverless application with Lambda functions triggered by API Gateway and SQS. Select TWO correct statements about Lambda scaling and concurrency.",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "1": "Lambda concurrency is not fixed at one; it scales with demand.",
+        "3": "Lambda can be triggered by both SQS and API Gateway.",
+        "4": "Lambda is serverless and scales automatically; it does not run on a fixed set of servers."
+      }
+    },
+    {
+      "correct": [
+        1
+      ],
+      "difficulty": "easy",
+      "domain": 3,
+      "explanation": "SQS decouples the API from processing, and Lambda scales with the queue, so a sudden spike is buffered in the queue instead of overwhelming the processing function.",
+      "id": "D3-072",
+      "options": [
+        "Call the Lambda function directly from the API with no queue, so spikes hit the function immediately",
+        "Put an SQS queue between the API and Lambda so messages are buffered and Lambda scales with the queue depth",
+        "Store incoming requests in Amazon S3 and process them manually once a day",
+        "Disable Lambda concurrency so only one request is processed at a time"
+      ],
+      "question": "An API receives sudden spikes of requests that trigger image processing in Lambda, and the function is sometimes throttled during spikes. How can the team smooth out the spikes?",
+      "service": "Lambda",
+      "topic": "Lambda performance",
+      "why_wrong": {
+        "0": "Calling Lambda directly with no queue means spikes hit the function immediately and cause throttling.",
+        "2": "Storing requests in S3 for manual daily processing adds long delays and does not smooth spikes automatically.",
+        "3": "Disabling concurrency would make processing slower and cause a backlog, not smooth out spikes."
+      }
+    }
+  ],
+  "weight": 24
+}
